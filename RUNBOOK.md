@@ -11,7 +11,6 @@
 | **Admin panel (Sema self-serve)** | Double-click `Invest Sema Admin.command`, or live `/invest-sema/admin/` — see task below |
 | Publish a long read | Admin → Long Reads → New, OR add file to `src/content/longreads/`, build, push |
 | Publish a setup | Admin → Weekly Setups → New, OR add file to `src/content/setups/`, build, push |
-| Publish a position memo | Admin → Position Memos → New, OR add file to `src/content/memos/`, build, push — see task below |
 | Refresh Telegram feed | Any rebuild/deploy does it (daily action also does it) |
 | **Auto-publish new TG posts** | Automatic — GitHub Actions daily 23:00 Dubai (`ingest.mjs`+`autopublish.mjs`). See task below |
 
@@ -156,54 +155,6 @@ always include a "what proves it wrong" line — that's the house style.
 
 ---
 
-## Task: Publish a new position memo
-
-### When to run
-Sema sends a memo for a holding (docx / Telegram text / notes) — usually titled
-"<TICKER> memo". One file per asset. A docx can bundle several memos (the first one,
-"BTC memo.docx", held BTC + S&P 500 + ETH) — split it into one file each.
-
-### Steps
-1. Read the source: `textutil -convert txt -stdout "<file>.docx"`. Keep his text
-   verbatim; only add markdown structure.
-2. Create `src/content/memos/<YYYY-MM>-<ticker>.md`:
-   ```
-   ---
-   title: "Bitcoin"            # asset name
-   ticker: "BTC"               # short code shown on the card
-   description: "One-line thesis shown on the card."
-   date: 2026-09-07
-   market: Crypto              # US | UAE | Russia | Crypto | Commodities → page section
-   status: Holding             # Holding | Watching | Closed
-   tags: [Crypto, Store of value]
-   ---
-   ## Основная идея (or ## Почему покупаю)
-   ## Плюсы            (bullets: **Title.** text)
-   ## Минусы / риски
-   ## Когда продам     (numbered or bullets)
-   ## Итог             (optional)
-   ```
-   His "+" / "-" markers map to "Плюсы" / "Минусы / риски".
-   Add `logo: logos/memos/<ticker>.svg` — see the logo step below (required: Sema
-   explicitly asked for real logos instead of generated ticker tiles).
-2b. **Logo**: fetch the official mark (Wikimedia Commons is the reliable source —
-   `https://commons.wikimedia.org/w/api.php?action=query&list=search&srnamespace=6&srsearch=<name>+logo`,
-   then `prop=imageinfo&iiprop=url` for the file URL; en.wikipedia hosts some brand
-   SVGs too). Author a 64×64 SVG in `public/logos/memos/<ticker>.svg`: coins/circles
-   as-is; wordmarks → letters on a rounded square (`rx="19"`, brand colour), like
-   `spx.svg`. Check on light + dark (`qlmanage -t -s 216 -o <dir> <file>.svg` renders a
-   PNG). Never leave the purple ticker monogram on a live memo.
-3. `npx astro build` → check `/memos/` (card in the right section, counts in the jump
-   pills) and `/memos/<slug>/`.
-4. Commit + push → auto-deploy.
-
-### Validation
-- [ ] Memo appears under the right market section and in the home "Position Memos" strip
-- [ ] Status dot colour: Holding green, Watching purple, Closed grey
-- [ ] Dark mode fine; article back link returns to the market anchor
-
----
-
 ## Task: First deploy (pending Sema's OK)
 
 ### Prerequisites
@@ -242,6 +193,7 @@ Sema has reviewed the local site and said deploy.
 
 ## Changelog
 
+- 2026-11-26 (later): **Position Memos removed from the public site** (Sema). Deleted `/memos/` pages, MemoCard, the memos collection + content (BTC, ETH, S&P 500) and logos, the home strip, footer link, About card, RSS items and the admin section. Old memos are recoverable from git history (before this commit). Don't re-add without Sema asking.
 - 2026-11-26: About projects split into two tabs (Sema): **DeFi Course** (DeFi Course + Position Memos) and **Financial Dashboards** (Stablecoin APY, Russian Portfolio, US Portfolio Valuation + new CNY Bonds → https://lopushokbot.github.io/cny-bonds/ (public market-only page from `~/cny-bonds-dashboard`, weekly on Wednesdays) and Deposits & Savings Rates → https://lopushokbot.github.io/ru-deposits-dashboard/). `SITE.projects.cnyBondsDashboard` / `depositsDashboard`. `about/#dashboards` deep-links the second tab.
 - 2026-10-26: About avatar photo removed (Sema). Standardized post cards: every card fills its grid cell (equal heights per row), same divider-footer on setup/long-read/memo/Telegram cards, clamped titles/descriptions, Telegram previews collapse blank lines + show bare URLs as domain (fixes overflow), 8-line clamp (3 with photo). Retitled 3 "Всем привет!" posts (#318, #319, #334); autopublish `description()` now drops a bare opening greeting.
 - 2026-10-20: Oct long read = #335 (rich post, recovered from the app); NYC #336 skipped per Sema (lifestyle). Bot inbox for rich posts (tg-inbox.yml + scripts/lib/rich.mjs). Video embeds, 2-col photo grid, reaction/link-preview leak fix (innerDiv). Memos out of header nav; X link on About/Telegram/footer.
