@@ -54,58 +54,84 @@ import { SITE, url } from '../lib/config';
     <div class="projects reveal">
       <h2 class="projects-title">My small investment-related projects</h2>
       <p class="projects-sub">
-        Where I go deeper — a free DeFi course, live rates and portfolio dashboards, and the
-        memos behind my positions.
+        Where I go deeper — a free DeFi course and the memos behind my positions, plus the
+        financial dashboards I use to track markets and my own money.
       </p>
-      <div class="project-grid">
-        <a class="card project" href={SITE.projects.defiCourse} target="_blank" rel="noopener">
-          <span class="project-logo">
-            <img src={url('logos/defi-course.png')} alt="DeFi Course" />
-          </span>
-          <h3>DeFi Course</h3>
-          <p>A free, hands-on course on earning extra yield on your crypto — start to finish.</p>
-          <span class="project-link">Open the course →</span>
-        </a>
 
-        <a class="card project" href={SITE.projects.apyDashboard} target="_blank" rel="noopener">
-          <span class="project-logo">
-            <img src={url('logos/dashboard.png')} alt="Stablecoin APY Dashboard" />
-          </span>
-          <h3>Stablecoin APY Dashboard</h3>
-          <p>Live yields across the top stablecoin protocols, refreshed daily from direct APIs.</p>
-          <span class="project-link">View the dashboard →</span>
-        </a>
+      <div class="project-tabs" role="tablist" aria-label="Projects">
+        <button class="tab-btn is-active" role="tab" id="tab-course" aria-controls="panel-course" aria-selected="true" data-tab="course">DeFi Course</button>
+        <button class="tab-btn" role="tab" id="tab-dashboards" aria-controls="panel-dashboards" aria-selected="false" tabindex="-1" data-tab="dashboards">Financial Dashboards</button>
+      </div>
 
-        <a class="card project" href={SITE.projects.ruDashboard} target="_blank" rel="noopener">
-          <span class="project-logo">
-            <img src={url('logos/dashboard.png')} alt="Russian Portfolio Dashboard" />
-          </span>
-          <h3>Russian Portfolio Dashboard</h3>
-          <p>A live dashboard tracking my Russian equity portfolio, updated automatically.</p>
-          <span class="project-link">View the dashboard →</span>
-        </a>
+      <div class="project-panel" role="tabpanel" id="panel-course" aria-labelledby="tab-course">
+        <div class="project-grid">
+          <a class="card project" href={SITE.projects.defiCourse} target="_blank" rel="noopener">
+            <span class="project-logo">
+              <img src={url('logos/defi-course.png')} alt="DeFi Course" />
+            </span>
+            <h3>DeFi Course</h3>
+            <p>A free, hands-on course on earning extra yield on your crypto — start to finish.</p>
+            <span class="project-link">Open the course →</span>
+          </a>
 
-        <a class="card project" href={SITE.projects.usDashboard} target="_blank" rel="noopener">
-          <span class="project-logo">
-            <img src={url('logos/dashboard.png')} alt="US Portfolio Valuation Dashboard" />
-          </span>
-          <h3>US Portfolio Valuation</h3>
-          <p>Trailing and forward P/E of my US holdings against their peers and the S&amp;P 500, with prices refreshed daily.</p>
-          <span class="project-link">View the dashboard →</span>
-        </a>
+          <a class="card project" href={url('memos/')}>
+            <span class="project-logo project-logo-memo" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 5.5h12.5L30 12v20.5a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2v-25a2 2 0 0 1 2-2z" />
+                <path d="M23 5.5V12h7" />
+                <path d="M14 20h11M14 25.5h11M14 31h7" />
+              </svg>
+            </span>
+            <h3>Position Memos</h3>
+            <p>Why I hold what I hold — the thesis, the risks and the sell triggers for every position, by market.</p>
+            <span class="project-link">Read the memos →</span>
+          </a>
+        </div>
+      </div>
 
-        <a class="card project" href={url('memos/')}>
-          <span class="project-logo project-logo-memo" aria-hidden="true">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M11 5.5h12.5L30 12v20.5a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2v-25a2 2 0 0 1 2-2z" />
-              <path d="M23 5.5V12h7" />
-              <path d="M14 20h11M14 25.5h11M14 31h7" />
-            </svg>
-          </span>
-          <h3>Position Memos</h3>
-          <p>Why I hold what I hold — the thesis, the risks and the sell triggers for every position, by market.</p>
-          <span class="project-link">Read the memos →</span>
-        </a>
+      <div class="project-panel" role="tabpanel" id="panel-dashboards" aria-labelledby="tab-dashboards" hidden>
+        <div class="project-grid">
+          <a class="card project" href={SITE.projects.apyDashboard} target="_blank" rel="noopener">
+            <span class="project-logo">
+              <img src={url('logos/dashboard.png')} alt="Stablecoin APY Dashboard" />
+            </span>
+            <h3>Stablecoin APY Dashboard</h3>
+            <p>Live yields across the top stablecoin protocols, refreshed daily from direct APIs.</p>
+            <span class="project-link">View the dashboard →</span>
+          </a>
+          <a class="card project" href={SITE.projects.ruDashboard} target="_blank" rel="noopener">
+            <span class="project-logo">
+              <img src={url('logos/dashboard.png')} alt="Russian Portfolio Dashboard" />
+            </span>
+            <h3>Russian Portfolio Dashboard</h3>
+            <p>A live dashboard tracking my Russian equity portfolio, updated automatically.</p>
+            <span class="project-link">View the dashboard →</span>
+          </a>
+          <a class="card project" href={SITE.projects.usDashboard} target="_blank" rel="noopener">
+            <span class="project-logo">
+              <img src={url('logos/dashboard.png')} alt="US Portfolio Valuation" />
+            </span>
+            <h3>US Portfolio Valuation</h3>
+            <p>Trailing and forward P/E of my US holdings against their peers and the S&amp;P 500, with prices refreshed daily.</p>
+            <span class="project-link">View the dashboard →</span>
+          </a>
+          <a class="card project" href={SITE.projects.cnyBondsDashboard} target="_blank" rel="noopener">
+            <span class="project-logo">
+              <img src={url('logos/dashboard.png')} alt="CNY Bonds" />
+            </span>
+            <h3>CNY Bonds</h3>
+            <p>Yuan bonds on the Moscow Exchange — yields, the OFZ CNY curve and a risk-adjusted top 7, updated every Wednesday.</p>
+            <span class="project-link">View the dashboard →</span>
+          </a>
+          <a class="card project" href={SITE.projects.depositsDashboard} target="_blank" rel="noopener">
+            <span class="project-logo">
+              <img src={url('logos/dashboard.png')} alt="Deposits &amp; Savings Rates" />
+            </span>
+            <h3>Deposits &amp; Savings Rates</h3>
+            <p>Deposit and savings-account rates for premium clients of Russia’s largest banks, plus money-market funds, refreshed daily.</p>
+            <span class="project-link">View the dashboard →</span>
+          </a>
+        </div>
       </div>
     </div>
 
@@ -123,6 +149,34 @@ import { SITE, url } from '../lib/config';
     </div>
   </section>
 </Base>
+
+<script>
+  // Projects tabs: click / arrow keys; #dashboards in the URL opens the second tab.
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn'));
+  const show = (name: string, focus = false) => {
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === name;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls') || '');
+      if (panel) panel.hidden = !on;
+      if (on && focus) t.focus();
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => {
+      show(t.dataset.tab!);
+      history.replaceState(null, '', t.dataset.tab === 'dashboards' ? '#dashboards' : location.pathname);
+    });
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      show(next.dataset.tab!, true);
+    });
+  });
+  if (location.hash === '#dashboards') show('dashboards');
+</script>
 
 <style>
   .page-hero {
@@ -154,6 +208,40 @@ import { SITE, url } from '../lib/config';
     text-align: justify;
     hyphens: auto;
     -webkit-hyphens: auto;
+  }
+  .project-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+  }
+  .tab-btn {
+    padding: 8px 18px;
+    border-radius: 980px;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .tab-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .tab-btn.is-active {
+    background: var(--text);
+    border-color: var(--text);
+    color: var(--bg);
+  }
+  .tab-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .project-panel[hidden] {
+    display: none;
   }
   .project-grid {
     display: grid;

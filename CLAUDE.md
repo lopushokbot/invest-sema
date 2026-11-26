@@ -169,10 +169,14 @@ invest-sema/
   ETH (Crypto), S&P 500 (US). Home has a "Position Memos" strip (latest 3); Memos is in
   the footer (removed from the header nav 2026-10-20 per Sema); memos are in the RSS feed and the admin (third CMS section).
 - About page: Sema's own copy (title "(Hopefully) Useful thoughts about markets", intro,
-  "How I think", "The fine print"). "My small investment-related projects" section has 5
-  cards — DeFi Course, Stablecoin APY Dashboard, Russian Portfolio Dashboard, US
-  Portfolio Valuation, Position Memos (internal link; replaced the DeFi Alpha Chat card
-  on 2026-09-07 per Sema — `defiAlphaChat` removed from `SITE.projects`). About is in the nav.
+  "How I think", "The fine print"). "My small investment-related projects" section is split
+  into **two tabs** (Sema, 2026-11-26): **DeFi Course** (DeFi Course + Position Memos cards)
+  and **Financial Dashboards** (Stablecoin APY, Russian Portfolio, US Portfolio Valuation,
+  CNY Bonds, Deposits & Savings Rates). Pill tabs styled like the long-read filters, ARIA
+  tablist + arrow keys; `about/#dashboards` opens the second tab. URLs in `SITE.projects`.
+  CNY Bonds links to the PUBLIC market-only page (github.com/lopushokbot/cny-bonds, pushed
+  weekly from `~/cny-bonds-dashboard`); Sema's positions stay private (Telegram only).
+  About is in the nav.
 - Setups page is **month-grouped** (header + count), same as Long Reads.
 - **Admin panel (Sema self-serve): Sveltia CMS at `public/admin/`** — three sections
   (Long Reads, Weekly Setups, Position Memos). Local editing via `Invest Sema Admin.command` ("Work with

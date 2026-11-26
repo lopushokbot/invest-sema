@@ -14,6 +14,8 @@ export const SITE = {
     apyDashboard: 'https://lopushokbot.github.io/portfolio-dashboard/apy_dashboard.html',
     ruDashboard: 'https://lopushokbot.github.io/ru-portfolio-dashboard/',
     usDashboard: 'https://lopushokbot.github.io/us-portfolio-dashboard/',
+    depositsDashboard: 'https://lopushokbot.github.io/ru-deposits-dashboard/',
+    cnyBondsDashboard: 'https://lopushokbot.github.io/cny-bonds/',
   },
 };
 

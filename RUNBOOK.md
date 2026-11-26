@@ -242,6 +242,7 @@ Sema has reviewed the local site and said deploy.
 
 ## Changelog
 
+- 2026-11-26: About projects split into two tabs (Sema): **DeFi Course** (DeFi Course + Position Memos) and **Financial Dashboards** (Stablecoin APY, Russian Portfolio, US Portfolio Valuation + new CNY Bonds → https://lopushokbot.github.io/cny-bonds/ (public market-only page from `~/cny-bonds-dashboard`, weekly on Wednesdays) and Deposits & Savings Rates → https://lopushokbot.github.io/ru-deposits-dashboard/). `SITE.projects.cnyBondsDashboard` / `depositsDashboard`. `about/#dashboards` deep-links the second tab.
 - 2026-10-26: About avatar photo removed (Sema). Standardized post cards: every card fills its grid cell (equal heights per row), same divider-footer on setup/long-read/memo/Telegram cards, clamped titles/descriptions, Telegram previews collapse blank lines + show bare URLs as domain (fixes overflow), 8-line clamp (3 with photo). Retitled 3 "Всем привет!" posts (#318, #319, #334); autopublish `description()` now drops a bare opening greeting.
 - 2026-10-20: Oct long read = #335 (rich post, recovered from the app); NYC #336 skipped per Sema (lifestyle). Bot inbox for rich posts (tg-inbox.yml + scripts/lib/rich.mjs). Video embeds, 2-col photo grid, reaction/link-preview leak fix (innerDiv). Memos out of header nav; X link on About/Telegram/footer.
 
