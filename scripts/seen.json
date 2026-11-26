@@ -97,6 +97,16 @@
     344,
     345,
     346,
-    347
-  ]
+    347,
+    350,
+    361
+  ],
+  "blocked": {
+    "360": {
+      "since": "2026-11-25",
+      "tries": 1,
+      "reason": "unreadable media",
+      "link": "https://t.me/investsyoma/360"
+    }
+  }
 }
