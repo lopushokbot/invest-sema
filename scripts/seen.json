@@ -106,7 +106,7 @@
   "blocked": {
     "360": {
       "since": "2026-11-25",
-      "tries": 10,
+      "tries": 11,
       "reason": "unreadable media",
       "link": "https://t.me/investsyoma/360"
     }
