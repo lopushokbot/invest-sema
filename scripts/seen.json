@@ -106,9 +106,15 @@
   "blocked": {
     "360": {
       "since": "2026-11-25",
-      "tries": 11,
+      "tries": 12,
       "reason": "unreadable media",
       "link": "https://t.me/investsyoma/360"
+    },
+    "364": {
+      "since": "2026-12-07",
+      "tries": 1,
+      "reason": "unreadable media",
+      "link": "https://t.me/investsyoma/364"
     }
   }
 }
