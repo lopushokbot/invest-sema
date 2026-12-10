@@ -17,7 +17,7 @@ Market wealth is heavily skewed toward a very small minority of companies.
 
 Kobeissi Letter
 
-![3,44% компаний создали всё богатство рынка США с 1926](/invest-sema/images/tg/263.jpg)
+![3,44% компаний создали всё богатство рынка США с 1926](/images/tg/263.jpg)
 
 ---
 

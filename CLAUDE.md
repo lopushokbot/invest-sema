@@ -9,10 +9,10 @@ member login can be added later without a rewrite.
 ## Live URLs
 | Environment | URL |
 |-------------|-----|
-| Live | https://lopushokbot.github.io/invest-sema/ (after first deploy) |
+| Live | https://investsema.com/ (custom domain since 2026-12-10; old lopushokbot.github.io/invest-sema/ redirects) |
 | GitHub | https://github.com/lopushokbot/invest-sema (created at deploy time) |
 | Local path | /Users/iibot/Documents/ppppp/workspace/invest-sema/ |
-| Local preview | `npx astro preview --port 4322` → http://localhost:4322/invest-sema/ |
+| Local preview | `npx astro preview --port 4322` → http://localhost:4322/ |
 
 ## Tech Stack
 - **Astro 5** (static output) + @astrojs/mdx, @astrojs/rss, @astrojs/sitemap
@@ -23,7 +23,7 @@ member login can be added later without a rewrite.
 ## Architecture
 ```
 invest-sema/
-├── astro.config.mjs        — site/base config (base: /invest-sema, trailingSlash always)
+├── astro.config.mjs        — site config (site: https://investsema.com, base: / — custom domain, trailingSlash always)
 ├── src/
 │   ├── lib/config.ts       — SITE constants (name, telegram channel), url() base helper
 │   ├── lib/telegram.ts     — build-time scrape of t.me/s/investsyoma (fails soft → CTA card)
@@ -81,21 +81,28 @@ invest-sema/
   (button), footer.
 
 ## Deployment
-- **Status: LIVE (deployed 2026-07-23) → https://lopushokbot.github.io/invest-sema/**
+- **Custom domain (2026-12-10): https://investsema.com** — registered at Cloudflare
+  (registrar + DNS; account logged in in Sema's Chrome). DNS-only (grey cloud) records:
+  apex A → 185.199.108/109/110/111.153, AAAA → 2606:50c0:8000–8003::153,
+  `www` CNAME → lopushokbot.github.io. `public/CNAME` = investsema.com; Pages custom
+  domain = investsema.com, HTTPS enforced (GitHub-issued cert). Site builds with base `/`,
+  so all asset paths are root-absolute (`/images/tg/…`, `/fonts/…`). The old
+  lopushokbot.github.io/invest-sema/ URL redirects to the domain.
+- **Status: LIVE (deployed 2026-07-23) → https://investsema.com/**
 - Repo `lopushokbot/invest-sema` (public), Pages source = GitHub Actions.
   `.github/workflows/deploy.yml` builds + deploys on push to main, daily at 19:00 UTC
   (23:00 Dubai — also runs auto-publish; feed refreshes every build), and on manual
   dispatch (`gh workflow run deploy.yml`). Auto-publish steps are gated
   `if: github.event_name != 'push'` so they run on the cron/dispatch, not on our own
   content commits. To ship changes: commit + push to main → auto-deploys in ~1–2 min.
-- **Posting from the live admin** (`/invest-sema/admin/`): "Sign In Using Access Token"
+- **Posting from the live admin** (`https://investsema.com/admin/`): "Sign In Using Access Token"
   with a GitHub fine-grained PAT (repo `lopushokbot/invest-sema`, Contents: Read+Write).
   Publish commits to main → auto-deploy. Sema creates the PAT once; nothing else needed.
 
 ## Known Issues & Gotchas
 - `npx astro build` must run **from the project dir** — from elsewhere npx resolves a
   bare vite and errors with a confusing stack.
-- Font CSS uses absolute `/invest-sema/fonts/...` URLs (global.css can't use the url()
+- Font CSS uses absolute `/fonts/...` URLs (global.css can't use the url()
   helper). If the base path ever changes, update `src/styles/global.css` @font-face too.
 - `src/lib/telegram.ts` sanitizer uses control-char sentinels (0x01–0x05) — they are
   intentional, invisible in editors; don't "clean them up".

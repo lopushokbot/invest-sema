@@ -86,14 +86,14 @@ async function toRecord(msg, { token, call, fetchMedia }) {
       photoN += 1;
       const name = photoN === 1 ? `${id}.jpg` : `${id}-${photoN}.jpg`;
       if (fetchMedia) await download(token, call, best.file_id, join(IMG_DIR, name));
-      return `/invest-sema/images/tg/${name}`;
+      return `/images/tg/${name}`;
     }
     const file = b.video || b.animation;
     if (!file || (file.file_size && file.file_size > VIDEO_MAX_BYTES)) return null; // stays on Telegram
     videoN += 1;
     const name = `${id}-v${videoN}.mp4`;
     if (fetchMedia) await download(token, call, file.file_id, join(IMG_DIR, name));
-    return `/invest-sema/images/tg/${name}`;
+    return `/images/tg/${name}`;
   };
 
   const blocks = msg.rich_message.blocks || [];

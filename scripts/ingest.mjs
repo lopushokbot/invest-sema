@@ -206,7 +206,7 @@ async function pull() {
       const name = i === 0 ? `${p.id}.jpg` : `${p.id}-${i + 1}.jpg`;
       try {
         await download(p.photos[i], join(IMG_DIR, name));
-        localPhotos.push(`/invest-sema/images/tg/${name}`);
+        localPhotos.push(`/images/tg/${name}`);
       } catch (e) {
         console.error(`  ! photo ${p.id}#${i + 1} failed: ${e.message}`);
       }
@@ -224,10 +224,10 @@ async function pull() {
         if (p.posters[i]) {
           try {
             await download(p.posters[i], join(IMG_DIR, `${name}.jpg`));
-            poster = `/invest-sema/images/tg/${name}.jpg`;
+            poster = `/images/tg/${name}.jpg`;
           } catch {}
         }
-        localVideos.push({ src: `/invest-sema/images/tg/${name}.mp4`, poster });
+        localVideos.push({ src: `/images/tg/${name}.mp4`, poster });
       } catch (e) {
         console.error(`  ! video ${p.id}#${i + 1} failed: ${e.message}`);
       }

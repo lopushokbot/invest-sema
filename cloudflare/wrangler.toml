@@ -1,0 +1,12 @@
+# Serves https://investsema.com from the GitHub Pages build (lopushokbot.github.io/invest-sema).
+# GitHub Actions keeps building + deploying to Pages as before; this Worker only fronts it.
+# Deploy: cd cloudflare && npx wrangler deploy   (custom domains auto-create DNS + certs)
+name = "investsema"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+routes = [
+  { pattern = "investsema.com", custom_domain = true },
+  { pattern = "www.investsema.com", custom_domain = true },
+]

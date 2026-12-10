@@ -25,6 +25,12 @@ const ogImageAbs = new URL(ogImage, Astro.site);
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      // Old GitHub Pages URL → custom domain (the Worker on investsema.com fronts this origin).
+      if (location.hostname.endsWith('github.io')) {
+        location.replace('https://investsema.com' + (location.pathname.replace(/^\/invest-sema/, '') || '/') + location.search + location.hash);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />

@@ -3,8 +3,7 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://lopushokbot.github.io',
-  base: '/invest-sema',
+  site: 'https://investsema.com',
   trailingSlash: 'always',
   integrations: [mdx(), sitemap()],
   build: {

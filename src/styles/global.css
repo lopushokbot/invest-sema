@@ -7,49 +7,49 @@
 /* ---------- Fonts ---------- */
 @font-face {
   font-family: 'New York XL';
-  src: url('/invest-sema/fonts/NewYorkExtraLarge-Semibold.woff2') format('woff2');
+  src: url('/fonts/NewYorkExtraLarge-Semibold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'New York XL';
-  src: url('/invest-sema/fonts/NewYorkExtraLarge-Bold.woff2') format('woff2');
+  src: url('/fonts/NewYorkExtraLarge-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'New York L';
-  src: url('/invest-sema/fonts/NewYorkLarge-Semibold.woff2') format('woff2');
+  src: url('/fonts/NewYorkLarge-Semibold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'New York L';
-  src: url('/invest-sema/fonts/NewYorkLarge-Regular.woff2') format('woff2');
+  src: url('/fonts/NewYorkLarge-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'New York L';
-  src: url('/invest-sema/fonts/NewYorkLarge-RegularItalic.woff2') format('woff2');
+  src: url('/fonts/NewYorkLarge-RegularItalic.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'InterVariable';
-  src: url('/invest-sema/fonts/InterVariable.woff2') format('woff2');
+  src: url('/fonts/InterVariable.woff2') format('woff2');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'InterVariable';
-  src: url('/invest-sema/fonts/InterVariable-Italic.woff2') format('woff2');
+  src: url('/fonts/InterVariable-Italic.woff2') format('woff2');
   font-weight: 100 900;
   font-style: italic;
   font-display: swap;

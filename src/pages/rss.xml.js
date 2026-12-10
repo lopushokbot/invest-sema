@@ -11,14 +11,14 @@ export async function GET(context) {
       title: p.data.title,
       description: p.data.description,
       pubDate: p.data.date,
-      link: `/invest-sema/longreads/${p.id}/`,
+      link: `/longreads/${p.id}/`,
       categories: ['Long Read', ...p.data.tags],
     })),
     ...setups.map((p) => ({
       title: p.data.title,
       description: p.data.description,
       pubDate: p.data.date,
-      link: `/invest-sema/setups/${p.id}/`,
+      link: `/setups/${p.id}/`,
       categories: [p.data.type, ...p.data.tags],
     })),
   ].sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());

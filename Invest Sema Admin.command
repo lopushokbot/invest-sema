@@ -17,7 +17,7 @@ if [ ! -d node_modules ]; then
 fi
 
 # Open the admin once the server is up
-( sleep 5; open "http://localhost:4321/invest-sema/admin/" ) &
+( sleep 5; open "http://localhost:4321/admin/" ) &
 
-# Serve the site (the admin lives at /invest-sema/admin/)
+# Serve the site (the admin lives at /admin/)
 npm run admin

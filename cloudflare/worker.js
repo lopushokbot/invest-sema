@@ -1,0 +1,42 @@
+// investsema.com → GitHub Pages origin (lopushokbot.github.io/invest-sema).
+const ORIGIN = 'https://lopushokbot.github.io';
+const PREFIX = '/invest-sema';
+const APEX = 'investsema.com';
+
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+
+    // www → apex, http → https
+    if (url.hostname !== APEX || url.protocol !== 'https:') {
+      url.hostname = APEX;
+      url.protocol = 'https:';
+      return Response.redirect(url.toString(), 301);
+    }
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
+    }
+
+    const upstream = new URL(PREFIX + url.pathname + url.search, ORIGIN);
+    const res = await fetch(upstream.toString(), {
+      method: request.method,
+      headers: { 'Accept': request.headers.get('Accept') || '*/*',
+                 'Accept-Encoding': request.headers.get('Accept-Encoding') || '' },
+      redirect: 'manual',
+      cf: { cacheTtl: 300, cacheEverything: true },
+    });
+
+    const headers = new Headers(res.headers);
+    // Rewrite GitHub's redirects (e.g. /about → /about/) back onto the domain.
+    const loc = headers.get('Location');
+    if (loc) {
+      const l = new URL(loc, upstream);
+      if (l.hostname === 'lopushokbot.github.io' && l.pathname.startsWith(PREFIX)) {
+        headers.set('Location', `https://${APEX}${l.pathname.slice(PREFIX.length) || '/'}${l.search}${l.hash}`);
+      }
+    }
+    for (const h of ['x-github-request-id', 'x-served-by', 'x-cache', 'x-cache-hits', 'x-timer', 'x-fastly-request-id', 'via']) headers.delete(h);
+    headers.set('Strict-Transport-Security', 'max-age=31536000');
+    return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
+  },
+};

@@ -7,8 +7,8 @@
 | Task | Command / Steps |
 |------|----------------|
 | Build | `cd /Users/iibot/Documents/ppppp/workspace/invest-sema && npx astro build` |
-| Preview locally | `npx astro preview --port 4322` → http://localhost:4322/invest-sema/ |
-| **Admin panel (Sema self-serve)** | Double-click `Invest Sema Admin.command`, or live `/invest-sema/admin/` — see task below |
+| Preview locally | `npx astro preview --port 4322` → http://localhost:4322/ |
+| **Admin panel (Sema self-serve)** | Double-click `Invest Sema Admin.command`, or live `/admin/` — see task below |
 | Publish a long read | Admin → Long Reads → New, OR add file to `src/content/longreads/`, build, push |
 | Publish a setup | Admin → Weekly Setups → New, OR add file to `src/content/setups/`, build, push |
 | Refresh Telegram feed | Any rebuild/deploy does it (daily action also does it) |
@@ -87,7 +87,7 @@ Don't do this while Sema is actively using the Mac — focus jumps break the cli
 The panel lives at `public/admin/` (config in `public/admin/config.yml`). Two sections:
 **Long Reads** → `src/content/longreads/`, **Weekly Setups** → `src/content/setups/`.
 Fields match the content schemas exactly; images upload to `public/images/uploads/`
-(path prefixed with the `/invest-sema` base via `public_folder`). `assetUrl()` in
+(path set via `public_folder`). `assetUrl()` in
 `src/lib/config.ts` resolves cover paths whether relative or already base-absolute.
 
 Two ways to use it:
@@ -97,7 +97,7 @@ Two ways to use it:
   → pick the `invest-sema` folder → write → **Save**. Writes straight to the content files
   on disk (needs Chrome/Edge — File System Access API). Then someone runs a deploy to push.
 - **Hosted, from anywhere incl. phone (after first deploy):** go to
-  `https://lopushokbot.github.io/invest-sema/admin/` → **"Sign In Using Access Token"** →
+  `https://investsema.com/admin/` → **"Sign In Using Access Token"** →
   paste a GitHub fine-grained PAT (repo `lopushokbot/invest-sema`, Contents: Read+Write) →
   write → **Publish**. That commits to `main`; the deploy Action rebuilds the live site in
   ~1–2 min. No OAuth app / Cloudflare worker required. The token is stored in the browser.
@@ -127,7 +127,7 @@ Sema sends text (any format — voice note transcript, doc, rough notes) and say
    Body in markdown…
    ```
 2. **Images**: drop files into `public/images/<slug>/`, reference as
-   `![Alt text](/invest-sema/images/<slug>/photo.jpg)` — absolute path incl. base.
+   `![Alt text](/images/<slug>/photo.jpg)` — absolute path incl. base.
    Add `*Caption text*` on the next line for a styled caption.
 3. **Charts** (needs `.mdx`): after frontmatter add
    `import Chart from '../../components/Chart.astro';` then
@@ -168,7 +168,7 @@ Sema has reviewed the local site and said deploy.
    `gh api -X POST repos/lopushokbot/invest-sema/pages -f build_type=workflow`
 5. `gh workflow run deploy.yml` (or push triggers it) — wait for green:
    `gh run watch`
-6. Verify https://lopushokbot.github.io/invest-sema/ (pages, fonts, Telegram feed, OG tags).
+6. Verify https://investsema.com/ (pages, fonts, Telegram feed, OG tags).
 7. Update CLAUDE.md here + root CLAUDE.md Known Projects + memory to "deployed".
 
 ---
@@ -205,7 +205,7 @@ Sema has reviewed the local site and said deploy.
 |------|--------|
 | 2026-08-27 | **Published the 2nd August long read (#332, Aug 26) — "Немного о ситуации на рынках".** Why it never auto-published: Telegram's public preview renders that message as *"Please open Telegram to view this post"* and exposes **no text and no media URLs**, while the desktop app shows the full post. Trigger unconfirmed — the message contains a custom/premium Pepe emoji and is marked "edited"; neither is proven to be the cause. What IS measurable: a fresh scrape returns 0 characters of text for #332 while every other August post returns its text (#318 370, #319 263, #328 3651, #330 176, #331 55). `/s/`, `?embed=1`, the post page and its OG tags all return zero text, so ingest saw an empty post and autopublish skipped it as media-only. **Recovery procedure that worked (reuse it):** `open "tg://resolve?domain=investsyoma&post=<id>"` to jump the desktop app to the post, then `screencapture -x -o` (needs `dangerouslyDisableSandbox`) and read the crops. The Telegram window is small and the pinned-message bar overlays the top of the chat — jumping to a *neighbouring* post and burst-capturing 8–10 frames during the scroll animation gets the parts that don't fit on one screen. Text transcribed verbatim (his `-` separators escaped as `\-` so markdown doesn't turn them into bullets); the portfolio donut (BTC 77.4 / ETH 11.8 / HYPE 4.7 / AAVE 2.3 / BNB 1.5 / PEPE 1.1 / JUP 0.6 / PUMP 0.5) cropped from the capture to `public/images/tg/332.jpg` with his caption "Мой потфель на 26/08/26". The custom Pepe emoji has no Unicode equivalent and was dropped. August now has 2 long reads (#328, #332). **Pipeline hardened:** `ingest.mjs` sets `unreadable` on posts with the `message_media_not_supported` block and no text; `autopublish.mjs` holds those in `seen.blocked` for `RETRY_DAYS = 14` and logs `! #<id> NEEDS ATTENTION` instead of silently marking them handled. Also confirmed the rest of August is correct: #319 (Aug 3) is a setup, #330 a setup, #323/#329/#331 correctly skipped.
 | 2026-07-23 | **Bloom-style restyle (LOCAL PREVIEW ONLY — uncommitted working-tree changes; live site still on the old blue theme until Sema approves).** Reskinned to the Framer "Bloom" aesthetic using the logo's green (#10d090) + indigo (#5030e0), no pink. Changes in global.css tokens + Base.astro header: soft green→lavender fixed gradient background (--page-bg), floating pill nav + round glass theme toggle, pill badge eyebrows, green tag pills, purple primary / lavender ghost buttons, 26px card radius, deeper indigo ink (#17163a), warm soft shadows. Dark mode = deep indigo-black (#0a0912) with green/purple. Structure/sections all unchanged. OG card regenerated to match. To ship once approved: `git add -A && git commit && git push` (auto-deploys). To discard: `git checkout .`. |
-| 2026-07-23 | **DEPLOYED.** Created public repo lopushokbot/invest-sema, pushed, enabled Pages (Actions source), deploy workflow succeeded. Live at https://lopushokbot.github.io/invest-sema/ — all pages/assets/RSS/sitemap/fonts/logo 200, Telegram feed populated at build. Future changes: commit + push to main → auto-deploy. Sema can now post from the live /admin/ via a GitHub PAT ("Sign In Using Access Token"). |
+| 2026-07-23 | **DEPLOYED.** Created public repo lopushokbot/invest-sema, pushed, enabled Pages (Actions source), deploy workflow succeeded. Live at https://investsema.com/ — all pages/assets/RSS/sitemap/fonts/logo 200, Telegram feed populated at build. Future changes: commit + push to main → auto-deploy. Sema can now post from the live /admin/ via a GitHub PAT ("Sign In Using Access Token"). |
 | 2026-07-23 | Setups page now month-grouped (headers + counts), matching Long Reads. About page rewritten with Sema's own copy (title "(Hopefully) Useful thoughts about markets"; typos fixed; "The fine print" kept verbatim). Projects section renamed "My small investment-related projects" and Russian Portfolio Dashboard added (SITE.projects.ruDashboard → lopushokbot.github.io/ru-portfolio-dashboard/). |
 | 2026-07-23 | Promoted 3 posts to long reads per Sema (he judges some image-heavy short posts as long reads — his call beats word count). #282 Feb 28 "no fuel" (US/Crypto). #266 Nov 3 crypto watchlist screenshot (BTC/ETH/SOL/HYPE/PUMP/AAVE). #274 Jan 21 Trump/Greenland tariffs screenshot. His "March 1/4" date refs were off — those dates are a crisis-characters meme (#284) + a Dubai joke (#285); matched instead by his descriptions (Trump picture → #274, crypto graph → #266). Confirmed no long reads exist before Oct 2025 (channel start Apr 2022 = short calls + lifestyle only). |
 | 2026-07-23 | Display per Sema. Re-tiered 3 too-short "long reads" to setups (#265 53w, #206 26w, #272 31w) so long reads are uniformly substantial (that's why Oct looked overloaded). Long Reads: kept **month grouping** with a **big box per long read** (1/month → full-width, 2 → side by side) and each box shows its EXACT date. Home leads with "THE LONG READ · [month]" big box. Two card styles: big long-read box + compact setup card. |

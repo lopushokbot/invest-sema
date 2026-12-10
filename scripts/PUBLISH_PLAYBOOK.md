@@ -29,7 +29,7 @@ cd /Users/iibot/Documents/ppppp/workspace/invest-sema
 node scripts/ingest.mjs pull
 ```
 Reads `scripts/.cache/pending.json` — an array of new posts, each:
-`{ id, date (YYYY-MM-DD), link, words, hasVideo, photos:[/invest-sema/…], text }`.
+`{ id, date (YYYY-MM-DD), link, words, hasVideo, photos:[/…], text }`.
 If empty → nothing to do, stop.
 
 ### 2. Triage each pending post
@@ -72,7 +72,7 @@ states a thesis, keep his "what proves it wrong" line if present.
 `photos`, insert on its own line where it makes sense (usually after the relevant
 paragraph or at the end):
 ```
-![<short Russian alt from context>](/invest-sema/images/tg/<id>.jpg)
+![<short Russian alt from context>](/images/tg/<id>.jpg)
 ```
 End every file with the original-post link:
 ```

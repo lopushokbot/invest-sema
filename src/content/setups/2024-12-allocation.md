@@ -9,7 +9,7 @@ markets: [Crypto]
 
 Для всех просящих. Allocation потфеля на данный момент
 
-![Allocation портфеля на данный момент](/invest-sema/images/tg/126.jpg)
+![Allocation портфеля на данный момент](/images/tg/126.jpg)
 
 ---
 

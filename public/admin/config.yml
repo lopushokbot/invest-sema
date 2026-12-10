@@ -12,12 +12,12 @@ backend:
 # Lets `npm run admin` write posts straight to disk locally, no login required.
 local_backend: true
 
-site_url: https://lopushokbot.github.io/invest-sema/
-display_url: https://lopushokbot.github.io/invest-sema/
+site_url: https://investsema.com/
+display_url: https://investsema.com/
 
 # Uploaded images (covers, in-body photos) go here; the public path carries the base.
 media_folder: "public/images/uploads"
-public_folder: "/invest-sema/images/uploads"
+public_folder: "/images/uploads"
 
 # Show a friendly editing experience
 editor:

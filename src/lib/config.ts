@@ -8,7 +8,7 @@ export const SITE = {
   telegramUrl: 'https://t.me/investsyoma',
   x: '_s1mooon_',
   xUrl: 'https://x.com/_s1mooon_',
-  url: 'https://lopushokbot.github.io/invest-sema/',
+  url: 'https://investsema.com/',
   projects: {
     defiCourse: 'https://lopushokbot.github.io/defi-course/',
     apyDashboard: 'https://lopushokbot.github.io/portfolio-dashboard/apy_dashboard.html',
@@ -19,7 +19,7 @@ export const SITE = {
   },
 };
 
-/** Join a site-internal path with the deploy base (/invest-sema/). */
+/** Join a site-internal path with the deploy base (/). */
 export function url(path: string): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   if (path === '' || path === '/') return base + '/';
