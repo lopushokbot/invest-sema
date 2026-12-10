@@ -99,20 +99,15 @@
     346,
     347,
     350,
+    360,
     361,
     362,
     363
   ],
   "blocked": {
-    "360": {
-      "since": "2026-11-25",
-      "tries": 13,
-      "reason": "unreadable media",
-      "link": "https://t.me/investsyoma/360"
-    },
     "364": {
       "since": "2026-12-07",
-      "tries": 2,
+      "tries": 3,
       "reason": "unreadable media",
       "link": "https://t.me/investsyoma/364"
     }
