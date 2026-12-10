@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import TelegramStrip from '../components/TelegramStrip.astro';
-import SocialIcon from '../components/SocialIcon.astro';
 import { SITE, url } from '../lib/config';
 import { fetchTelegramPosts } from '../lib/telegram';
 
@@ -9,27 +8,27 @@ const posts = await fetchTelegramPosts(9);
 
 const socials = [
   {
-    key: 'telegram' as const,
+    key: 'telegram',
+    logo: 'logos/telegram.svg',
     name: 'Telegram',
     handle: `@${SITE.telegram}`,
     href: SITE.telegramUrl,
-    text: 'The daily stream: what I’m watching, quick market reactions and the life around investing. Long reads and setups land here first.',
     cta: 'Subscribe',
   },
   {
-    key: 'threads' as const,
+    key: 'threads',
+    logo: 'logos/threads.png',
     name: 'Threads',
     handle: `@${SITE.threads}`,
     href: SITE.threadsUrl,
-    text: 'Lifestyle, everyday moments and the thoughts that don’t fit a market note.',
     cta: 'Follow',
   },
   {
-    key: 'x' as const,
+    key: 'x',
+    logo: 'logos/x.svg',
     name: 'X',
     handle: `@${SITE.x}`,
     href: SITE.xUrl,
-    text: 'Short takes on markets, crypto and whatever is moving today.',
     cta: 'Follow',
   },
 ];
@@ -54,10 +53,9 @@ const socials = [
     <div class="soc-grid">
       {socials.map((s) => (
         <a class={`card soc-card reveal soc-${s.key}`} href={s.href} target="_blank" rel="noopener">
-          <span class="soc-icon"><SocialIcon name={s.key} size={22} /></span>
+          <img class={`soc-logo soc-logo-${s.key}`} src={url(s.logo)} alt="" width="64" height="64" loading="lazy" />
           <span class="soc-name">{s.name}</span>
           <span class="soc-handle">{s.handle}</span>
-          <p class="soc-text">{s.text}</p>
           <span class="soc-cta">{s.cta} →</span>
         </a>
       ))}
@@ -109,36 +107,39 @@ const socials = [
   }
   .soc-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 18px;
   }
   .soc-card {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 28px;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    padding: 32px 24px 28px;
     color: inherit;
   }
   .soc-card:hover {
     color: inherit;
   }
-  .soc-icon {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    margin-bottom: 12px;
-    color: #fff;
-    background: var(--text);
+  .soc-logo {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 14px;
   }
-  .soc-telegram .soc-icon {
-    background: #229ed9;
+  .soc-logo-threads,
+  .soc-logo-x {
+    border-radius: 15px;
   }
-  .soc-threads .soc-icon,
-  .soc-x .soc-icon {
-    background: var(--text);
-    color: var(--bg);
+  :global(:root[data-theme='dark']) .soc-logo-threads,
+  :global(:root[data-theme='dark']) .soc-logo-x {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .soc-logo-threads,
+    :global(:root:not([data-theme='light'])) .soc-logo-x {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
   }
   .soc-name {
     font-family: var(--font-display);
@@ -150,15 +151,8 @@ const socials = [
     font-size: 14px;
     color: var(--text-muted);
   }
-  .soc-text {
-    margin-top: 8px;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--text-secondary);
-    flex: 1;
-  }
   .soc-cta {
-    margin-top: 12px;
+    margin-top: 14px;
     font-size: 14px;
     font-weight: 500;
     color: var(--accent);

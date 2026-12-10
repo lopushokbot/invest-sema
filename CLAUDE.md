@@ -80,8 +80,10 @@ invest-sema/
 - **Socials (2026-12-10):** Telegram `@investsyoma`, Threads `@_s1mooon_` (`SITE.threads`/
   `SITE.threadsUrl`), X `@_s1mooon_` (`SITE.x`/`SITE.xUrl`). Nav item **"My Socials"** →
   `/socials/` (`src/pages/socials.astro`: avatar hero, 3 social cards, Telegram feed);
-  `/telegram/` is an Astro `redirects` entry → `/socials/`. Brand glyphs in
-  `src/components/SocialIcon.astro`. Primary CTA on home / About / every article is
+  `/telegram/` is an Astro `redirects` entry → `/socials/`. Social cards = official logo
+  + name + handle + CTA, **no descriptions** (Sema). Logos in `public/logos/`: `telegram.svg`
+  (official, Wikimedia), `threads.png` (official app icon), `x.svg` (official X mark on a
+  black rounded tile). Monochrome glyphs for buttons in `src/components/SocialIcon.astro`. Primary CTA on home / About / every article is
   **"My Socials"** (not "Follow on Telegram"). Footer: Long Reads, Weekly Setups, Telegram,
   Threads, X, About — **no RSS link** (Sema; the feed itself still exists at /rss.xml).
 - About hero: Sema's photo (`public/images/avatar.jpg`, 112px circle) sits right of the
