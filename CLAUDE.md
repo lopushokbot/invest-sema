@@ -117,6 +117,26 @@ invest-sema/
   with a GitHub fine-grained PAT (repo `lopushokbot/invest-sema`, Contents: Read+Write).
   Publish commits to main → auto-deploy. Sema creates the PAT once; nothing else needed.
 
+## SEO (2026-12-10)
+- `src/lib/seo.ts`: `clip()` (meta descriptions ≤158 chars), `detectLang()` (Cyrillic → `ru`),
+  `firstImage()` (post's first image → og:image when no cover), `siteGraph()` (WebSite + Person
+  with sameAs Telegram/Threads/X), `breadcrumbs()`.
+- `Base.astro` props: `lang`, `noindex`, `schema` (extra JSON-LD nodes), `ogImageAlt`; slot
+  `head` for page-specific meta. Emits robots (max-image-preview:large), og:locale, twitter
+  site/creator, theme-color, one JSON-LD `@graph` per page. Long titles (>48) drop the brand suffix.
+- Articles (`Article.astro`): `<html lang>` = detected language (posts are mostly `ru`),
+  BlogPosting + BreadcrumbList JSON-LD, `article:*` meta. List pages: CollectionPage + ItemList.
+  About: ProfilePage. 404: noindex.
+- Sitemap: `<lastmod>` from post frontmatter dates (astro.config `serialize`); /telegram/ + 404
+  filtered out. robots.txt disallows /admin/ (Worker also sends `X-Robots-Tag: noindex` there).
+  Markdown images get `loading=lazy decoding=async` (rehype plugin in astro.config).
+- **IndexNow** (Yandex/Bing): key file `public/<key>.txt` + `scripts/indexnow.mjs`; `deploy.yml`
+  job `indexnow` (after deploy) submits sitemap URLs changed in the last 3 days + home/list
+  pages. `node scripts/indexnow.mjs --all` resubmits everything.
+- Worker: real 301 `/telegram/` → `/socials/`.
+- Not done (needs Sema's accounts): Google Search Console + Yandex Webmaster verification —
+  add the site there, paste the verification meta code into `Base.astro`, submit the sitemap.
+
 ## Known Issues & Gotchas
 - **Channel renamed @investsyoma → @investsema (2026-12-10).** Old username no longer resolves
   (t.me/s/investsyoma is empty). `SITE.telegram`, `ingest.mjs`, `autopublish.mjs`, `tg-inbox.mjs`

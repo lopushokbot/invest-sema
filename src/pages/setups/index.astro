@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import SetupCard from '../../components/SetupCard.astro';
 import { getCollection } from 'astro:content';
+import { abs, breadcrumbs, WEBSITE_ID } from '../../lib/seo';
 import { formatMonth, MARKETS } from '../../lib/config';
 
 const posts = (await getCollection('setups', ({ data }) => !data.draft)).sort(
@@ -16,10 +17,26 @@ for (const post of posts) {
   if (last && last.month === month) last.posts.push(post);
   else groups.push({ month, posts: [post] });
 }
+
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': abs('/setups/'),
+    url: abs('/setups/'),
+    name: 'Setups — Invest Sema',
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/setups/${p.id}/`), name: p.data.title })),
+    },
+  },
+  breadcrumbs([{ name: 'Invest Sema', path: '/' }, { name: 'Setups', path: '/setups/' }]),
+];
 ---
 
 <Base
   title="Weekly Setups"
+  schema={schema}
   description="Short, dated ideas and setups across the US, crypto and Russian markets."
 >
   <section class="page-hero">

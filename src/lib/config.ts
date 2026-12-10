@@ -2,7 +2,7 @@ export const SITE = {
   name: 'Invest Sema',
   tagline: 'Notes on markets, investing & the life around it',
   description:
-    'Monthly long reads and weekly trade setups from Sema — an investor writing about macro, crypto, equities and the life around markets.',
+    'Invest Sema — an investing blog by Sema: monthly long reads and weekly setups on US equities, crypto, DeFi and the Russian stock market.',
   author: 'Sema',
   telegram: 'investsema',
   telegramUrl: 'https://t.me/investsema',

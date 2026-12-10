@@ -1,6 +1,7 @@
 ---
 import Base from './Base.astro';
 import { SITE, url, assetUrl, formatDate, readingTime } from '../lib/config';
+import { abs, clip, detectLang, firstImage, breadcrumbs, PERSON_ID, WEBSITE_ID } from '../lib/seo';
 
 interface Props {
   title: string;
@@ -28,9 +29,47 @@ const {
   backLabel,
 } = Astro.props;
 const mins = readingTime(body);
+
+// --- SEO ---
+const lang = detectLang(`${title} ${body ?? ''}`);
+const image = cover ? assetUrl(cover) : firstImage(body);
+const pageUrl = abs(Astro.url.pathname);
+const section = eyebrow || type || backLabel;
+const wordCount = (body || '').split(/\s+/).filter(Boolean).length;
+const schema = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${pageUrl}#article`,
+    mainEntityOfPage: pageUrl,
+    url: pageUrl,
+    headline: clip(title, 110),
+    description: clip(description, 300),
+    datePublished: date.toISOString(),
+    dateModified: date.toISOString(),
+    inLanguage: lang,
+    articleSection: section,
+    keywords: tags.join(', ') || undefined,
+    wordCount,
+    image: image ? [abs(image)] : [abs('/og-default.png')],
+    author: { '@id': PERSON_ID },
+    publisher: { '@id': PERSON_ID },
+    isPartOf: { '@id': WEBSITE_ID },
+  },
+  breadcrumbs([
+    { name: SITE.name, path: '/' },
+    { name: backLabel, path: backHref },
+    { name: clip(title, 80), path: Astro.url.pathname },
+  ]),
+];
 ---
 
-<Base title={title} description={description} ogType="article" ogImage={cover ? url(cover) : undefined}>
+<Base title={title} description={description} ogType="article" ogImage={image} ogImageAlt={title} lang={lang} schema={schema}>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={date.toISOString()} />
+    <meta property="article:author" content={abs('/about/')} />
+    <meta property="article:section" content={section} />
+    {tags.map((t) => <meta property="article:tag" content={t} />)}
+  </Fragment>
   <article>
     <header class="article-hero">
       <div class="container">

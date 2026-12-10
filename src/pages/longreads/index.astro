@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import LongReadCard from '../../components/LongReadCard.astro';
 import { getCollection } from 'astro:content';
+import { abs, breadcrumbs, WEBSITE_ID } from '../../lib/seo';
 import { formatMonth, MARKETS } from '../../lib/config';
 
 const posts = (await getCollection('longreads', ({ data }) => !data.draft)).sort(
@@ -16,10 +17,26 @@ for (const post of posts) {
   if (last && last.month === month) last.posts.push(post);
   else groups.push({ month, posts: [post] });
 }
+
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': abs('/longreads/'),
+    url: abs('/longreads/'),
+    name: 'Long Reads — Invest Sema',
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(`/longreads/${p.id}/`), name: p.data.title })),
+    },
+  },
+  breadcrumbs([{ name: 'Invest Sema', path: '/' }, { name: 'Long Reads', path: '/longreads/' }]),
+];
 ---
 
 <Base
   title="Long Reads"
+  schema={schema}
   description="Long reads on the US, crypto and Russian markets — the month's deeper pieces, each dated."
 >
   <section class="page-hero">

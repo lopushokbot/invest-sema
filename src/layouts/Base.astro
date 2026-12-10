@@ -1,28 +1,47 @@
 ---
 import { SITE, url } from '../lib/config';
+import { clip, siteGraph } from '../lib/seo';
 import '../styles/global.css';
 
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   ogType?: string;
+  lang?: 'en' | 'ru';
+  noindex?: boolean;
+  /** Extra schema.org nodes for this page (merged into the site graph). */
+  schema?: Record<string, unknown>[];
 }
 
 const {
   title,
   description = SITE.description,
-  ogImage = url('og-default.png'),
+  ogImage,
+  ogImageAlt,
   ogType = 'website',
+  lang = 'en',
+  noindex = false,
+  schema = [],
 } = Astro.props;
 
-const pageTitle = title ? `${title} — ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+// Long titles stand alone (search engines cut ~60 chars); short ones get the brand suffix.
+const pageTitle = !title
+  ? `${SITE.name} — ${SITE.tagline}`
+  : title.length > 48
+    ? title
+    : `${title} — ${SITE.name}`;
+const metaDescription = clip(description);
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImageAbs = new URL(ogImage, Astro.site);
+const isDefaultImage = !ogImage;
+const ogImageAbs = new URL(ogImage || url('og-default.png'), Astro.site);
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [...siteGraph(), ...schema] }).replace(/</g, '\\u003c');
+const xHandle = `@${SITE.x}`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <script is:inline>
@@ -33,7 +52,14 @@ const ogImageAbs = new URL(ogImage, Astro.site);
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDescription} />
+    <meta name="author" content={SITE.author} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={url('favicon-32.png')} type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href={url('logo-mark.png')} />
@@ -41,15 +67,23 @@ const ogImageAbs = new URL(ogImage, Astro.site);
     <link rel="sitemap" href={url('sitemap-index.xml')} />
 
     <meta property="og:site_name" content={SITE.name} />
-    <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
+    <meta property="og:title" content={title || pageTitle} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageAbs} />
+    {isDefaultImage && <meta property="og:image:width" content="1200" />}
+    {isDefaultImage && <meta property="og:image:height" content="630" />}
+    <meta property="og:image:alt" content={ogImageAlt || title || SITE.name} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:site" content={xHandle} />
+    <meta name="twitter:creator" content={xHandle} />
+    <meta name="twitter:title" content={title || pageTitle} />
+    <meta name="twitter:description" content={metaDescription} />
     <meta name="twitter:image" content={ogImageAbs} />
+    <slot name="head" />
+    <script type="application/ld+json" set:html={jsonLd} />
 
     <link
       rel="preload"

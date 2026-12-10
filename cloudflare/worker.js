@@ -2,6 +2,8 @@
 const ORIGIN = 'https://lopushokbot.github.io';
 const PREFIX = '/invest-sema';
 const APEX = 'investsema.com';
+// Permanent moves (real 301s are better for SEO than the static meta-refresh pages).
+const REDIRECTS = { '/telegram/': '/socials/', '/telegram': '/socials/' };
 
 export default {
   async fetch(request) {
@@ -12,6 +14,9 @@ export default {
       url.hostname = APEX;
       url.protocol = 'https:';
       return Response.redirect(url.toString(), 301);
+    }
+    if (REDIRECTS[url.pathname]) {
+      return Response.redirect(`https://${APEX}${REDIRECTS[url.pathname]}`, 301);
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
@@ -37,6 +42,7 @@ export default {
     }
     for (const h of ['x-github-request-id', 'x-served-by', 'x-cache', 'x-cache-hits', 'x-timer', 'x-fastly-request-id', 'via']) headers.delete(h);
     headers.set('Strict-Transport-Security', 'max-age=31536000');
+    if (url.pathname.startsWith('/admin')) headers.set('X-Robots-Tag', 'noindex, nofollow');
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
   },
 };

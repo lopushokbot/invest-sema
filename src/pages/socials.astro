@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import TelegramStrip from '../components/TelegramStrip.astro';
 import { SITE, url } from '../lib/config';
 import { fetchTelegramPosts } from '../lib/telegram';
+import { breadcrumbs } from '../lib/seo';
 
 const posts = await fetchTelegramPosts(9);
 
@@ -36,6 +37,7 @@ const socials = [
 
 <Base
   title="My Socials"
+  schema={[breadcrumbs([{ name: SITE.name, path: '/' }, { name: 'My Socials', path: '/socials/' }])]}
   description="Where to find Sema: Telegram (@investsema), Threads and X — market notes, lifestyle and everything in between."
 >
   <section class="page-hero">

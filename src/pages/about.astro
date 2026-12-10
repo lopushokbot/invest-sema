@@ -1,10 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE, url } from '../lib/config';
+import { abs, breadcrumbs, PERSON_ID } from '../lib/seo';
+
+const schema = [
+  { '@type': 'ProfilePage', '@id': abs('/about/'), url: abs('/about/'), name: 'About Sema', mainEntity: { '@id': PERSON_ID } },
+  breadcrumbs([{ name: SITE.name, path: '/' }, { name: 'About', path: '/about/' }]),
+];
 ---
 
 <Base
   title="About"
+  schema={schema}
   description="(Hopefully) useful thoughts about markets — equities, crypto, DeFi and real-world ventures, from Sema."
 >
   <section class="page-hero">
