@@ -107,7 +107,7 @@
   "blocked": {
     "364": {
       "since": "2026-12-07",
-      "tries": 3,
+      "tries": 4,
       "reason": "unreadable media",
       "link": "https://t.me/investsema/364"
     }
