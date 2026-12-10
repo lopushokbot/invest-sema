@@ -81,14 +81,21 @@ invest-sema/
   (button), footer.
 
 ## Deployment
-- **Custom domain (2026-12-10): https://investsema.com** — registered at Cloudflare
-  (registrar + DNS; account logged in in Sema's Chrome). DNS-only (grey cloud) records:
-  apex A → 185.199.108/109/110/111.153, AAAA → 2606:50c0:8000–8003::153,
-  `www` CNAME → lopushokbot.github.io. `public/CNAME` = investsema.com; Pages custom
-  domain = investsema.com, HTTPS enforced (GitHub-issued cert). Site builds with base `/`,
-  so all asset paths are root-absolute (`/images/tg/…`, `/fonts/…`). The old
-  lopushokbot.github.io/invest-sema/ URL redirects to the domain.
-- **Status: LIVE (deployed 2026-07-23) → https://investsema.com/**
+- **Custom domain (2026-12-10): https://investsema.com** — domain registered at Cloudflare
+  (account logged in in Sema's Chrome). A Cloudflare **Worker `investsema`**
+  (`cloudflare/worker.js` + `wrangler.toml`) is bound as a Workers *custom domain* on
+  `investsema.com` and `www.investsema.com` — Cloudflare created the DNS records + certs
+  itself. The Worker proxies every request to the GitHub Pages origin
+  `lopushokbot.github.io/invest-sema/<path>` (rewrites GitHub's trailing-slash redirects
+  back onto the domain, www/http → https://investsema.com 301, 5-min edge cache).
+  **GitHub Pages is still the build/deploy target** — CI, auto-publish and tg-inbox are
+  unchanged; the Worker never needs redeploying for content. Site builds with base `/`
+  (all asset paths root-absolute: `/images/tg/…`, `/fonts/…`); an inline script in
+  `Base.astro` sends anyone on the old github.io URL to the same path on investsema.com.
+  No `public/CNAME` and no Pages custom domain on purpose (the Worker fronts the origin).
+  Redeploy the Worker only if `worker.js` changes: `cd cloudflare && npx wrangler deploy`
+  (wrangler is OAuth-logged-in on this Mac; `npx wrangler login` if it expires).
+- **Status: LIVE (deployed 2026-07-23; on investsema.com since 2026-12-10) → https://investsema.com/**
 - Repo `lopushokbot/invest-sema` (public), Pages source = GitHub Actions.
   `.github/workflows/deploy.yml` builds + deploys on push to main, daily at 19:00 UTC
   (23:00 Dubai — also runs auto-publish; feed refreshes every build), and on manual
