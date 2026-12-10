@@ -494,3 +494,8 @@ a.card:hover,
   border-bottom: 1px solid var(--border);
   font-variant-numeric: tabular-nums;
 }
+
+/* When a page ends on a tinted section, the footer sits flush against it (no white band). */
+main:has(> .section.alt:last-child) + .site-footer {
+  margin-top: 0;
+}

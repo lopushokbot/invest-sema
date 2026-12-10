@@ -194,6 +194,8 @@ Sema has reviewed the local site and said deploy.
 
 ## Changelog
 
+- 2026-12-10 (later 5): Removed the white band above the footer on pages ending in a tinted `.section.alt` (home): `main:has(> .section.alt:last-child) + .site-footer { margin-top: 0 }` in global.css.
+
 - 2026-12-10 (later 4): **SEO pass** — JSON-LD (WebSite/Person/BlogPosting/Breadcrumb/CollectionPage/ProfilePage), per-article `lang` (ru) + og:locale, post images as og:image, article:* meta, snippet-length descriptions, robots meta, sitemap lastmod, robots.txt disallow /admin/, 404 noindex, lazy images, IndexNow job in deploy.yml, Worker 301 for /telegram/. See CLAUDE.md "SEO".
 
 - 2026-12-10 (later 3): Telegram channel renamed → **@investsema** (t.me/investsema): config, ingest/autopublish/tg-inbox constants, all content footer links + seen.json rewritten (IDs unchanged; `OLD_CHANNELS` dedup fallback). Feed cards lost the small avatar. Removed the "feed refreshes" note on /socials/. About CTA row trimmed to My Socials + long read.
