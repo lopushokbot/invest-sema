@@ -8,6 +8,8 @@ export const SITE = {
   telegramUrl: 'https://t.me/investsyoma',
   x: '_s1mooon_',
   xUrl: 'https://x.com/_s1mooon_',
+  threads: '_s1mooon_',
+  threadsUrl: 'https://www.threads.com/@_s1mooon_',
   url: 'https://investsema.com/',
   projects: {
     defiCourse: 'https://lopushokbot.github.io/defi-course/',

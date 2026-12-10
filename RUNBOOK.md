@@ -194,6 +194,8 @@ Sema has reviewed the local site and said deploy.
 
 ## Changelog
 
+- 2026-12-10 (later): Threads added (config, About text + button, footer, Socials card). "Telegram" nav/page → **My Socials** at `/socials/` (old `/telegram/` redirects). "Follow on Telegram" CTAs (home, About, article footer) → "My Socials". RSS removed from footer. About: new intro copy + photo beside the title. Long Reads eyebrow → "Markets & Life".
+
 - 2026-12-10: **Moved to custom domain https://investsema.com.** Built with base `/` (all `/invest-sema/` paths → root, incl. content images, fonts, ingest/tg-inbox scripts, admin `public_folder`, RSS, robots). Cloudflare Worker `investsema` (`cloudflare/`) deployed via wrangler with custom domains investsema.com + www (auto DNS + certs), proxying the GitHub Pages origin. Old github.io URLs redirect via inline script in Base.astro. Verified: all pages/fonts/images/RSS/sitemap 200, /about → /about/ 301 on-domain, www + http → apex 301, 404 page, old URL redirect.
 
 - 2026-11-26 (later): **Position Memos removed from the public site** (Sema). Deleted `/memos/` pages, MemoCard, the memos collection + content (BTC, ETH, S&P 500) and logos, the home strip, footer link, About card, RSS items and the admin section. Old memos are recoverable from git history (before this commit). Don't re-add without Sema asking.

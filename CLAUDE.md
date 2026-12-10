@@ -77,8 +77,17 @@ invest-sema/
   `TG_INBOX_BOT_TOKEN` (+ local `.env`, gitignored). Without the secret the workflow
   logs "skipping" and everything else behaves as before.
 - Titles skip a bare greeting ("Всем привет!" → next sentence) — `titleFrom()`.
-- Social: X `@_s1mooon_` (`SITE.x`/`SITE.xUrl`) on About (text + button), Telegram page
-  (button), footer.
+- **Socials (2026-12-10):** Telegram `@investsyoma`, Threads `@_s1mooon_` (`SITE.threads`/
+  `SITE.threadsUrl`), X `@_s1mooon_` (`SITE.x`/`SITE.xUrl`). Nav item **"My Socials"** →
+  `/socials/` (`src/pages/socials.astro`: avatar hero, 3 social cards, Telegram feed);
+  `/telegram/` is an Astro `redirects` entry → `/socials/`. Brand glyphs in
+  `src/components/SocialIcon.astro`. Primary CTA on home / About / every article is
+  **"My Socials"** (not "Follow on Telegram"). Footer: Long Reads, Weekly Setups, Telegram,
+  Threads, X, About — **no RSS link** (Sema; the feed itself still exists at /rss.xml).
+- About hero: Sema's photo (`public/images/avatar.jpg`, 112px circle) sits right of the
+  title's first line (his marked spot); ≤1040px it stacks above the eyebrow. About intro
+  copy is Sema's 2026-12-10 text (Telegram + Threads for lifestyle, X link).
+- Long Reads page eyebrow = "Markets & Life".
 
 ## Deployment
 - **Custom domain (2026-12-10): https://investsema.com** — domain registered at Cloudflare

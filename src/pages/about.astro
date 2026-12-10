@@ -1,30 +1,33 @@
 ---
 import Base from '../layouts/Base.astro';
+import SocialIcon from '../components/SocialIcon.astro';
 import { SITE, url } from '../lib/config';
 ---
 
 <Base
   title="About"
-  description="(Hopefully) useful thoughts about markets — macro, equities, crypto, DeFi and real-world ventures, from Sema."
+  description="(Hopefully) useful thoughts about markets — equities, crypto, DeFi and real-world ventures, from Sema."
 >
   <section class="page-hero">
-    <div class="container narrow">
-      <p class="eyebrow reveal">About</p>
-      <h1 class="reveal">(Hopefully) Useful<br />thoughts about markets</h1>
+    <div class="container narrow about-hero">
+      <div class="about-hero-text">
+        <p class="eyebrow reveal">About</p>
+        <h1 class="reveal">(Hopefully) Useful<br />thoughts about markets</h1>
+      </div>
+      <img class="about-photo reveal" src={url('images/avatar.jpg')} alt="Sema" width="112" height="112" />
     </div>
   </section>
 
   <section class="container narrow about-body">
     <div class="prose reveal">
       <p>
-        I spend my days in financial markets: macro, equities, crypto, DeFi and real-world
-        ventures.
+        I spend my days in financial markets: equities, crypto, DeFi and real-world ventures.
       </p>
       <p>
-        This website is for me. Here I get to express my thoughts and ideas on the markets.
-        On my <a href={SITE.telegramUrl} target="_blank" rel="noopener">Telegram channel</a> I
-        also post lifestyle content — in some ways connected to my work — and other thoughts
-        I want to share. You can also find me on
+        Here I get to express my thoughts and ideas on the markets. On my
+        <a href={SITE.telegramUrl} target="_blank" rel="noopener">Telegram channel</a> and
+        <a href={SITE.threadsUrl} target="_blank" rel="noopener">Threads</a> I also post
+        lifestyle content and other thoughts I want to share. You can also find me on
         <a href={SITE.xUrl} target="_blank" rel="noopener">X&nbsp;(@{SITE.x})</a>.
       </p>
       <p>
@@ -123,13 +126,13 @@ import { SITE, url } from '../lib/config';
     </div>
 
     <div class="about-cta reveal">
-      <a class="btn btn-primary" href={SITE.telegramUrl} target="_blank" rel="noopener">
-        Follow on Telegram
+      <a class="btn btn-primary" href={url('socials/')}>My Socials</a>
+      <a class="btn btn-ghost" href={SITE.threadsUrl} target="_blank" rel="noopener">
+        <SocialIcon name="threads" size={15} />
+        Follow on Threads
       </a>
       <a class="btn btn-ghost" href={SITE.xUrl} target="_blank" rel="noopener">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
-        </svg>
+        <SocialIcon name="x" size={15} />
         Follow on X
       </a>
       <a class="btn btn-ghost" href={url('longreads/')}>Start with a long read</a>
@@ -171,6 +174,33 @@ import { SITE, url } from '../lib/config';
   }
   .narrow {
     max-width: calc(var(--article-width) + 48px);
+  }
+  .about-hero {
+    position: relative;
+  }
+  /* Photo sits right of the title's first line (Sema's marked spot). */
+  .about-photo {
+    position: absolute;
+    top: 0;
+    right: 24px;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+  }
+  @media (max-width: 1040px) {
+    .about-hero {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    .about-photo {
+      position: static;
+      width: 104px;
+      height: 104px;
+    }
   }
   .page-hero h1 {
     font-size: clamp(34px, 5.4vw, 56px);
