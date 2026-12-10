@@ -40,7 +40,7 @@ const latestSetups = setups.slice(0, 3);
   <!-- This month's long read(s) -->
   {
     monthPosts.length > 0 && (
-      <section class="section">
+      <section class="section section-first">
         <div class="container">
           <div class="section-head reveal">
             <div>
@@ -86,7 +86,7 @@ const latestSetups = setups.slice(0, 3);
 
 <style>
   .hero {
-    padding: 110px 0 72px;
+    padding: 110px 0 32px;
     text-align: center;
   }
   .hero h1 {
@@ -155,7 +155,11 @@ const latestSetups = setups.slice(0, 3);
 
   @media (max-width: 640px) {
     .hero {
-      padding: 72px 0 48px;
+      padding: 72px 0 24px;
     }
+  }
+  /* First section right under the hero: tighter top so the buttons and the long read sit closer. */
+  .section-first {
+    padding-top: 48px;
   }
 </style>
