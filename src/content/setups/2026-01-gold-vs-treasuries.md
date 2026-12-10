@@ -16,4 +16,4 @@ markets: [US]
 
 ---
 
-*[Оригинал поста в Telegram →](https://t.me/investsyoma/272)*
+*[Оригинал поста в Telegram →](https://t.me/investsema/272)*

@@ -1,7 +1,7 @@
 name: Telegram bot inbox
 
 # Collects "rich" channel posts (inline photos, headings, tables…) that the public
-# t.me preview can't show. The bot must be an admin of @investsyoma; its token lives in
+# t.me preview can't show. The bot must be an admin of @investsema; its token lives in
 # the TG_INBOX_BOT_TOKEN secret. Telegram keeps undelivered updates ~24h, so poll often.
 # Captured posts land in scripts/inbox/ and are published by the daily deploy run.
 on:

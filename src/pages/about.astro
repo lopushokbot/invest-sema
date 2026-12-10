@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import SocialIcon from '../components/SocialIcon.astro';
 import { SITE, url } from '../lib/config';
 ---
 
@@ -127,14 +126,6 @@ import { SITE, url } from '../lib/config';
 
     <div class="about-cta reveal">
       <a class="btn btn-primary" href={url('socials/')}>My Socials</a>
-      <a class="btn btn-ghost" href={SITE.threadsUrl} target="_blank" rel="noopener">
-        <SocialIcon name="threads" size={15} />
-        Follow on Threads
-      </a>
-      <a class="btn btn-ghost" href={SITE.xUrl} target="_blank" rel="noopener">
-        <SocialIcon name="x" size={15} />
-        Follow on X
-      </a>
       <a class="btn btn-ghost" href={url('longreads/')}>Start with a long read</a>
     </div>
   </section>

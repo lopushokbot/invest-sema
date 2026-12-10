@@ -4,7 +4,7 @@
  *
  * Posts written with Telegram's rich editor (inline photos, headings, tables…) show up
  * on the public t.me preview as "Please open Telegram to view this post" — no text.
- * A bot that is an admin of @investsyoma receives them in full via the Bot API, so this
+ * A bot that is an admin of @investsema receives them in full via the Bot API, so this
  * script (run every 2h by .github/workflows/tg-inbox.yml) collects them:
  *
  *   node scripts/tg-inbox.mjs fetch   # getUpdates → scripts/inbox/<id>.json + media in public/images/tg/
@@ -25,7 +25,7 @@ import { blocksToMarkdown, plain as richPlain } from './lib/rich.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
-const CHANNEL = 'investsyoma';
+const CHANNEL = 'investsema';
 const INBOX = join(ROOT, 'scripts', 'inbox');
 const IMG_DIR = join(ROOT, 'public', 'images', 'tg');
 const OFFSET_FILE = join(ROOT, 'scripts', '.cache', 'inbox-offset');

@@ -35,7 +35,6 @@ function clean(s: string): string {
         <a class="card tg-card reveal" href={p.link} target="_blank" rel="noopener">
           <div class="tg-head">
             <span class="tg-badge">
-              <img class="tg-ava" src={url('images/avatar.jpg')} alt="" width="28" height="28" loading="lazy" />
               @{SITE.telegram}
             </span>
             <span class="tg-time">{timeAgo(p.date)}</span>
@@ -96,12 +95,6 @@ function clean(s: string): string {
     font-weight: 600;
     color: #2aabee;
     font-variant-numeric: tabular-nums;
-  }
-  .tg-ava {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    object-fit: cover;
   }
   .tg-time {
     font-size: 12.5px;

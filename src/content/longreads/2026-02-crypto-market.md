@@ -64,4 +64,4 @@ BTC торгуется около 65,5 тыс. долларов, что явля
 
 ---
 
-*[Оригинал поста в Telegram →](https://t.me/investsyoma/277)*
+*[Оригинал поста в Telegram →](https://t.me/investsema/277)*

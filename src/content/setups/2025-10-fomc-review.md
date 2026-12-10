@@ -22,4 +22,4 @@ Meta - очень плохой отчет (bearish)
 
 ---
 
-*[Оригинал поста в Telegram →](https://t.me/investsyoma/264)*
+*[Оригинал поста в Telegram →](https://t.me/investsema/264)*

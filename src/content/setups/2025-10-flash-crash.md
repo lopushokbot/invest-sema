@@ -17,4 +17,4 @@ markets: [Crypto]
 
 ---
 
-*[Оригинал поста в Telegram →](https://t.me/investsyoma/253)*
+*[Оригинал поста в Telegram →](https://t.me/investsema/253)*

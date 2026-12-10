@@ -24,7 +24,8 @@ import { dirname, join } from 'node:path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
-const CHANNEL = 'investsyoma';
+const CHANNEL = 'investsema';
+const OLD_CHANNELS = ['investsyoma']; // renamed 2026-12-10 — old footer links still count as published
 const CACHE_DIR = join(ROOT, 'scripts', '.cache');
 const SEEN_FILE = join(ROOT, 'scripts', 'seen.json');
 const PENDING_FILE = join(CACHE_DIR, 'pending.json');
@@ -91,7 +92,7 @@ async function publishedIds() {
     for (const f of await readdir(dir)) {
       if (!/\.mdx?$/.test(f)) continue;
       const body = await readFile(join(dir, f), 'utf-8');
-      for (const m of body.matchAll(new RegExp(`t\\.me/${CHANNEL}/(\\d+)`, 'g'))) {
+      for (const m of body.matchAll(new RegExp(`t\\.me/(?:${[CHANNEL, ...OLD_CHANNELS].join("|")})/(\\d+)`, "g"))) {
         ids.add(Number(m[1]));
       }
     }

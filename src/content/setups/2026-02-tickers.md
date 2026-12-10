@@ -19,4 +19,4 @@ DYOR, NFA
 
 ---
 
-*[Оригинал поста в Telegram →](https://t.me/investsyoma/278)*
+*[Оригинал поста в Telegram →](https://t.me/investsema/278)*

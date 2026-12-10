@@ -4,8 +4,8 @@ export const SITE = {
   description:
     'Monthly long reads and weekly trade setups from Sema — an investor writing about macro, crypto, equities and the life around markets.',
   author: 'Sema',
-  telegram: 'investsyoma',
-  telegramUrl: 'https://t.me/investsyoma',
+  telegram: 'investsema',
+  telegramUrl: 'https://t.me/investsema',
   x: '_s1mooon_',
   xUrl: 'https://x.com/_s1mooon_',
   threads: '_s1mooon_',

@@ -15,4 +15,4 @@ NFA, DYOR
 
 ---
 
-*[Оригинал поста в Telegram →](https://t.me/investsyoma/266)*
+*[Оригинал поста в Telegram →](https://t.me/investsema/266)*

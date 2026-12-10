@@ -21,4 +21,4 @@ Kobeissi Letter
 
 ---
 
-*[Оригинал поста в Telegram →](https://t.me/investsyoma/263)*
+*[Оригинал поста в Telegram →](https://t.me/investsema/263)*

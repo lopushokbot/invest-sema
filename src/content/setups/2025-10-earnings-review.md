@@ -21,4 +21,4 @@ AMAZON - сильный отчет +10% (bullish)
 
 ---
 
-*[Оригинал поста в Telegram →](https://t.me/investsyoma/265)*
+*[Оригинал поста в Telegram →](https://t.me/investsema/265)*

@@ -36,7 +36,7 @@ const socials = [
 
 <Base
   title="My Socials"
-  description="Where to find Sema: Telegram (@investsyoma), Threads and X — market notes, lifestyle and everything in between."
+  description="Where to find Sema: Telegram (@investsema), Threads and X — market notes, lifestyle and everything in between."
 >
   <section class="page-hero">
     <div class="container soc-hero">
@@ -68,9 +68,6 @@ const socials = [
       <a class="see-all" href={SITE.telegramUrl} target="_blank" rel="noopener">Open the channel →</a>
     </div>
     <TelegramStrip posts={posts} limit={9} />
-    <p class="feed-note reveal">
-      The feed refreshes with every site update — for the live channel, open Telegram.
-    </p>
   </section>
 </Base>
 
@@ -174,10 +171,5 @@ const socials = [
   .see-all {
     font-size: 14px;
     font-weight: 500;
-  }
-  .feed-note {
-    margin-top: 24px;
-    font-size: 13.5px;
-    color: var(--text-muted);
   }
 </style>

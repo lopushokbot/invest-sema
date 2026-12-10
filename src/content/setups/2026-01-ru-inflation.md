@@ -18,4 +18,4 @@ markets: [Russia]
 
 ---
 
-*[Оригинал поста в Telegram →](https://t.me/investsyoma/271)*
+*[Оригинал поста в Telegram →](https://t.me/investsema/271)*

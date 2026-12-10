@@ -21,7 +21,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const PENDING = join(ROOT, 'scripts', '.cache', 'pending.json');
 const SEEN = join(ROOT, 'scripts', 'seen.json');
-const CH = 'investsyoma';
+const CH = 'investsema';
 const LONGREAD_MIN_WORDS = 150;
 const PUBLISH_MIN_WORDS = 25;
 // Posts Telegram's public preview can't render are re-checked this many runs (≈days)

@@ -2,7 +2,7 @@
 
 ## Overview
 Sema's public investing publication: monthly long reads, weekly setups/ideas, and a live
-feed from his Telegram channel (@investsyoma). Free for readers. Apple-inspired design
+feed from his Telegram channel (@investsema). Free for readers. Apple-inspired design
 (New York headings, Inter body, light + true-black dark mode). Built so paid tiers /
 member login can be added later without a rewrite.
 
@@ -26,7 +26,7 @@ invest-sema/
 ├── astro.config.mjs        — site config (site: https://investsema.com, base: / — custom domain, trailingSlash always)
 ├── src/
 │   ├── lib/config.ts       — SITE constants (name, telegram channel), url() base helper
-│   ├── lib/telegram.ts     — build-time scrape of t.me/s/investsyoma (fails soft → CTA card)
+│   ├── lib/telegram.ts     — build-time scrape of t.me/s/investsema (fails soft → CTA card)
 │   ├── content.config.ts   — collections: longreads, setups (zod schemas)
 │   ├── content/longreads/  — monthly pieces (.md or .mdx)
 │   ├── content/setups/     — weekly pieces (.md)
@@ -44,11 +44,11 @@ invest-sema/
 ```
 
 ## Data Sources
-- **Telegram feed**: `https://t.me/s/investsyoma` scraped at build time (regex over the
+- **Telegram feed**: `https://t.me/s/investsema` scraped at build time (regex over the
   public preview page — no API key). Returns [] on any failure; UI falls back to a
   subscribe card. Feed freshness = last build; daily scheduled build keeps it ≤24h old.
 - **Auto-publish (runs inside GitHub Actions, daily 19:00 UTC / 23:00 Dubai)**: two-step
-  pipeline, no LLM, no bot, no token — Sema just posts to @investsyoma as usual.
+  pipeline, no LLM, no bot, no token — Sema just posts to @investsema as usual.
   1. `scripts/ingest.mjs pull` — public-preview scrape; keys on `data-post` (ignores
      album-child media ids), dedups against every content file's footer link + `seen.json`,
      downloads photos to `public/images/tg/<id>.jpg`, writes `scripts/.cache/pending.json`.
@@ -66,7 +66,7 @@ invest-sema/
 - **Rich posts via the channel bot (added 2026-10-20):** posts written with Telegram's rich
   editor (inline photos between paragraphs, headings, tables — e.g. #335) are invisible to
   the t.me preview. A dedicated bot (NOT @chepuliabot — that one is polled by Claude Code's
-  Telegram channel, a second poller would steal its updates) is an admin of @investsyoma
+  Telegram channel, a second poller would steal its updates) is an admin of @investsema
   and receives them as `message.rich_message.blocks` (Bot API 10.1+).
   `.github/workflows/tg-inbox.yml` (every 2h, at :17) runs `scripts/tg-inbox.mjs fetch` →
   `scripts/inbox/<id>.json` (verbatim markdown via `scripts/lib/rich.mjs`, photos/videos
@@ -77,7 +77,7 @@ invest-sema/
   `TG_INBOX_BOT_TOKEN` (+ local `.env`, gitignored). Without the secret the workflow
   logs "skipping" and everything else behaves as before.
 - Titles skip a bare greeting ("Всем привет!" → next sentence) — `titleFrom()`.
-- **Socials (2026-12-10):** Telegram `@investsyoma`, Threads `@_s1mooon_` (`SITE.threads`/
+- **Socials (2026-12-10):** Telegram `@investsema`, Threads `@_s1mooon_` (`SITE.threads`/
   `SITE.threadsUrl`), X `@_s1mooon_` (`SITE.x`/`SITE.xUrl`). Nav item **"My Socials"** →
   `/socials/` (`src/pages/socials.astro`: avatar hero, 3 social cards, Telegram feed);
   `/telegram/` is an Astro `redirects` entry → `/socials/`. Social cards = official logo
@@ -118,6 +118,13 @@ invest-sema/
   Publish commits to main → auto-deploy. Sema creates the PAT once; nothing else needed.
 
 ## Known Issues & Gotchas
+- **Channel renamed @investsyoma → @investsema (2026-12-10).** Old username no longer resolves
+  (t.me/s/investsyoma is empty). `SITE.telegram`, `ingest.mjs`, `autopublish.mjs`, `tg-inbox.mjs`
+  all use `investsema`; post IDs are unchanged, so every content footer link was rewritten to
+  t.me/investsema/<id>. `ingest.mjs` `OLD_CHANNELS` keeps old-name footer links counting as
+  published (dedup). If the channel is ever renamed again: change the 4 constants + rewrite links.
+- Socials page Telegram feed cards: no avatar, just `@investsema` (Sema). No "feed refreshes"
+  note on /socials/. About CTA row = My Socials + Start with a long read only.
 - `npx astro build` must run **from the project dir** — from elsewhere npx resolves a
   bare vite and errors with a confusing stack.
 - Font CSS uses absolute `/fonts/...` URLs (global.css can't use the url()
@@ -153,7 +160,7 @@ invest-sema/
   this post" with **no text and no media URLs**, even though the app shows the full post.
   The trigger is unconfirmed (#332 has a custom Pepe emoji and was edited — either could
   matter). Nothing can be published from the web for those. Recovery procedure that works (used for #332, see RUNBOOK): open
-  `tg://resolve?domain=investsyoma&post=<id>` and screen-capture the desktop app.
+  `tg://resolve?domain=investsema&post=<id>` and screen-capture the desktop app.
   `ingest.mjs` now flags these (`unreadable`) and `autopublish.mjs` holds them in
   `seen.blocked` for `RETRY_DAYS` (14) with a NEEDS ATTENTION log line instead of
   silently marking them handled.

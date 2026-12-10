@@ -51,4 +51,4 @@ long-term позиции, получать проценты от облигац�
 
 ---
 
-*[Оригинал поста в Telegram →](https://t.me/investsyoma/309)*
+*[Оригинал поста в Telegram →](https://t.me/investsema/309)*
