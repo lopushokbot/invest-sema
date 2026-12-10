@@ -194,6 +194,8 @@ Sema has reviewed the local site and said deploy.
 
 ## Changelog
 
+- 2026-12-10 (later 7): Home hero eyebrow "Markets · Crypto · Life" → "Markets · Life" (Sema).
+
 - 2026-12-10 (later 6): Home — tighter gap between hero buttons and "The Long Read" (~150px → 80px): hero bottom padding 72→32px (mobile 48→24px), first section `.section-first` top padding 48px.
 
 - 2026-12-10 (later 5): Removed the white band above the footer on pages ending in a tinted `.section.alt` (home): `main:has(> .section.alt:last-child) + .site-footer { margin-top: 0 }` in global.css.
