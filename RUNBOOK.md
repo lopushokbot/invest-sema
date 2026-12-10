@@ -194,6 +194,8 @@ Sema has reviewed the local site and said deploy.
 
 ## Changelog
 
+- 2026-12-10 (later 8): Stale-page bug (old "Telegram" nav after the rename) = browser cache from Cloudflare's 4h default. Worker now sends `Cache-Control: max-age=0, must-revalidate` for pages, immutable for `/assets/`, edge TTL 60s. Redeployed with `npx wrangler deploy`.
+
 - 2026-12-10 (later 7): Home hero eyebrow "Markets · Crypto · Life" → "Markets · Life" (Sema).
 
 - 2026-12-10 (later 6): Home — tighter gap between hero buttons and "The Long Read" (~150px → 80px): hero bottom padding 72→32px (mobile 48→24px), first section `.section-first` top padding 48px.

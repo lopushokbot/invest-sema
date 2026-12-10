@@ -134,6 +134,11 @@ invest-sema/
   job `indexnow` (after deploy) submits sitemap URLs changed in the last 3 days + home/list
   pages. `node scripts/indexnow.mjs --all` resubmits everything.
 - Worker: real 301 `/telegram/` → `/socials/`.
+- **Worker sets Cache-Control itself** (2026-12-10): HTML/XML/JSON `max-age=0, must-revalidate`,
+  `/assets/*` (hashed) 1 year immutable, other files 1h; edge cache 60s. Without this Cloudflare's
+  zone default (Browser Cache TTL 4h) made visitors see stale pages for hours after a deploy
+  (Sema saw the old "Telegram" nav on Long Reads/Setups). Cache purge isn't possible with
+  wrangler's OAuth scopes — rely on these headers.
 - Not done (needs Sema's accounts): Google Search Console + Yandex Webmaster verification —
   add the site there, paste the verification meta code into `Base.astro`, submit the sitemap.
 

@@ -28,7 +28,7 @@ export default {
       headers: { 'Accept': request.headers.get('Accept') || '*/*',
                  'Accept-Encoding': request.headers.get('Accept-Encoding') || '' },
       redirect: 'manual',
-      cf: { cacheTtl: 300, cacheEverything: true },
+      cf: { cacheTtl: 60, cacheEverything: true },
     });
 
     const headers = new Headers(res.headers);
@@ -42,6 +42,16 @@ export default {
     }
     for (const h of ['x-github-request-id', 'x-served-by', 'x-cache', 'x-cache-hits', 'x-timer', 'x-fastly-request-id', 'via']) headers.delete(h);
     headers.set('Strict-Transport-Security', 'max-age=31536000');
+    // Browser caching: pages must revalidate every visit (otherwise Cloudflare's 4h default
+    // keeps showing visitors an old page after a deploy). Hashed build assets are immutable.
+    const type = headers.get('Content-Type') || '';
+    if (url.pathname.startsWith('/assets/')) {
+      headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    } else if (type.includes('text/html') || type.includes('xml') || type.includes('json') || url.pathname.endsWith('/')) {
+      headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+    } else {
+      headers.set('Cache-Control', 'public, max-age=3600');
+    }
     if (url.pathname.startsWith('/admin')) headers.set('X-Robots-Tag', 'noindex, nofollow');
     return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
   },
