@@ -6,7 +6,7 @@
 ## Quick Reference
 | Task | Command / Steps |
 |------|----------------|
-| Build | `cd /Users/iibot/Documents/ppppp/workspace/invest-sema && npx astro build` |
+| Build | `cd /Users/iibot/hub/projects/invest-sema && npx astro build` |
 | Preview locally | `npx astro preview --port 4322` → http://localhost:4322/ |
 | **Admin panel (Sema self-serve)** | Double-click `Invest Sema Admin.command`, or live `/admin/` — see task below |
 | Publish a long read | Admin → Long Reads → New, OR add file to `src/content/longreads/`, build, push |
@@ -162,7 +162,7 @@ always include a "what proves it wrong" line — that's the house style.
 Sema has reviewed the local site and said deploy.
 
 ### Steps
-1. `cd /Users/iibot/Documents/ppppp/workspace/invest-sema`
+1. `cd /Users/iibot/hub/projects/invest-sema`
 2. `git init -b main && git add -A && git commit -m "Invest Sema v1"`
 3. `gh repo create lopushokbot/invest-sema --public --source . --push`
 4. Enable Pages with Actions source:

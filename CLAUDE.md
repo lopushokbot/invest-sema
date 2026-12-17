@@ -11,7 +11,7 @@ member login can be added later without a rewrite.
 |-------------|-----|
 | Live | https://investsema.com/ (custom domain since 2026-12-10; old lopushokbot.github.io/invest-sema/ redirects) |
 | GitHub | https://github.com/lopushokbot/invest-sema (created at deploy time) |
-| Local path | /Users/iibot/Documents/ppppp/workspace/invest-sema/ |
+| Local path | /Users/iibot/hub/projects/invest-sema/ |
 | Local preview | `npx astro preview --port 4322` → http://localhost:4322/ |
 
 ## Tech Stack
