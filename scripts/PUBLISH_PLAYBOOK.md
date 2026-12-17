@@ -25,7 +25,7 @@
 
 ### 1. Pull new posts
 ```
-cd /Users/iibot/Documents/ppppp/workspace/invest-sema
+cd /Users/iibot/hub/projects/invest-sema
 node scripts/ingest.mjs pull
 ```
 Reads `scripts/.cache/pending.json` — an array of new posts, each:
