@@ -1,5 +1,7 @@
 ---
 import { url, assetUrl, formatDate, readingTime } from '../lib/config';
+import { firstImage } from '../lib/seo';
+import Icon from './Icon.astro';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -7,33 +9,31 @@ interface Props {
 }
 const { post } = Astro.props;
 const mins = readingTime(post.body);
+const image = post.data.cover ? assetUrl(post.data.cover) : firstImage(post.body);
 ---
 
-<a class="card lr-card reveal" href={url(`longreads/${post.id}/`)}>
-  {
-    post.data.cover && (
-      <div class="lr-cover">
-        <img src={assetUrl(post.data.cover)} alt={post.data.title} loading="lazy" />
+<div class="lr-wrap reveal">
+  <a class="card lr-card" href={url(`longreads/${post.id}/`)}>
+    <div class="lr-body">
+      <time class="lr-date" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      <h3 class="lr-title">{post.data.title}</h3>
+      <p class="lr-desc">{post.data.description}</p>
+      <div class="lr-foot">
+        <span class="more">Read · {mins} min <Icon name="arrow-right" size={17} /></span>
+        <span class="lr-tags">{post.data.tags.slice(0, 2).map((t) => <span class="pill">{t}</span>)}</span>
       </div>
-    )
-  }
-  <div class="lr-body">
-    <div class="lr-meta">
-      <time class="lr-date" datetime={post.data.date.toISOString()}>
-        {formatDate(post.data.date)}
-      </time>
-      {post.data.tags.slice(0, 2).map((t) => <span class="pill">{t}</span>)}
     </div>
-    <h3 class="lr-title">{post.data.title}</h3>
-    <p class="lr-desc">{post.data.description}</p>
-    <span class="lr-more">Read · {mins} min →</span>
-  </div>
-</a>
+    {image && <div class="lr-cover"><img src={image} alt="" loading="lazy" decoding="async" /></div>}
+  </a>
+</div>
 
 <style>
+  .lr-wrap {
+    container-type: inline-size;
+    display: grid;
+  }
   .lr-card {
     display: flex;
-    height: 100%;
     flex-direction: column;
     overflow: hidden;
     color: inherit;
@@ -41,67 +41,100 @@ const mins = readingTime(post.body);
   .lr-card:hover {
     color: inherit;
   }
+  .lr-body {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .lr-date {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--accent);
+  }
+  .lr-title {
+    margin-top: 8px;
+    font-size: clamp(25px, 3vw, 32px);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+  }
+  .lr-desc {
+    margin: 12px 0 24px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    max-width: 58ch;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .lr-foot {
+    width: 100%;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .lr-tags {
+    display: flex;
+    gap: 6px;
+  }
+  /* pictures are mostly charts and screenshots: framed whole, never cropped */
   .lr-cover {
-    aspect-ratio: 21 / 9;
+    display: grid;
+    place-items: center;
+    margin: 0 12px 12px;
+    padding: 20px;
+    height: 240px;
+    border-radius: var(--radius-sm);
     overflow: hidden;
     background: var(--bg-subtle);
   }
   .lr-cover img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s ease;
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 10px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.7s var(--ease);
   }
   .lr-card:hover .lr-cover img {
-    transform: scale(1.03);
+    transform: scale(1.03) rotate(-1deg);
   }
-  .lr-body {
-    padding: 36px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    flex: 1;
+  /* boxes side by side stay text-only, so a row keeps one height */
+  @media (min-width: 941px) {
+    .lr-cover {
+      display: none;
+    }
   }
-  .lr-meta {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .lr-date {
-    font-size: 13px;
-    font-weight: 650;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent);
-  }
-  .lr-title {
-    font-size: clamp(24px, 2.6vw, 32px);
-    line-height: 1.18;
-  }
-  .lr-desc {
-    font-size: 16.5px;
-    line-height: 1.55;
-    color: var(--text-secondary);
-    max-width: 60ch;
-    overflow-wrap: anywhere;
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .lr-more {
-    display: block;
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-    font-size: 14.5px;
-    font-weight: 500;
-    color: var(--accent);
-  }
-  @media (max-width: 640px) {
+  /* full-width box: picture sits on the right */
+  @container (min-width: 760px) {
+    .lr-card {
+      flex-direction: row;
+    }
     .lr-body {
+      padding: 36px;
+    }
+    .lr-title {
+      font-size: 40px;
+      line-height: 1.06;
+    }
+    .lr-cover {
+      display: grid;
+      flex: 0 0 42%;
+      height: auto;
+      margin: 12px 12px 12px 0;
       padding: 28px;
+    }
+    .lr-cover img {
+      max-height: 260px;
     }
   }
 </style>

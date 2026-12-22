@@ -1,0 +1,45 @@
+---
+// Text tabs with a sliding underline; filters [data-markets] items inside [data-month-group].
+import { MARKETS } from '../lib/config';
+---
+<div class="tabs reveal" data-tabs data-filter-row role="group" aria-label="Filter by market">
+  <button class="tab is-active" aria-pressed="true" data-market="all">All markets</button>
+  {MARKETS.map((m) => <button class="tab" aria-pressed="false" data-market={m.id}>{m.label}</button>)}
+</div>
+
+<script>
+  import { initTabs, smoothly } from '../lib/tabs';
+  const row = document.querySelector<HTMLElement>('[data-filter-row]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  if (row) {
+    const move = initTabs(row);
+    row.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLElement>('.tab');
+      if (!btn) return;
+      row.querySelectorAll('.tab').forEach((b) => {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      move();
+      const market = btn.dataset.market!;
+      smoothly(() => {
+        let any = false;
+        document.querySelectorAll<HTMLElement>('[data-month-group]').forEach((group) => {
+          let shown = 0;
+          group.querySelectorAll<HTMLElement>('[data-markets]').forEach((item) => {
+            const show = market === 'all' || (item.dataset.markets || '').split(' ').includes(market);
+            item.hidden = !show;
+            // Items filtered in are shown at once, no second fade-in.
+            item.querySelectorAll('.reveal').forEach((r) => r.classList.add('is-visible'));
+            if (show) shown++;
+          });
+          group.hidden = !shown;
+          const count = group.querySelector<HTMLElement>('[data-count]');
+          if (count) count.textContent = `${shown} ${shown === 1 ? count.dataset.one : count.dataset.many}`;
+          if (shown) any = true;
+        });
+        if (empty) empty.hidden = any;
+      });
+    });
+  }
+</script>

@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import LongReadCard from '../components/LongReadCard.astro';
 import SetupCard from '../components/SetupCard.astro';
 import TelegramStrip from '../components/TelegramStrip.astro';
+import Icon from '../components/Icon.astro';
 import { getCollection } from 'astro:content';
 import { SITE, url, formatMonth } from '../lib/config';
 import { fetchTelegramPosts } from '../lib/telegram';
@@ -24,14 +25,13 @@ const latestSetups = setups.slice(0, 3);
 ---
 
 <Base>
-  <!-- Hero -->
   <section class="hero">
     <div class="container">
       <p class="eyebrow reveal">Markets · Life</p>
       <h1 class="reveal">Invest Sema</h1>
-      <p class="hero-sub reveal">{SITE.tagline}</p>
+      <p class="page-sub reveal">{SITE.tagline}</p>
       <div class="hero-cta reveal">
-        <a class="btn btn-primary" href={url('socials/')}>My Socials</a>
+        <a class="btn btn-primary" href={url('socials/')}>My Socials <Icon name="arrow-right" size={18} /></a>
         <a class="btn btn-ghost" href={url('longreads/')}>Read the long reads</a>
       </div>
     </div>
@@ -40,14 +40,14 @@ const latestSetups = setups.slice(0, 3);
   <!-- This month's long read(s) -->
   {
     monthPosts.length > 0 && (
-      <section class="section section-first">
+      <section class="section">
         <div class="container">
           <div class="section-head reveal">
             <div>
-              <p class="month-tag">The Long Read</p>
+              <p class="eyebrow">The Long Read</p>
               <h2>{latestMonth}</h2>
             </div>
-            <a class="see-all" href={url('longreads/')}>All long reads →</a>
+            <a class="more" href={url('longreads/')}>All long reads <Icon name="arrow-right" size={17} /></a>
           </div>
           <div class="lr-grid">
             {monthPosts.map((post) => (
@@ -60,24 +60,24 @@ const latestSetups = setups.slice(0, 3);
   }
 
   <!-- Weekly setups -->
-  <section class="section alt">
+  <section class="section">
     <div class="container">
       <div class="section-head reveal">
         <h2>Weekly Setups</h2>
-        <a class="see-all" href={url('setups/')}>All setups →</a>
+        <a class="more" href={url('setups/')}>All setups <Icon name="arrow-right" size={17} /></a>
       </div>
-      <div class="setup-grid">
+      <div class="su-grid">
         {latestSetups.map((post) => <SetupCard post={post} />)}
       </div>
     </div>
   </section>
 
   <!-- Telegram -->
-  <section class="section alt">
+  <section class="section">
     <div class="container">
       <div class="section-head reveal">
         <h2>From Telegram</h2>
-        <a class="see-all" href={url('socials/')}>All my socials →</a>
+        <a class="more" href={url('socials/')}>All my socials <Icon name="arrow-right" size={17} /></a>
       </div>
       <TelegramStrip posts={tgPosts} limit={3} />
     </div>
@@ -86,80 +86,25 @@ const latestSetups = setups.slice(0, 3);
 
 <style>
   .hero {
-    padding: 110px 0 32px;
+    padding: clamp(72px, 12vw, 128px) 0 40px;
     text-align: center;
   }
   .hero h1 {
-    font-size: clamp(48px, 8vw, 84px);
-    font-weight: 700;
-    margin: 16px 0 20px;
-    letter-spacing: -0.02em;
-  }
-  .hero-sub {
-    font-size: clamp(18px, 2.4vw, 23px);
-    color: var(--text-secondary);
-    max-width: 44ch;
-    margin: 0 auto 36px;
-    line-height: 1.45;
+    font-size: clamp(60px, 13vw, 136px);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
   }
   .hero-cta {
     display: flex;
-    gap: 14px;
+    gap: 8px;
     justify-content: center;
     flex-wrap: wrap;
+    margin: 32px 0 0;
   }
-
-  .section-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 28px;
-  }
-  .section-head h2 {
-    font-size: clamp(28px, 3.6vw, 40px);
-  }
-  .month-tag {
-    font-size: 13px;
-    font-weight: 650;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--accent);
+  .section-head .eyebrow {
     margin-bottom: 6px;
   }
-  .see-all {
-    font-size: 15px;
-    font-weight: 500;
-    white-space: nowrap;
+  .section-head .more {
     padding-bottom: 4px;
-  }
-  .section.alt {
-    background: var(--bg-subtle);
-  }
-
-  .lr-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
-    gap: 22px;
-  }
-  .setup-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
-  }
-  @media (max-width: 560px) {
-    .lr-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .hero {
-      padding: 72px 0 24px;
-    }
-  }
-  /* First section right under the hero: tighter top so the buttons and the long read sit closer. */
-  .section-first {
-    padding-top: 48px;
   }
 </style>

@@ -2,8 +2,8 @@
 
 ## Overview
 Sema's public investing publication: monthly long reads, weekly setups/ideas, and a live
-feed from his Telegram channel (@investsema). Free for readers. Apple-inspired design
-(New York headings, Inter body, light + true-black dark mode). Built so paid tiers /
+feed from his Telegram channel (@investsema). Free for readers. Design v2 (2026-12-22, see
+"Design v2" below): Open Runde, rounded cards, dark pill nav, light + navy dark mode. Built so paid tiers /
 member login can be added later without a rewrite.
 
 ## Live URLs
@@ -17,7 +17,7 @@ member login can be added later without a rewrite.
 ## Tech Stack
 - **Astro 5** (static output) + @astrojs/mdx, @astrojs/rss, @astrojs/sitemap
 - No client framework — vanilla JS islands (theme toggle, scroll reveal, chart tooltips, filters)
-- Fonts bundled in `public/fonts/`: New York (woff2, converted from ~/Library/Fonts via fontTools) + InterVariable
+- Fonts in `public/fonts/`: Open Runde 400/500/600/700, subset to Latin + Cyrillic (~38 KB each) + InterVariable for aligned digits only (`--font-num`)
 - Chart palette from the dataviz skill's reference palette, validated on this site's surfaces (light #ffffff, dark #101012), capped at 4 series
 
 ## Architecture
@@ -42,6 +42,19 @@ invest-sema/
 ├── public/fonts|covers|images|og-default.png|robots.txt|favicon.svg
 └── .github/workflows/deploy.yml — build + Pages deploy on push, daily 05:00 UTC, manual
 ```
+
+## Design v2 (2026-12-22, Sema)
+- References: context-con.com (big tight headlines, floating dark pill nav, white
+  rounded cards) and blankstreet.com (calm page, tight 12px grid, text tabs with
+  the active one underlined, column footer). **Colours unchanged from v1**; interface stays English only.
+- Icons (`components/Icon.astro`): arrows + sun/moon only. **No icons on post cards** and no stat chips on
+  home (Sema, 2026-12-22: chips deleted, "use older icons"): long reads / setups cards are
+  text-only as in v1; Telegram cards keep the blue Telegram logo next to @investsema (Sema asked for it back); About project cards keep the original pictures in `public/logos/`.
+- Tabs: `components/FilterTabs.astro` + `lib/tabs.ts` (sliding underline, crossfade); About reuses them.
+- Motion: cross-page view transitions, staggered `.reveal`, card/arrow hovers; all off for reduced motion.
+  Without JS nothing is hidden (`.reveal` only hides under `html.js`).
+- Long-read pictures are framed whole (never cropped), only in full-width boxes and on phones.
+- Classic design: local git tag `v1-classic` + `~/hub/archive/invest-sema-v1-classic-2026-12-22/`.
 
 ## Data Sources
 - **Telegram feed**: `https://t.me/s/investsema` scraped at build time (regex over the
@@ -148,7 +161,7 @@ invest-sema/
   all use `investsema`; post IDs are unchanged, so every content footer link was rewritten to
   t.me/investsema/<id>. `ingest.mjs` `OLD_CHANNELS` keeps old-name footer links counting as
   published (dedup). If the channel is ever renamed again: change the 4 constants + rewrite links.
-- Socials page Telegram feed cards: no avatar, just `@investsema` (Sema). No "feed refreshes"
+- Telegram feed cards: no avatar, Telegram logo + `@investsema` (Sema, 2026-12-22). No "feed refreshes"
   note on /socials/. About CTA row = My Socials + Start with a long read only.
 - `npx astro build` must run **from the project dir** — from elsewhere npx resolves a
   bare vite and errors with a confusing stack.
@@ -209,7 +222,7 @@ invest-sema/
   "How I think", "The fine print"). "My small investment-related projects" section is split
   into **two tabs** (Sema, 2026-11-26): **DeFi Course** (DeFi Course card)
   and **Financial Dashboards** (Stablecoin APY, Russian Portfolio, US Portfolio Valuation,
-  CNY Bonds, Deposits & Savings Rates). Pill tabs styled like the long-read filters, ARIA
+  CNY Bonds, Deposits & Savings Rates). Text tabs styled like the long-read filters, ARIA
   tablist + arrow keys; `about/#dashboards` opens the second tab. URLs in `SITE.projects`.
   CNY Bonds links to the PUBLIC market-only page (github.com/lopushokbot/cny-bonds, pushed
   weekly from `~/cny-bonds-dashboard`); Sema's positions stay private (Telegram only).
