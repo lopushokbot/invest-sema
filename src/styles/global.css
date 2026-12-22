@@ -1,45 +1,40 @@
 /* ============================================================
-   Invest Sema — global styles
-   Apple-inspired: generous whitespace, New York headings,
-   Inter body, one accent, light + true-black dark mode.
+   Invest Sema — global styles (v2, 2026-12)
+   Open Runde everywhere, rounded cards, stat chips, dark pill nav
+   (ref: context-con.com) + calm tight grid, underlined text tabs
+   (ref: blankstreet.com). Palette unchanged from v1.
    ============================================================ */
 
 /* ---------- Fonts ---------- */
 @font-face {
-  font-family: 'New York XL';
-  src: url('/fonts/NewYorkExtraLarge-Semibold.woff2') format('woff2');
+  font-family: 'Open Runde';
+  src: url('/fonts/OpenRunde-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Runde';
+  src: url('/fonts/OpenRunde-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Open Runde';
+  src: url('/fonts/OpenRunde-Semibold.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'New York XL';
-  src: url('/fonts/NewYorkExtraLarge-Bold.woff2') format('woff2');
+  font-family: 'Open Runde';
+  src: url('/fonts/OpenRunde-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: 'New York L';
-  src: url('/fonts/NewYorkLarge-Semibold.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'New York L';
-  src: url('/fonts/NewYorkLarge-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'New York L';
-  src: url('/fonts/NewYorkLarge-RegularItalic.woff2') format('woff2');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
+/* Inter: aligned digits only (tables, chart labels, stat chips) */
 @font-face {
   font-family: 'InterVariable';
   src: url('/fonts/InterVariable.woff2') format('woff2');
@@ -47,21 +42,14 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: 'InterVariable';
-  src: url('/fonts/InterVariable-Italic.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: italic;
-  font-display: swap;
-}
 
 /* ---------- Design tokens ---------- */
 :root {
   color-scheme: light;
 
-  --font-display: 'New York XL', 'New York', ui-serif, Georgia, serif;
-  --font-serif: 'New York L', 'New York', ui-serif, Georgia, serif;
-  --font-body: 'InterVariable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Open Runde', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-num: 'InterVariable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Bloom-inspired palette from the Invest Sema logo (indigo primary, green accent) */
   --bg: #ffffff;
@@ -87,6 +75,7 @@
   --shadow-card: 0 2px 6px rgba(40, 30, 90, 0.05), 0 18px 40px rgba(40, 30, 90, 0.07);
   --shadow-card-hover: 0 4px 10px rgba(40, 30, 90, 0.08), 0 26px 60px rgba(40, 30, 90, 0.13);
   --header-bg: rgba(255, 255, 255, 0.7);
+  --nav-bg: #17163a;
 
   /* chart tokens (dataviz palette, validated on these surfaces) */
   --chart-surface: #ffffff;
@@ -131,6 +120,7 @@
   --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.45), 0 18px 44px rgba(0, 0, 0, 0.55);
   --shadow-card-hover: 0 4px 10px rgba(0, 0, 0, 0.5), 0 26px 64px rgba(0, 0, 0, 0.6);
   --header-bg: rgba(10, 9, 18, 0.7);
+  --nav-bg: #201d38;
 
   --chart-surface: #17152b;
   --chart-grid: #2c2c2e;
@@ -170,6 +160,7 @@
     --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.45), 0 18px 44px rgba(0, 0, 0, 0.55);
     --shadow-card-hover: 0 4px 10px rgba(0, 0, 0, 0.5), 0 26px 64px rgba(0, 0, 0, 0.6);
     --header-bg: rgba(10, 9, 18, 0.7);
+  --nav-bg: #201d38;
 
     --chart-surface: #17152b;
     --chart-grid: #2c2c2e;
@@ -232,18 +223,47 @@ a:hover {
 
 /* ---------- Layout primitives ---------- */
 .container {
-  max-width: var(--content-width);
+  max-width: calc(var(--content-width) + 32px);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 16px;
 }
-
 .section {
-  padding: 64px 0;
+  padding: 40px 0;
 }
-
+.page-hero {
+  padding: 72px 0 40px;
+  text-align: center;
+}
+.page-hero h1 {
+  font-size: clamp(44px, 8vw, 80px);
+}
+.page-sub {
+  font-size: clamp(17px, 2.2vw, 20px);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  max-width: 50ch;
+  margin: 20px auto 0;
+  text-wrap: pretty;
+}
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.section-head h2 {
+  font-size: clamp(28px, 4.5vw, 44px);
+}
+[hidden] {
+  display: none !important;
+}
 @media (min-width: 768px) {
   .section {
-    padding: 80px 0;
+    padding: 56px 0;
+  }
+  .page-hero {
+    padding: 96px 0 56px;
   }
 }
 
@@ -252,42 +272,71 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  color: var(--text);
-}
-
-/* Bloom-style badge pill */
-.eyebrow {
-  display: inline-block;
   font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: var(--accent-soft);
-  padding: 7px 15px;
-  border-radius: 980px;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  text-wrap: balance;
+}
+h3,
+h4 {
+  line-height: 1.15;
+  letter-spacing: -0.022em;
 }
 
-/* ---------- Buttons ---------- */
+.eyebrow {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+/* ---------- Icons ---------- */
+.icon-dot {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition: transform 0.5s var(--ease);
+}
+.icon-dot.green {
+  background: var(--green-soft);
+  color: var(--green-ink);
+}
+.icon-dot.calm {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+a:hover .icon-dot {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+/* ---------- Buttons & links ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 12px 24px;
+  min-height: 48px;
+  padding: 0 24px;
   border-radius: 980px;
   font-family: var(--font-body);
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 600;
   line-height: 1;
   cursor: pointer;
   border: none;
-  transition: all 0.3s ease;
   white-space: nowrap;
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, transform 0.4s var(--ease);
+}
+.btn:active {
+  transform: scale(0.97);
 }
 .btn-primary {
   background: var(--accent);
@@ -296,15 +345,38 @@ h4 {
 .btn-primary:hover {
   background: var(--accent-hover);
   color: #fff;
-  transform: translateY(-1px);
 }
 .btn-ghost {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--bg-card);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
 }
 .btn-ghost:hover {
-  background: color-mix(in srgb, var(--accent) 16%, var(--accent-soft));
-  transform: translateY(-1px);
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+/* text link with an arrow that glides on hover */
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.more svg,
+.btn svg {
+  transition: transform 0.4s var(--ease);
+}
+a:hover .more svg,
+a.more:hover svg,
+.btn:hover svg {
+  transform: translateX(3px);
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* ---------- Cards ---------- */
@@ -312,46 +384,175 @@ h4 {
   background: var(--bg-card);
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
-  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.3s ease, background 0.3s ease;
 }
-a.card:hover,
-.card-link:hover .card {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-card-hover);
+@media (hover: hover) {
+  a.card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-card);
+  }
+}
+a.card:active {
+  transform: scale(0.99);
+}
+
+/* ---------- Stat chips ---------- */
+.chips {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.chip {
+  flex: 0 1 148px;
+  padding: 16px 12px;
+  border-radius: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+.chip b {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.chip span {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* ---------- Text tabs, underline slides to the active one ---------- */
+.tabs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.tab {
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: 600 16px/1.4 var(--font-body);
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.tab:hover,
+.tab.is-active {
+  color: var(--text);
+}
+.tabs:not(.has-ink) .tab.is-active {
+  border-color: var(--text);
+}
+.tabs-ink {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+  transition: transform 0.5s var(--ease), width 0.5s var(--ease);
+}
+
+/* ---------- Month groups (long reads, setups) ---------- */
+.list-wrap .tabs {
+  margin-bottom: 40px;
+}
+.month-group {
+  margin-bottom: 56px;
+}
+.month-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.month-label {
+  font-size: clamp(26px, 3.6vw, 36px);
+}
+.month-count {
+  font-size: 15px;
+  color: var(--text-muted);
+}
+.lr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 12px;
+}
+.su-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+}
+.lr-item,
+.su-item {
+  display: grid;
+  min-width: 0;
+}
+.empty {
+  color: var(--text-muted);
+  padding: 40px 0;
 }
 
 /* ---------- Pills / tags ---------- */
 .pill {
   display: inline-flex;
   align-items: center;
-  padding: 5px 13px;
+  padding: 5px 12px;
   border-radius: 980px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  line-height: 1.4;
   background: var(--green-soft);
   color: var(--green-ink);
 }
 
-/* ---------- Scroll reveal ---------- */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+/* ---------- Motion ---------- */
+@view-transition {
+  navigation: auto;
 }
-.reveal.is-visible {
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.32s;
+  animation-timing-function: ease;
+}
+.js .reveal {
+  opacity: 0;
+  translate: 0 14px;
+}
+.js .reveal.is-visible {
   opacity: 1;
-  transform: none;
+  translate: none;
+  animation: rise 0.8s var(--ease) backwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  @view-transition {
+    navigation: none;
   }
   html {
     scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    translate: none;
   }
 }
 
@@ -391,12 +592,12 @@ a.card:hover,
   -webkit-hyphens: auto;
 }
 .prose strong {
-  font-weight: 650;
+  font-weight: 600;
 }
 .prose blockquote {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 22px;
+  font-weight: 500;
+  font-size: 21px;
+  letter-spacing: -0.01em;
   line-height: 1.5;
   padding: 8px 0 8px 28px;
   border-left: 3px solid var(--accent);
@@ -492,10 +693,35 @@ a.card:hover,
 .prose td {
   padding: 10px 14px;
   border-bottom: 1px solid var(--border);
+  font-family: var(--font-num);
   font-variant-numeric: tabular-nums;
 }
 
-/* When a page ends on a tinted section, the footer sits flush against it (no white band). */
-main:has(> .section.alt:last-child) + .site-footer {
-  margin-top: 0;
+/* Narrow columns: left-aligned reads better than stretched words */
+@media (max-width: 640px) {
+  .prose {
+    font-size: 17px;
+  }
+  .prose p,
+  .prose li {
+    text-align: left;
+  }
+  .btn {
+    padding: 0 19px;
+  }
+  /* one row, swipe sideways */
+  .tabs {
+    flex-wrap: nowrap;
+    gap: 20px;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tab {
+    flex: none;
+  }
 }

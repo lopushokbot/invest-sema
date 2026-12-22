@@ -1,6 +1,8 @@
 ---
 import { SITE, url } from '../lib/config';
 import type { TgPost } from '../lib/telegram';
+import Icon from './Icon.astro';
+import SocialIcon from './SocialIcon.astro';
 
 interface Props {
   posts: TgPost[];
@@ -32,24 +34,26 @@ function clean(s: string): string {
   shown.length > 0 ? (
     <div class="tg-grid">
       {shown.map((p) => (
-        <a class="card tg-card reveal" href={p.link} target="_blank" rel="noopener">
-          <div class="tg-head">
-            <span class="tg-badge">
-              @{SITE.telegram}
-            </span>
-            <span class="tg-time">{timeAgo(p.date)}</span>
-          </div>
-          {p.photo && (
-            <div class="tg-photo">
-              <img src={p.photo} alt="" loading="lazy" referrerpolicy="no-referrer" />
+        <div class="tg-wrap reveal">
+          <a class="card tg-card" href={p.link} target="_blank" rel="noopener">
+            <div class="tg-head">
+              <span class="tg-badge">
+                <SocialIcon name="telegram" size={20} />@{SITE.telegram}
+              </span>
+              <span class="tg-time">{timeAgo(p.date)}</span>
             </div>
-          )}
-          {p.text && <p class={`tg-text ${p.photo ? 'has-photo' : ''}`}>{clean(p.text)}</p>}
-          <div class="tg-foot">
-            {p.views && <span class="tg-views">{p.views} views</span>}
-            <span class="tg-open">Open in Telegram →</span>
-          </div>
-        </a>
+            {p.photo && (
+              <div class="tg-photo">
+                <img src={p.photo} alt="" loading="lazy" referrerpolicy="no-referrer" />
+              </div>
+            )}
+            {p.text && <p class={`tg-text ${p.photo ? 'has-photo' : ''}`}>{clean(p.text)}</p>}
+            <div class="tg-foot">
+              <span class="more">Open in Telegram <Icon name="arrow-up-right" size={16} /></span>
+              {p.views && <span class="tg-views">{p.views} views</span>}
+            </div>
+          </a>
+        </div>
       ))}
     </div>
   ) : (
@@ -68,13 +72,17 @@ function clean(s: string): string {
 <style>
   .tg-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 12px;
+  }
+  .tg-wrap {
+    display: grid;
+    min-width: 0;
   }
   .tg-card {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 16px;
     padding: 24px;
     min-width: 0;
     color: inherit;
@@ -82,39 +90,47 @@ function clean(s: string): string {
   .tg-card:hover {
     color: inherit;
   }
-  .tg-head {
+  .tg-head,
+  .tg-foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
+  }
+  .tg-foot {
+    margin-top: auto;
   }
   .tg-badge {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 600;
     color: #2aabee;
-    font-variant-numeric: tabular-nums;
   }
-  .tg-time {
-    font-size: 12.5px;
+  .tg-time,
+  .tg-views {
+    font-size: 14px;
     color: var(--text-muted);
   }
   .tg-photo {
     border-radius: var(--radius-sm);
     overflow: hidden;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
     background: var(--bg-subtle);
   }
   .tg-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.9s var(--ease);
+  }
+  .tg-card:hover .tg-photo img {
+    transform: scale(1.03);
   }
   .tg-text {
-    font-size: 14.5px;
-    line-height: 1.55;
-    color: var(--text);
+    font-size: 15px;
+    line-height: 1.5;
     white-space: pre-line;
     overflow-wrap: anywhere;
     display: -webkit-box;
@@ -125,25 +141,8 @@ function clean(s: string): string {
   .tg-text.has-photo {
     -webkit-line-clamp: 3;
   }
-  .tg-foot {
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-  }
-  .tg-views {
-    font-size: 12.5px;
-    color: var(--text-muted);
-  }
-  .tg-open {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--accent);
-  }
   .tg-empty {
-    padding: 40px;
+    padding: 40px 24px;
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -151,9 +150,9 @@ function clean(s: string): string {
     gap: 12px;
   }
   .tg-empty-title {
-    font-family: var(--font-serif);
-    font-size: 22px;
-    font-weight: 600;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
   }
   .tg-empty-sub {
     color: var(--text-secondary);
