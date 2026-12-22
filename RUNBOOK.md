@@ -193,6 +193,7 @@ Sema has reviewed the local site and said deploy.
 ---
 
 ## Changelog
+- 2026-12-22 — **Design v2 LIVE** (Sema approved the private preview): Open Runde, dark pill nav, rounded cards, text tabs, page transitions, new share image. Colours, posts and pipeline unchanged. Deployed as 296fc23. **Back to the classic design:** `git checkout main && git pull && git checkout v1-classic -- src/components src/layouts src/lib src/pages src/styles public/fonts public/og-default.png && git rm -f src/components/Icon.astro src/components/FilterTabs.astro src/lib/tabs.ts`, build, commit, push (posts stay). Full old copy: `~/hub/archive/invest-sema-v1-classic-2026-12-22/`.
 
 - 2026-12-10 (later 8): Stale-page bug (old "Telegram" nav after the rename) = browser cache from Cloudflare's 4h default. Worker now sends `Cache-Control: max-age=0, must-revalidate` for pages, immutable for `/assets/`, edge TTL 60s. Redeployed with `npx wrangler deploy`.
 
