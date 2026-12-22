@@ -48,8 +48,8 @@ invest-sema/
   rounded cards) and blankstreet.com (calm page, tight 12px grid, text tabs with
   the active one underlined, column footer). **Colours unchanged from v1**; interface stays English only.
 - Icons (`components/Icon.astro`): arrows + sun/moon only. **No icons on post cards** and no stat chips on
-  home (Sema, 2026-12-22: chips deleted, "use older icons"): long reads / setups / Telegram cards are
-  text-only as in v1; About project cards keep the original pictures in `public/logos/`.
+  home (Sema, 2026-12-22: chips deleted, "use older icons"): long reads / setups cards are
+  text-only as in v1; Telegram cards keep the blue Telegram logo next to @investsema (Sema asked for it back); About project cards keep the original pictures in `public/logos/`.
 - Tabs: `components/FilterTabs.astro` + `lib/tabs.ts` (sliding underline, crossfade); About reuses them.
 - Motion: cross-page view transitions, staggered `.reveal`, card/arrow hovers; all off for reduced motion.
   Without JS nothing is hidden (`.reveal` only hides under `html.js`).
@@ -161,7 +161,7 @@ invest-sema/
   all use `investsema`; post IDs are unchanged, so every content footer link was rewritten to
   t.me/investsema/<id>. `ingest.mjs` `OLD_CHANNELS` keeps old-name footer links counting as
   published (dedup). If the channel is ever renamed again: change the 4 constants + rewrite links.
-- Socials page Telegram feed cards: no avatar, just `@investsema` (Sema). No "feed refreshes"
+- Telegram feed cards: no avatar, Telegram logo + `@investsema` (Sema, 2026-12-22). No "feed refreshes"
   note on /socials/. About CTA row = My Socials + Start with a long read only.
 - `npx astro build` must run **from the project dir** — from elsewhere npx resolves a
   bare vite and errors with a confusing stack.
