@@ -44,11 +44,12 @@ invest-sema/
 ```
 
 ## Design v2 (2026-12-22, Sema)
-- References: context-con.com (big tight headlines, floating dark pill nav, stat chips, white rounded
-  cards with an icon in a soft circle) and blankstreet.com (calm page, tight 12px grid, text tabs with
+- References: context-con.com (big tight headlines, floating dark pill nav, white
+  rounded cards) and blankstreet.com (calm page, tight 12px grid, text tabs with
   the active one underlined, column footer). **Colours unchanged from v1**; interface stays English only.
-- Icons: one set in `components/Icon.astro` (24px grid, 2px rounded strokes, currentColor). Mapping by
-  topic / setup type in `lib/icons.ts`. Sema's logo and the official social logos are not redrawn.
+- Icons (`components/Icon.astro`): arrows + sun/moon only. **No icons on post cards** and no stat chips on
+  home (Sema, 2026-12-22: chips deleted, "use older icons"): long reads / setups / Telegram cards are
+  text-only as in v1; About project cards keep the original pictures in `public/logos/`.
 - Tabs: `components/FilterTabs.astro` + `lib/tabs.ts` (sliding underline, crossfade); About reuses them.
 - Motion: cross-page view transitions, staggered `.reveal`, card/arrow hovers; all off for reduced motion.
   Without JS nothing is hidden (`.reveal` only hides under `html.js`).

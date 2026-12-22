@@ -2,7 +2,6 @@
 import { SITE, url } from '../lib/config';
 import type { TgPost } from '../lib/telegram';
 import Icon from './Icon.astro';
-import SocialIcon from './SocialIcon.astro';
 
 interface Props {
   posts: TgPost[];
@@ -37,9 +36,7 @@ function clean(s: string): string {
         <div class="tg-wrap reveal">
           <a class="card tg-card" href={p.link} target="_blank" rel="noopener">
             <div class="tg-head">
-              <span class="tg-badge">
-                <SocialIcon name="telegram" size={20} />@{SITE.telegram}
-              </span>
+              <span class="tg-badge">@{SITE.telegram}</span>
               <span class="tg-time">{timeAgo(p.date)}</span>
             </div>
             {p.photo && (
@@ -101,9 +98,6 @@ function clean(s: string): string {
     margin-top: auto;
   }
   .tg-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
     font-size: 15px;
     font-weight: 600;
     color: #2aabee;

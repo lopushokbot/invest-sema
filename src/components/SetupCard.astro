@@ -1,6 +1,5 @@
 ---
 import { url, formatDate } from '../lib/config';
-import { TYPE_ICON } from '../lib/icons';
 import Icon from './Icon.astro';
 import type { CollectionEntry } from 'astro:content';
 
@@ -8,17 +7,14 @@ interface Props {
   post: CollectionEntry<'setups'>;
 }
 const { post } = Astro.props;
-const icon = TYPE_ICON[post.data.type];
+const tone = { 'Trade idea': '', Watchlist: 'green', 'Quick take': 'calm' }[post.data.type];
 ---
 
 <div class="su-wrap reveal">
   <a class="card su-card" href={url(`setups/${post.id}/`)}>
     <div class="su-head">
-      <span class={`icon-dot ${icon.tone}`}><Icon name={icon.name} size={21} /></span>
-      <div>
-        <p class={`su-type ${icon.tone}`}>{post.data.type}</p>
-        <time class="su-date" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-      </div>
+      <span class={`su-type ${tone}`}>{post.data.type}</span>
+      <time class="su-date" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
     </div>
     <h3 class="su-title">{post.data.title}</h3>
     <p class="su-desc">{post.data.description}</p>
@@ -43,9 +39,9 @@ const icon = TYPE_ICON[post.data.type];
   }
   .su-head {
     display: flex;
-    align-items: center;
+    align-items: baseline;
+    justify-content: space-between;
     gap: 12px;
-    line-height: 1.35;
   }
   .su-type {
     font-size: 15px;
@@ -59,12 +55,11 @@ const icon = TYPE_ICON[post.data.type];
     color: var(--text-secondary);
   }
   .su-date {
-    display: block;
     font-size: 14px;
     color: var(--text-muted);
   }
   .su-title {
-    margin-top: 20px;
+    margin-top: 14px;
     font-size: 21px;
     line-height: 1.2;
     overflow-wrap: anywhere;

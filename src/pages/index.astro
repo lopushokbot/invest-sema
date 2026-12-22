@@ -5,7 +5,7 @@ import SetupCard from '../components/SetupCard.astro';
 import TelegramStrip from '../components/TelegramStrip.astro';
 import Icon from '../components/Icon.astro';
 import { getCollection } from 'astro:content';
-import { SITE, MARKETS, url, formatMonth } from '../lib/config';
+import { SITE, url, formatMonth } from '../lib/config';
 import { fetchTelegramPosts } from '../lib/telegram';
 
 const longreads = (await getCollection('longreads', ({ data }) => !data.draft)).sort(
@@ -33,11 +33,6 @@ const latestSetups = setups.slice(0, 3);
       <div class="hero-cta reveal">
         <a class="btn btn-primary" href={url('socials/')}>My Socials <Icon name="arrow-right" size={18} /></a>
         <a class="btn btn-ghost" href={url('longreads/')}>Read the long reads</a>
-      </div>
-      <div class="chips reveal">
-        <div class="chip"><b>{longreads.length}</b><span>long reads</span></div>
-        <div class="chip"><b>{setups.length}</b><span>setups</span></div>
-        <div class="chip"><b>{MARKETS.length}</b><span>markets</span></div>
       </div>
     </div>
   </section>
@@ -104,7 +99,7 @@ const latestSetups = setups.slice(0, 3);
     gap: 8px;
     justify-content: center;
     flex-wrap: wrap;
-    margin: 32px 0 56px;
+    margin: 32px 0 0;
   }
   .section-head .eyebrow {
     margin-bottom: 6px;

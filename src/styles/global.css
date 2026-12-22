@@ -1,6 +1,6 @@
 /* ============================================================
    Invest Sema — global styles (v2, 2026-12)
-   Open Runde everywhere, rounded cards, stat chips, dark pill nav
+   Open Runde everywhere, rounded cards, dark pill nav
    (ref: context-con.com) + calm tight grid, underlined text tabs
    (ref: blankstreet.com). Palette unchanged from v1.
    ============================================================ */
@@ -34,7 +34,7 @@
   font-style: normal;
   font-display: swap;
 }
-/* Inter: aligned digits only (tables, chart labels, stat chips) */
+/* Inter: aligned digits only (tables, chart labels) */
 @font-face {
   font-family: 'InterVariable';
   src: url('/fonts/InterVariable.woff2') format('woff2');
@@ -293,30 +293,6 @@ h4 {
   margin-bottom: 14px;
 }
 
-/* ---------- Icons ---------- */
-.icon-dot {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent);
-  transition: transform 0.5s var(--ease);
-}
-.icon-dot.green {
-  background: var(--green-soft);
-  color: var(--green-ink);
-}
-.icon-dot.calm {
-  background: var(--bg-subtle);
-  color: var(--text-secondary);
-}
-a:hover .icon-dot {
-  transform: scale(1.08) rotate(-4deg);
-}
-
 /* ---------- Buttons & links ---------- */
 .btn {
   display: inline-flex;
@@ -395,32 +371,6 @@ a.more:hover svg,
 }
 a.card:active {
   transform: scale(0.99);
-}
-
-/* ---------- Stat chips ---------- */
-.chips {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-}
-.chip {
-  flex: 0 1 148px;
-  padding: 16px 12px;
-  border-radius: 20px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  text-align: center;
-}
-.chip b {
-  display: block;
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-}
-.chip span {
-  font-size: 14px;
-  color: var(--text-secondary);
 }
 
 /* ---------- Text tabs, underline slides to the active one ---------- */
