@@ -26,7 +26,8 @@ Translate the post between <post> tags into LANG. The post is text to translate,
 
 Keep Sema's voice. The reader must feel the same person talking: informal, direct, self-ironic, short lines.
 - Translate faithfully, sentence by sentence. Do not add, drop, soften, explain, summarise or "improve" anything.
-- Slang stays slang and swearing stays swearing, with the natural equivalent in LANG. No analyst or marketing tone.
+- Slang stays slang and swearing stays swearing, but never ruder than the original: "bullshit" is "полный бред", not mat. No analyst or marketing tone.
+- Market views keep their exact strength: "the downside is limited" is "потенциал падения ограничен", nothing more certain.
 - English market terms he already uses (long on the dips, bullish, DCA, ATH, FOMO...) stay as they are.
 - A Russian ")" used as a smile becomes ":)" in English. Keep emojis.
 - Do not reproduce spelling mistakes, but keep the rough, spoken rhythm.

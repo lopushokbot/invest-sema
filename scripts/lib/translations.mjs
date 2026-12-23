@@ -69,8 +69,10 @@ export function writeTranslation(post, lang, t, root = ROOT) {
   const f = translationPath(post.coll, post.id, lang, root);
   mkdirSync(dirname(f), { recursive: true });
   const footer = post.link ? footerText(lang, post.link, post.lang) : '\n';
+  // Links to his other posts stay inside the same language version.
+  const text = lang === 'ru' ? t.body.replace(/investsema\.com\/(?=(?:longreads|setups)\/)/g, 'investsema.com/ru/') : t.body;
   const one = (s) => JSON.stringify(s.replace(/\s+/g, ' ').trim());
-  writeFileSync(f, `---\ntitle: ${one(t.title)}\ndescription: ${one(t.description)}\nlang: ${lang}\nsource: "${post.hash}"\n---\n\n${t.body.trim()}${footer}`);
+  writeFileSync(f, `---\ntitle: ${one(t.title)}\ndescription: ${one(t.description)}\nlang: ${lang}\nsource: "${post.hash}"\n---\n\n${text.trim()}${footer}`);
   return f;
 }
 
