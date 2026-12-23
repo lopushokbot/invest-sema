@@ -213,7 +213,7 @@ Sema has reviewed the local site and said deploy.
 ---
 
 ## Changelog
-- 2026-12-23 — **Two language versions (branch `bilingual`, NOT live: waiting for Sema's OK).** English at /, Russian at /ru/, all 38 posts in both, switch, first-visit language, hourly automatic translation (schedule not installed yet). Buffett post (#362) relabelled Quick take (Sema).
+- 2026-12-23 — **Two language versions (branch `bilingual`, NOT live: waiting for Sema's OK).** English at /, Russian at /ru/, all 38 posts in both, switch, first-visit language, hourly automatic translation (schedule not installed yet). English version links to X where the post is there (#344, #347, #363). Buffett post (#362) relabelled Quick take (Sema).
 
 - 2026-12-22 — **Design v2 LIVE** (Sema approved the private preview): Open Runde, dark pill nav, rounded cards, text tabs, page transitions, new share image. Colours, posts and pipeline unchanged. Deployed as 296fc23. **Back to the classic design:** `git checkout main && git pull && git checkout v1-classic -- src/components src/layouts src/lib src/pages src/styles public/fonts public/og-default.png && git rm -f src/components/Icon.astro src/components/FilterTabs.astro src/lib/tabs.ts`, build, commit, push (posts stay). Full old copy: `~/hub/archive/invest-sema-v1-classic-2026-12-22/`.
 

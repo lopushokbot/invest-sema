@@ -68,6 +68,10 @@ invest-sema/
 - Telegram feed on the English version: market posts that are on the site show the translation, **lifestyle posts stay in Russian** (Sema).
 - **New posts are translated and published automatically, no approval** (Sema): `translate-run.sh` hourly on this Mac →
   `scripts/translate.mjs` (`claude -p`, no tools, Sema's subscription) → checks numbers/links/pictures → commit + push → deploy.
+- **X = English, Telegram = Russian (Sema, 2026-12-23).** On the English version a post that is also on X (@_s1mooon_) links there
+  (post footer + feed card); posts not on X keep "Original post on Telegram (in Russian)". X leads on My Socials, About, footer.
+  Map: `src/data/x-posts.json` (Telegram id → X id); add a pair by hand, then `node scripts/x-links.mjs --apply`. New posts are
+  matched by the hourly job (`scripts/x-links.mjs`: date + same numbers, for 7 days; X shows only the ~5 latest posts without login).
 - Phones: the light/dark button is in the footer, the language button took its place in the nav.
 - `scripts/preview.mjs` = private preview at `/preview-invest-sema/` on the private site.
 
