@@ -94,13 +94,6 @@ Don't do this while Sema is actively using the Mac — focus jumps break the cli
 - **Test without GitHub:** `REMOTE=file://<bare repo> BRANCH=<branch> WORK=<temp dir> zsh translate-run.sh`.
 - **Preview for Sema:** `node scripts/preview.mjs && zsh ../private-dashboards/run.sh` → `/preview-invest-sema/` on the private site.
 
-### Going live with the two versions (after Sema's OK)
-1. Merge `bilingual` into main (fetch first: new posts may have arrived), run `node scripts/translate.mjs`, build, push.
-2. Check the live site: `/`, `/ru/`, a post in both languages, phone width.
-3. Install the schedule: copy the plist to `~/Library/LaunchAgents`, `launchctl bootstrap gui/$(id -u) <plist>`; add it to
-   `ops/SCHEDULES.md`, `ops/health.mjs` and the hub tables.
-4. `node scripts/indexnow.mjs --all`. Delete the preview (`~/hub/ops/preview/invest-sema`).
-
 ---
 
 ## Admin panel (Sveltia CMS) — how Sema posts himself
