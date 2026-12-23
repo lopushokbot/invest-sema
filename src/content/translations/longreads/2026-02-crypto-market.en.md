@@ -33,4 +33,4 @@ Everything above is just my personal opinion. And it may be wrong, just like tha
 
 ---
 
-*[Original post on Telegram →](https://t.me/investsema/277)*
+*[Original post on Telegram (in Russian) →](https://t.me/investsema/277)*

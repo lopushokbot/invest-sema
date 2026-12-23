@@ -3,6 +3,7 @@ import { SITE } from '../lib/config';
 import type { TgPost } from '../lib/telegram';
 import { T, type Lang } from '../lib/i18n';
 import { feedTexts } from '../lib/posts';
+import xPosts from '../data/x-posts.json';
 import Icon from './Icon.astro';
 import SocialIcon from './SocialIcon.astro';
 
@@ -14,8 +15,10 @@ interface Props {
 const { posts, limit = 3, lang } = Astro.props;
 const f = T[lang].feed;
 // Market posts use the site's translation; the rest stay as written in the channel.
+// On the English version a post that Sema also wrote on X opens there.
+const xLink = (id: string) => (lang === 'en' && id in xPosts ? `${SITE.xUrl}/status/${xPosts[id as keyof typeof xPosts]}` : null);
 const translated = await feedTexts(lang);
-const shown = posts.slice(0, limit).map((p) => ({ ...p, text: translated.get(p.id) ?? p.text, own: !translated.has(p.id) }));
+const shown = posts.slice(0, limit).map((p) => ({ ...p, text: translated.get(p.id) ?? p.text, own: !translated.has(p.id), x: xLink(p.id) }));
 
 function timeAgo(d: Date): string {
   const days = Math.floor((Date.now() - d.getTime()) / 86400000);
@@ -40,10 +43,10 @@ function clean(s: string): string {
     <div class="tg-grid">
       {shown.map((p) => (
         <div class="tg-wrap reveal">
-          <a class="card tg-card" href={p.link} target="_blank" rel="noopener">
+          <a class="card tg-card" href={p.x ?? p.link} target="_blank" rel="noopener">
             <div class="tg-head">
-              <span class="tg-badge">
-                <SocialIcon name="telegram" size={20} />@{SITE.telegram}
+              <span class={`tg-badge ${p.x ? 'on-x' : ''}`}>
+                <SocialIcon name={p.x ? 'x' : 'telegram'} size={p.x ? 17 : 20} />@{p.x ? SITE.x : SITE.telegram}
               </span>
               <span class="tg-time">{timeAgo(p.date)}</span>
             </div>
@@ -54,8 +57,8 @@ function clean(s: string): string {
             )}
             {p.text && <p class={`tg-text ${p.photo ? 'has-photo' : ''}`} lang={p.own ? 'ru' : lang}>{clean(p.text)}</p>}
             <div class="tg-foot">
-              <span class="more">{f.open} <Icon name="arrow-up-right" size={16} /></span>
-              {p.views && <span class="tg-views">{f.views(p.views)}</span>}
+              <span class="more">{p.x ? f.openX : f.open} <Icon name="arrow-up-right" size={16} /></span>
+              {p.views && !p.x && <span class="tg-views">{f.views(p.views)}</span>}
             </div>
           </a>
         </div>
@@ -67,8 +70,8 @@ function clean(s: string): string {
       <p class="tg-empty-sub">
         {f.emptySub}
       </p>
-      <a class="btn btn-primary" href={SITE.telegramUrl} target="_blank" rel="noopener">
-        {f.emptyOpen} @{SITE.telegram}
+      <a class="btn btn-primary" href={lang === 'en' ? SITE.xUrl : SITE.telegramUrl} target="_blank" rel="noopener">
+        {f.emptyOpen} @{lang === 'en' ? SITE.x : SITE.telegram}
       </a>
     </div>
   )
@@ -112,6 +115,9 @@ function clean(s: string): string {
     font-size: 15px;
     font-weight: 600;
     color: #2aabee;
+  }
+  .tg-badge.on-x {
+    color: var(--text);
   }
   .tg-time,
   .tg-views {

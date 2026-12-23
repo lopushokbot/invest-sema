@@ -20,4 +20,4 @@ Meta - very bad report (bearish)
 
 ---
 
-*[Original post on Telegram →](https://t.me/investsema/264)*
+*[Original post on Telegram (in Russian) →](https://t.me/investsema/264)*

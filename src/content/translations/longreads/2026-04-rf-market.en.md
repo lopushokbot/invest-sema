@@ -23,4 +23,4 @@ But personally I like this option less. The reason is simple: liquidity. In thes
 
 ---
 
-*[Original post on Telegram →](https://t.me/investsema/301)*
+*[Original post on Telegram (in Russian) →](https://t.me/investsema/301)*

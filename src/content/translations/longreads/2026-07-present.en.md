@@ -29,4 +29,4 @@ And perhaps the most sensible decision in this situation is to simply do nothing
 
 ---
 
-*[Original post on Telegram →](https://t.me/investsema/309)*
+*[Original post on Telegram (in Russian) →](https://t.me/investsema/309)*

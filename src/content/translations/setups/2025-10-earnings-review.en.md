@@ -17,4 +17,4 @@ I also looked at Meta's report. And they're actually fine, they just got hit wit
 
 ---
 
-*[Original post on Telegram →](https://t.me/investsema/265)*
+*[Original post on Telegram (in Russian) →](https://t.me/investsema/265)*

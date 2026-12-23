@@ -15,4 +15,4 @@ I'll take a guess at what happens next. Today, tomorrow and Monday morning + the
 
 ---
 
-*[Original post on Telegram →](https://t.me/investsema/253)*
+*[Original post on Telegram (in Russian) →](https://t.me/investsema/253)*

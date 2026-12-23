@@ -22,12 +22,13 @@ exec 9>"$WORK/.lock"
   if [ ! -d "$REPO/.git" ]; then git clone -q --depth 20 -b "$BRANCH" "$REMOTE" "$REPO" 2>&1 || { echo "=== Network down or GitHub unavailable $(date)"; exit 1; }; fi
   cd "$REPO"
   git fetch -q origin "$BRANCH" 2>&1 || { echo "=== Network down or GitHub unavailable $(date)"; exit 1; }
-  git reset -q --hard "origin/$BRANCH" && git clean -qfd src/content/translations
+  git reset -q --hard "origin/$BRANCH" && git clean -qfd src/content/translations src/data
   OUT=$("$NODE" scripts/translate.mjs 2>&1); RC=$?
-  if [ "$OUT" = "Nothing to translate." ]; then echo "$(TZ=Asia/Dubai date +%H:%M) nothing new"; exit 0; fi
-  echo "=== Run $(date) ==="; echo "$OUT"
-  if [ -n "$(git status --porcelain src/content/translations)" ]; then
-    git add src/content/translations
+  XOUT=$("$NODE" scripts/x-links.mjs --cache "$WORK/x-cache.json" 2>&1 | grep -v "not readable")
+  if [ "$OUT" = "Nothing to translate." ] && [ -z "$(git status --porcelain src)" ]; then echo "$(TZ=Asia/Dubai date +%H:%M) nothing new"; exit 0; fi
+  echo "=== Run $(date) ==="; echo "$OUT"; [ -n "$XOUT" ] && echo "$XOUT"
+  if [ -n "$(git status --porcelain src/content/translations src/data)" ]; then
+    git add src/content/translations src/data
     git -c user.name=invest-sema-bot -c user.email=actions@users.noreply.github.com commit -q -m "Translate new posts ($(date +%F))" -m "Co-Authored-By: Claude Code <noreply@anthropic.com>"
     OK=0
     for i in 1 2 3; do git -c user.name=invest-sema-bot -c user.email=actions@users.noreply.github.com pull -q --rebase origin "$BRANCH" && git push -q origin "HEAD:$BRANCH" && { OK=1; break; }; sleep 10; done

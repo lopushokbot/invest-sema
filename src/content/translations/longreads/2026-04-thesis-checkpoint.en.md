@@ -21,4 +21,4 @@ On bitcoin. The price has barely changed since the last post, but the positive s
 
 ---
 
-*[Original post on Telegram →](https://t.me/investsema/300)*
+*[Original post on Telegram (in Russian) →](https://t.me/investsema/300)*

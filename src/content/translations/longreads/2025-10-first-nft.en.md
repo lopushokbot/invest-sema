@@ -27,4 +27,4 @@ By the way, there are literally a couple of NFTs left, so if anyone's interested
 
 ---
 
-*[Original post on Telegram →](https://t.me/investsema/260)*
+*[Original post on Telegram (in Russian) →](https://t.me/investsema/260)*

@@ -12,7 +12,11 @@ import { FOOTER, postLang, words } from './lang.mjs';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const COLLECTIONS = ['longreads', 'setups'];
 
-const FOOTER_TEXT = { en: 'Original post on Telegram →', ru: 'Оригинал поста в Telegram →' };
+/** The link under a post, in the language of the version it stands in. */
+export function footerText(lang, link, originalLang = 'ru') {
+  const text = lang === 'ru' ? 'Оригинал поста в Telegram →' : link.includes('//x.com/') ? 'Original post on X →' : originalLang === 'en' ? 'Original post on Telegram →' : 'Original post on Telegram (in Russian) →';
+  return `\n\n---\n\n*[${text}](${link})*\n`;
+}
 
 function scalar(fm, key) {
   const m = fm.match(new RegExp(`^${key}:[ \\t]*(.*)$`, 'm'));
@@ -30,6 +34,7 @@ export function parsePost(raw) {
   return {
     title: scalar(m[1], 'title'),
     description: scalar(m[1], 'description'),
+    date: scalar(m[1], 'date').slice(0, 10),
     draft: scalar(m[1], 'draft') === 'true',
     lang: scalar(m[1], 'lang'),
     source: scalar(m[1], 'source'),
@@ -63,9 +68,9 @@ export function readTranslation(coll, id, lang, root = ROOT) {
 export function writeTranslation(post, lang, t, root = ROOT) {
   const f = translationPath(post.coll, post.id, lang, root);
   mkdirSync(dirname(f), { recursive: true });
-  const footer = post.link ? `\n\n---\n\n*[${FOOTER_TEXT[lang]}](${post.link})*` : '';
+  const footer = post.link ? footerText(lang, post.link, post.lang) : '\n';
   const one = (s) => JSON.stringify(s.replace(/\s+/g, ' ').trim());
-  writeFileSync(f, `---\ntitle: ${one(t.title)}\ndescription: ${one(t.description)}\nlang: ${lang}\nsource: "${post.hash}"\n---\n\n${t.body.trim()}${footer}\n`);
+  writeFileSync(f, `---\ntitle: ${one(t.title)}\ndescription: ${one(t.description)}\nlang: ${lang}\nsource: "${post.hash}"\n---\n\n${t.body.trim()}${footer}`);
   return f;
 }
 
@@ -73,7 +78,7 @@ export function writeTranslation(post, lang, t, root = ROOT) {
 const urls = (s) => (s.match(/https?:\/\/[^\s)\]"<>]+/g) || []).sort();
 const media = (s) => [...s.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)|(?:src|poster)="([^"]+)"/g)].map((m) => m[1] || m[2]).sort();
 /** Every number as bare digits: "7 541", "7,541" and "7541" are the same; so are 5,3 and 5.3. */
-function numbers(s) {
+export function numbers(s) {
   const t = s
     .replace(/https?:\/\/\S+/g, ' ')
     .replace(/\]\([^)]*\)/g, '] ')

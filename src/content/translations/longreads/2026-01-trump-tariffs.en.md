@@ -17,4 +17,4 @@ During a productive meeting with NATO Secretary General Mark Rutte, we formed th
 
 ---
 
-*[Original post on Telegram →](https://t.me/investsema/274)*
+*[Original post on Telegram (in Russian) →](https://t.me/investsema/274)*

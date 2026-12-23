@@ -11,4 +11,4 @@ For everyone asking. My portfolio allocation right now
 
 ---
 
-*[Original post on Telegram →](https://t.me/investsema/126)*
+*[Original post on Telegram (in Russian) →](https://t.me/investsema/126)*

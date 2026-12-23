@@ -39,4 +39,4 @@ Plus you loot 5% in stables as pocket money 🤑
 
 ---
 
-*[Original post on Telegram →](https://t.me/investsema/258)*
+*[Original post on Telegram (in Russian) →](https://t.me/investsema/258)*

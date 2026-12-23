@@ -27,4 +27,4 @@ bonus point: keep an eye on the gold price; if it stabilizes, that's a positive 
 
 ---
 
-*[Original post on Telegram →](https://t.me/investsema/262)*
+*[Original post on Telegram (in Russian) →](https://t.me/investsema/262)*

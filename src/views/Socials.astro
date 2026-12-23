@@ -38,6 +38,7 @@ const socials = [
     cta: s.follow,
   },
 ];
+if (lang === 'en') socials.reverse(); // X is in English, Telegram in Russian: each version leads with its own
 ---
 
 <Base
@@ -73,7 +74,7 @@ const socials = [
   <section class="container feed-wrap">
     <div class="section-head reveal">
       <h2>{s.latest}</h2>
-      <a class="more" href={SITE.telegramUrl} target="_blank" rel="noopener">{s.open} <Icon name="arrow-up-right" size={17} /></a>
+      <a class="more" href={lang === 'en' ? SITE.xUrl : SITE.telegramUrl} target="_blank" rel="noopener">{s.open} <Icon name="arrow-up-right" size={17} /></a>
     </div>
     <TelegramStrip posts={posts} limit={9} lang={lang} />
   </section>

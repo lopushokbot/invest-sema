@@ -15,4 +15,4 @@ The main thesis right now is simple: the stock market looks irrational amid the 
 
 ---
 
-*[Original post on Telegram →](https://t.me/investsema/306)*
+*[Original post on Telegram (in Russian) →](https://t.me/investsema/306)*

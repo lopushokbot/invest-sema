@@ -13,4 +13,4 @@ Simply put: countries used to earn interest, and now they'd like to at least sim
 
 ---
 
-*[Original post on Telegram →](https://t.me/investsema/272)*
+*[Original post on Telegram (in Russian) →](https://t.me/investsema/272)*

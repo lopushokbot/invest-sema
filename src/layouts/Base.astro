@@ -209,9 +209,10 @@ const switcher = (['ru', 'en'] as const).map((l) => ({ l, label: l.toUpperCase()
             <a href={lurl(lang, 'about/')}>{t.nav.about}</a>
           </div>
           <div class="footer-links">
-            <a href={SITE.telegramUrl} target="_blank" rel="noopener">Telegram</a>
-            <a href={SITE.threadsUrl} target="_blank" rel="noopener">Threads</a>
-            <a href={SITE.xUrl} target="_blank" rel="noopener">X</a>
+            {(lang === 'en'
+              ? [['X', SITE.xUrl], ['Threads', SITE.threadsUrl], ['Telegram', SITE.telegramUrl]]
+              : [['Telegram', SITE.telegramUrl], ['Threads', SITE.threadsUrl], ['X', SITE.xUrl]]
+            ).map(([name, href]) => <a href={href} target="_blank" rel="noopener">{name}</a>)}
           </div>
         </div>
         <p class="footer-legal">

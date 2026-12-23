@@ -18,6 +18,8 @@ export interface Post {
   cover?: string;
   /** What to render: the original or its translation. */
   entry: CollectionEntry<Coll> | CollectionEntry<'translations'>;
+  /** Telegram id of the original post. */
+  tgId?: string;
   /** The same post exists in the other language. */
   hasAlt: boolean;
 }
@@ -43,6 +45,7 @@ export async function getPosts(coll: Coll, lang: Lang): Promise<Post[]> {
       type: 'type' in o.data ? o.data.type : undefined,
       cover: 'cover' in o.data ? o.data.cover : undefined,
       entry,
+      tgId: o.body?.match(FOOTER)?.[1].match(/\/(\d+)$/)?.[1],
       hasAlt: !!pick(o, other(lang)),
     });
   }
@@ -66,10 +69,9 @@ export async function feedTexts(lang: Lang): Promise<Map<string, string>> {
   const map = new Map<string, string>();
   if (lang === 'ru') return map; // the feed is already in Russian
   for (const p of [...(await getPosts('longreads', lang)), ...(await getPosts('setups', lang))]) {
-    const id = p.body.match(FOOTER)?.[1].match(/\/(\d+)$/)?.[1];
-    if (!id) continue;
+    if (!p.tgId) continue;
     map.set(
-      id,
+      p.tgId,
       p.body
         .replace(FOOTER, '')
         .replace(/!\[[^\]]*\]\([^)]*\)/g, '')

@@ -1,5 +1,5 @@
 // Language of a post. No Node imports: used by the site build and by the translation scripts.
-export const FOOTER = /\n+---\s*\n+\*\[[^\]]*\]\((https:\/\/t\.me\/[^)\s]+)\)\*\s*$/;
+export const FOOTER = /\n+---\s*\n+\*\[[^\]]*\]\((https:\/\/(?:t\.me|x\.com)\/[^)\s]+)\)\*\s*$/;
 
 /** Words only: no pictures, links, tags. */
 export const words = (s) =>

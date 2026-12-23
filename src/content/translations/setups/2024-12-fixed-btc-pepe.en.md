@@ -9,4 +9,4 @@ Also, a big event today: I took profit on part of my BTC and PEPE. The rest of t
 
 ---
 
-*[Original post on Telegram →](https://t.me/investsema/119)*
+*[Original post on Telegram (in Russian) →](https://t.me/investsema/119)*
