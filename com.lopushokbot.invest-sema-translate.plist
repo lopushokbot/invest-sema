@@ -11,9 +11,14 @@
 	</array>
 	<key>WorkingDirectory</key>
 	<string>/Users/iibot/hub/projects/invest-sema</string>
-	<!-- every hour and at login; publishes translations of new posts -->
-	<key>StartInterval</key>
-	<integer>3600</integer>
+	<!-- 11:00, 15:00, 19:00, 23:00 Dubai and at login: new posts to the site in both languages -->
+	<key>StartCalendarInterval</key>
+	<array>
+		<dict><key>Hour</key><integer>11</integer><key>Minute</key><integer>0</integer></dict>
+		<dict><key>Hour</key><integer>15</integer><key>Minute</key><integer>0</integer></dict>
+		<dict><key>Hour</key><integer>19</integer><key>Minute</key><integer>0</integer></dict>
+		<dict><key>Hour</key><integer>23</integer><key>Minute</key><integer>0</integer></dict>
+	</array>
 	<key>RunAtLoad</key>
 	<true/>
 	<key>StandardOutPath</key>

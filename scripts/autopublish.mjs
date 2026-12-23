@@ -16,6 +16,7 @@ import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { originals, writeTranslation } from './lib/translations.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -24,8 +25,8 @@ const SEEN = join(ROOT, 'scripts', 'seen.json');
 const CH = 'investsema';
 const LONGREAD_MIN_WORDS = 150;
 const PUBLISH_MIN_WORDS = 25;
-// Posts Telegram's public preview can't render are re-checked this many runs (≈days)
-// before being given up on, in case Sema edits them into readable text.
+// Posts Telegram's public preview can't render are re-checked for this many days: Sema may still
+// post them on X (x-fallback.mjs) or edit them into readable text.
 const RETRY_DAYS = 14;
 
 // ---- lexicons (lowercase substring match on the post text) -------------------
@@ -56,6 +57,21 @@ const SKIP_RE = [
   /подпиш/i, /переходи по ссылк/i, /реклам/i,
   /feels like/i, /холод/i, /погод/i,
 ];
+
+// The same for posts taken from X in English: whole words, at least two different ones.
+const FIN_EN = /\b(markets?|stocks?|shares|equit(?:y|ies)|bitcoin|btc|ethereum|crypto|s&p|nasdaq|bonds?|yields?|inflation|gold|oil|portfolio|earnings|valuations?|invest(?:ing|ments?|ors?)|etf|fed|rate (?:cuts?|hikes?))\b/gi;
+const MARKET_EN = {
+  US: /\b(s&p|nasdaq|fed|nvidia|nvda|google|goog|amazon|amzn|apple|meta|microsoft|us (?:stocks|equities|market))\b/i,
+  Crypto: /\b(bitcoin|btc|ethereum|crypto|defi|stablecoins?|altcoins?)\b/i,
+  Russia: /\b(russian?|rubles?|moex|ofz)\b/i,
+};
+const TAG_EN = {
+  Macro: /\b(inflation|fed|ecb|oil|rate (?:cuts?|hikes?)|bond yields?|gdp|gold)\b/i,
+  Crypto: /\b(bitcoin|btc|ethereum|crypto|defi)\b/i,
+  Equities: /\b(stocks?|shares|equit(?:y|ies)|s&p|earnings|nvidia)\b/i,
+  Strategy: /\b(portfolio|positions?|thesis|buy order|dca)\b/i,
+};
+const pickEn = (text, map) => Object.entries(map).filter(([, re]) => re.test(text)).map(([k]) => k);
 
 const has = (t, arr) => arr.some((k) => t.includes(k));
 
@@ -92,6 +108,18 @@ function description(text, cap) {
   if (out.length > cap) out = out.slice(0, cap).replace(/\s+\S*$/, '').trim();
   return out;
 }
+/** English posts from X: whole sentences after the headline, without the greeting and the number list. */
+function descriptionEn(text, title) {
+  const flat = text.split('\n').filter((l) => !/^[-•]/.test(l.trim())).join(' ').replace(/\*\*/g, '').replace(/\s+/g, ' ').trim();
+  const rest = flat.startsWith(title) ? flat.slice(title.length).replace(/^[\s.!?…]+/, '') : flat;
+  let out = '';
+  for (const s of rest.split(/(?<=[.!?…])\s+/)) {
+    if (!out && GREETING.test(s) && s.split(/\s+/).length <= 4) continue;
+    if ((out + s).length > 170) break;
+    out += `${s} `;
+  }
+  return out.trim() || rest.slice(0, 170).replace(/\s+\S*$/, '');
+}
 const yaml = (s) => s.replace(/"/g, "'").replace(/\s+/g, ' ').trim();
 
 function pickList(text, map) {
@@ -111,16 +139,17 @@ function decide(post) {
   if (!text || words < 1) return { publish: false, reason: 'empty / media-only' };
   if (SKIP_RE.some((re) => re.test(text))) return { publish: false, reason: 'service/promo/personal' };
   if (words < PUBLISH_MIN_WORDS) return { publish: false, reason: `too short (${words}w)` };
-  if (!has(t, FIN)) return { publish: false, reason: 'no investing signal' };
+  const signal = post.x ? new Set((text.match(FIN_EN) || []).map((w) => w.toLowerCase())).size >= 2 : has(t, FIN);
+  if (!signal) return { publish: false, reason: 'no investing signal' };
   return { publish: true, longread: words >= LONGREAD_MIN_WORDS };
 }
 
 function render(post, kind) {
   const t = post.plain ?? post.text; // metadata from plain words; body below stays verbatim
   const title = titleFrom(t, 100) || `Пост #${post.id}`;
-  const desc = description(t, 170);
-  let markets = pickList(t.toLowerCase(), MARKET_KW);
-  let tags = pickList(t.toLowerCase(), TAG_KW);
+  const desc = post.x ? descriptionEn(post.plain, title) : description(t, 170);
+  let markets = post.x ? pickEn(t, MARKET_EN) : pickList(t.toLowerCase(), MARKET_KW);
+  let tags = post.x ? pickEn(t, TAG_EN) : pickList(t.toLowerCase(), TAG_KW);
   if (!tags.length) tags = markets.includes('Crypto') ? ['Crypto'] : ['Macro'];
   const fm = ['---', `title: "${yaml(title)}"`, `description: "${yaml(desc)}"`, `date: ${post.date}`];
   if (kind === 'setup') fm.push(`type: "${setupType(t.toLowerCase())}"`);
@@ -136,6 +165,19 @@ function render(post, kind) {
     .join('');
   const footer = `\n\n---\n\n*[Оригинал поста в Telegram →](${post.link || `https://t.me/${CH}/${post.id}`})*\n`;
   return fm.join('\n') + post.text.trim() + photos + videos + footer;
+}
+
+/** The post's text came from X in English: record the pair, so the English version shows his words with
+ *  the X link. The Russian version is then made from it by translate.mjs. */
+async function publishFromX(post, coll, id) {
+  const file = (n) => join(ROOT, 'src', 'data', n);
+  for (const [name, value] of [['x-posts.json', post.x], ['x-texts.json', post.xText]]) {
+    const all = JSON.parse(await readFile(file(name), 'utf-8'));
+    all[post.id] = value;
+    await writeFile(file(name), JSON.stringify(all, null, 2) + '\n');
+  }
+  const o = originals(ROOT).find((p) => p.coll === coll && p.id === id);
+  writeTranslation(o, 'en', o, ROOT);
 }
 
 async function main() {
@@ -161,7 +203,8 @@ async function main() {
     const ym = (post.date || '2026-01-01').slice(0, 7);
     const file = join(dir, `${ym}-tg${post.id}.md`);
     await writeFile(file, render(post, kind));
-    published.push({ id: post.id, kind, file: file.replace(ROOT + '/', '') });
+    if (post.x) await publishFromX(post, d.longread ? 'longreads' : 'setups', `${ym}-tg${post.id}`);
+    published.push({ id: post.id, kind, file: file.replace(ROOT + '/', ''), x: !!post.x });
   }
 
   // Mark handled (published AND skipped) so none resurface. Posts Telegram's preview
@@ -171,10 +214,9 @@ async function main() {
   const blocked = { ...(seen.blocked || {}) };
   const holding = new Set();
   for (const r of retry) {
-    const rec = blocked[r.id] || { since: r.date || null, tries: 0, reason: r.reason, link: r.link };
-    rec.tries += 1;
-    rec.reason = r.reason;
-    if (rec.tries < RETRY_DAYS) {
+    const { since, reason, link } = blocked[r.id] || { since: r.date || null, reason: r.reason, link: r.link };
+    const rec = { since, reason, link };
+    if (!since || Date.now() - Date.parse(since) < RETRY_DAYS * 864e5) {
       blocked[r.id] = rec;
       holding.add(r.id);
     } else {
@@ -187,10 +229,11 @@ async function main() {
   seen.processed = [...set].sort((a, b) => a - b);
   if (Object.keys(blocked).length) seen.blocked = blocked;
   else delete seen.blocked;
-  await writeFile(SEEN, JSON.stringify(seen, null, 2) + '\n');
+  const next = JSON.stringify(seen, null, 2) + '\n';
+  await writeFile(SEEN, next);
 
   console.log(`Published ${published.length}, skipped ${skipped.length}, needs attention ${retry.length}.`);
-  for (const p of published) console.log(`  + #${p.id} → ${p.kind}  ${p.file}`);
+  for (const p of published) console.log(`  + #${p.id} → ${p.kind}  ${p.file}${p.x ? '  (text from X)' : ''}`);
   for (const s of skipped) console.log(`  - #${s.id} skipped (${s.reason})`);
   for (const r of retry) {
     console.log(`  ! #${r.id} NEEDS ATTENTION — ${r.reason}: Telegram's web preview returns`);

@@ -235,6 +235,7 @@ async function pull() {
     }
     manifest.push({
       id: p.id,
+      time: p.date,
       date: p.date ? p.date.slice(0, 10) : null,
       link: p.link,
       words: p.text ? p.text.split(/\s+/).filter(Boolean).length : 0,
