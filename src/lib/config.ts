@@ -1,6 +1,5 @@
 export const SITE = {
   name: 'Invest Sema',
-  tagline: 'Notes on markets, investing & the life around it',
   description:
     'Invest Sema — an investing blog by Sema: monthly long reads and weekly setups on US equities, crypto, DeFi and the Russian stock market.',
   author: 'Sema',
@@ -28,33 +27,14 @@ export function url(path: string): string {
   return base + '/' + path.replace(/^\//, '');
 }
 
-/** The three markets Sema writes about. `id` is stored in frontmatter. */
-export const MARKETS = [
-  { id: 'US', label: 'US market' },
-  { id: 'Crypto', label: 'Crypto market' },
-  { id: 'Russia', label: 'Russian market' },
-] as const;
-
-export type MarketId = (typeof MARKETS)[number]['id'];
+/** The three markets Sema writes about (stored in frontmatter; names in i18n.ts). */
+export const MARKETS = ['US', 'Crypto', 'Russia'] as const;
 
 /** Resolve a content-provided asset path: absolute/URL as-is, else add the base. */
 export function assetUrl(path: string): string {
   if (!path) return path;
   if (/^https?:\/\//.test(path) || path.startsWith('/')) return path;
   return url(path);
-}
-
-export function formatDate(d: Date): string {
-  return d.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-    timeZone: 'UTC',
-  });
-}
-
-export function formatMonth(d: Date): string {
-  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
 }
 
 /** ~220 wpm reading time from raw markdown body. */

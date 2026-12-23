@@ -1,0 +1,25 @@
+---
+import Article from '../layouts/Article.astro';
+import { render } from 'astro:content';
+import { T, type Lang } from '../lib/i18n';
+import type { Post } from '../lib/posts';
+
+const { lang, post } = Astro.props as { lang: Lang; post: Post };
+const { Content } = await render(post.entry);
+---
+
+<Article
+  lang={lang}
+  hasAlt={post.hasAlt}
+  coll={post.coll}
+  title={post.title}
+  description={post.description}
+  date={post.date}
+  cover={post.cover}
+  tags={post.tags}
+  type={post.type}
+  eyebrow={post.coll === 'longreads' ? T[lang].article.longread : undefined}
+  body={post.body}
+>
+  <Content />
+</Article>

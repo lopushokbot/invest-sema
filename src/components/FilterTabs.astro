@@ -1,10 +1,13 @@
 ---
 // Text tabs with a sliding underline; filters [data-markets] items inside [data-month-group].
 import { MARKETS } from '../lib/config';
+import { T, type Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const f = T[lang].filter;
 ---
-<div class="tabs reveal" data-tabs data-filter-row role="group" aria-label="Filter by market">
-  <button class="tab is-active" aria-pressed="true" data-market="all">All markets</button>
-  {MARKETS.map((m) => <button class="tab" aria-pressed="false" data-market={m.id}>{m.label}</button>)}
+<div class="tabs reveal" data-tabs data-filter-row role="group" aria-label={f.label}>
+  <button class="tab is-active" aria-pressed="true" data-market="all">{f.all}</button>
+  {MARKETS.map((m) => <button class="tab" aria-pressed="false" data-market={m}>{T[lang].markets[m]}</button>)}
 </div>
 
 <script>
@@ -35,7 +38,10 @@ import { MARKETS } from '../lib/config';
           });
           group.hidden = !shown;
           const count = group.querySelector<HTMLElement>('[data-count]');
-          if (count) count.textContent = `${shown} ${shown === 1 ? count.dataset.one : count.dataset.many}`;
+          if (count) {
+            const rule = new Intl.PluralRules(document.documentElement.lang).select(shown);
+            count.textContent = `${shown} ${count.dataset[rule] ?? count.dataset.many}`;
+          }
           if (shown) any = true;
         });
         if (empty) empty.hidden = any;

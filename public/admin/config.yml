@@ -167,3 +167,42 @@ collections:
         }
       - { name: body, label: "Post", widget: markdown }
 
+  # ------------------------------------------- TRANSLATIONS (LONG READS)
+  # Made automatically from the Russian posts. Edit wording here; an edit stays until the original changes.
+  - name: translations_longreads
+    label: "Long Reads — translations"
+    label_singular: "Translation"
+    description: "English versions of the posts (made automatically). Fix wording here."
+    folder: "src/content/translations/longreads"
+    create: false
+    delete: false
+    extension: md
+    format: frontmatter
+    summary: "{{title}}"
+    sortable_fields: [title]
+    fields:
+      - { name: title, label: "Title", widget: string }
+      - { name: description, label: "Summary", widget: text }
+      - { name: lang, label: "Language", widget: hidden }
+      - { name: source, label: "Source version", widget: hidden }
+      - { name: body, label: "Post", widget: markdown }
+
+  # ------------------------------------------- TRANSLATIONS (WEEKLY SETUPS)
+  # Made automatically from the Russian posts. Edit wording here; an edit stays until the original changes.
+  - name: translations_setups
+    label: "Weekly Setups — translations"
+    label_singular: "Translation"
+    description: "English versions of the posts (made automatically). Fix wording here."
+    folder: "src/content/translations/setups"
+    create: false
+    delete: false
+    extension: md
+    format: frontmatter
+    summary: "{{title}}"
+    sortable_fields: [title]
+    fields:
+      - { name: title, label: "Title", widget: string }
+      - { name: description, label: "Summary", widget: text }
+      - { name: lang, label: "Language", widget: hidden }
+      - { name: source, label: "Source version", widget: hidden }
+      - { name: body, label: "Post", widget: markdown }

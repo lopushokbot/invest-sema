@@ -27,4 +27,19 @@ const setups = defineCollection({
   }),
 });
 
-export const collections = { longreads, setups };
+// The same posts in the other language: translations/<longreads|setups>/<id>.<en|ru>.md
+const translations = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/translations',
+    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
+  }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    lang: z.enum(['en', 'ru']),
+    source: z.string().optional(),
+  }),
+});
+
+export const collections = { longreads, setups, translations };

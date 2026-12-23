@@ -1,0 +1,8 @@
+---
+import View from '../../../views/PostPage.astro';
+import { getPosts } from '../../../lib/posts';
+
+export const getStaticPaths = async () =>
+  (await getPosts('longreads', 'ru')).map((post) => ({ params: { slug: post.id }, props: { post } }));
+---
+<View lang="ru" post={Astro.props.post} />

@@ -1,24 +1,25 @@
 ---
-import { url, formatDate } from '../lib/config';
+import { T, formatDate, lurl, type Lang } from '../lib/i18n';
 import Icon from './Icon.astro';
-import type { CollectionEntry } from 'astro:content';
+import type { Post } from '../lib/posts';
 
 interface Props {
-  post: CollectionEntry<'setups'>;
+  post: Post;
+  lang: Lang;
 }
-const { post } = Astro.props;
-const tone = { 'Trade idea': '', Watchlist: 'green', 'Quick take': 'calm' }[post.data.type];
+const { post, lang } = Astro.props;
+const tone = { 'Trade idea': '', Watchlist: 'green', 'Quick take': 'calm' }[post.type!];
 ---
 
 <div class="su-wrap reveal">
-  <a class="card su-card" href={url(`setups/${post.id}/`)}>
+  <a class="card su-card" href={lurl(lang, `setups/${post.id}/`)}>
     <div class="su-head">
-      <span class={`su-type ${tone}`}>{post.data.type}</span>
-      <time class="su-date" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+      <span class={`su-type ${tone}`}>{T[lang].types[post.type!]}</span>
+      <time class="su-date" datetime={post.date.toISOString()}>{formatDate(post.date, lang)}</time>
     </div>
-    <h3 class="su-title">{post.data.title}</h3>
-    <p class="su-desc">{post.data.description}</p>
-    <span class="more su-more">Read setup <Icon name="arrow-right" size={16} /></span>
+    <h3 class="su-title">{post.title}</h3>
+    <p class="su-desc">{post.description}</p>
+    <span class="more su-more">{T[lang].article.readSetup} <Icon name="arrow-right" size={16} /></span>
   </a>
 </div>
 

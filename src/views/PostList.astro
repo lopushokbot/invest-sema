@@ -1,0 +1,73 @@
+---
+// Long Reads and Setups list pages (same layout, different cards), in either language.
+import Base from '../layouts/Base.astro';
+import LongReadCard from '../components/LongReadCard.astro';
+import SetupCard from '../components/SetupCard.astro';
+import FilterTabs from '../components/FilterTabs.astro';
+import { T, count, lurl, type Lang } from '../lib/i18n';
+import { byMonth, getPosts, type Coll } from '../lib/posts';
+import { abs, breadcrumbs, WEBSITE_ID } from '../lib/seo';
+
+const { lang, coll } = Astro.props as { lang: Lang; coll: Coll };
+const t = T[lang];
+const s = t[coll];
+const long = coll === 'longreads';
+const name = long ? s.title : t.weeklySetups;
+const page = lurl(lang, `${coll}/`);
+const posts = await getPosts(coll, lang);
+const groups = byMonth(posts, lang);
+
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': abs(page),
+    url: abs(page),
+    name: `${name} — Invest Sema`,
+    inLanguage: lang,
+    isPartOf: { '@id': WEBSITE_ID },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(lurl(lang, `${coll}/${p.id}/`)), name: p.title })),
+    },
+  },
+  breadcrumbs([{ name: 'Invest Sema', path: lurl(lang) }, { name: t.nav[coll], path: page }]),
+];
+---
+
+<Base title={name} lang={lang} schema={schema} description={s.meta}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow reveal">{s.eyebrow}</p>
+      <h1 class="reveal">{s.title}</h1>
+      <p class="page-sub reveal">{s.sub}</p>
+    </div>
+  </section>
+
+  <section class="container list-wrap">
+    <FilterTabs lang={lang} />
+
+    <div data-groups>
+      {
+        groups.map((g) => (
+          <div class="month-group" data-month-group>
+            <div class="month-head reveal">
+              <h2 class="month-label">{g.month}</h2>
+              <span class="month-count" data-count data-one={s.count.one} data-few={s.count.few} data-many={s.count.many}>
+                {count(lang, g.posts.length, s.count)}
+              </span>
+            </div>
+            <div class={long ? 'lr-grid' : 'su-grid'}>
+              {g.posts.map((post) => (
+                <div class={long ? 'lr-item' : 'su-item'} data-markets={post.markets.join(' ')}>
+                  {long ? <LongReadCard post={post} lang={lang} /> : <SetupCard post={post} lang={lang} />}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+    <p class="empty" data-empty hidden>{t.filter.none}</p>
+    {posts.length === 0 && <p class="empty">{s.empty}</p>}
+  </section>
+</Base>

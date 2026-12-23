@@ -1,26 +1,28 @@
 ---
-import { url, assetUrl, formatDate, readingTime } from '../lib/config';
+import { assetUrl, readingTime } from '../lib/config';
+import { T, formatDate, lurl, tag, type Lang } from '../lib/i18n';
 import { firstImage } from '../lib/seo';
 import Icon from './Icon.astro';
-import type { CollectionEntry } from 'astro:content';
+import type { Post } from '../lib/posts';
 
 interface Props {
-  post: CollectionEntry<'longreads'>;
+  post: Post;
+  lang: Lang;
 }
-const { post } = Astro.props;
+const { post, lang } = Astro.props;
 const mins = readingTime(post.body);
-const image = post.data.cover ? assetUrl(post.data.cover) : firstImage(post.body);
+const image = post.cover ? assetUrl(post.cover) : firstImage(post.body);
 ---
 
 <div class="lr-wrap reveal">
-  <a class="card lr-card" href={url(`longreads/${post.id}/`)}>
+  <a class="card lr-card" href={lurl(lang, `longreads/${post.id}/`)}>
     <div class="lr-body">
-      <time class="lr-date" datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-      <h3 class="lr-title">{post.data.title}</h3>
-      <p class="lr-desc">{post.data.description}</p>
+      <time class="lr-date" datetime={post.date.toISOString()}>{formatDate(post.date, lang)}</time>
+      <h3 class="lr-title">{post.title}</h3>
+      <p class="lr-desc">{post.description}</p>
       <div class="lr-foot">
-        <span class="more">Read · {mins} min <Icon name="arrow-right" size={17} /></span>
-        <span class="lr-tags">{post.data.tags.slice(0, 2).map((t) => <span class="pill">{t}</span>)}</span>
+        <span class="more">{T[lang].article.read(mins)} <Icon name="arrow-right" size={17} /></span>
+        <span class="lr-tags">{post.tags.slice(0, 2).map((t) => <span class="pill">{tag(lang, t)}</span>)}</span>
       </div>
     </div>
     {image && <div class="lr-cover"><img src={image} alt="" loading="lazy" decoding="async" /></div>}

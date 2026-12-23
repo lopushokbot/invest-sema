@@ -1,6 +1,7 @@
 ---
 import { SITE, url } from '../lib/config';
-import { clip, siteGraph } from '../lib/seo';
+import { abs, clip, siteGraph } from '../lib/seo';
+import { T, lurl, other, type Lang } from '../lib/i18n';
 import Icon from '../components/Icon.astro';
 import '../styles/global.css';
 
@@ -10,7 +11,10 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   ogType?: string;
-  lang?: 'en' | 'ru';
+  lang: Lang;
+  /** False when this page has no copy in the other language; the switch then opens `altFallback`. */
+  hasAlt?: boolean;
+  altFallback?: string;
   noindex?: boolean;
   /** Extra schema.org nodes for this page (merged into the site graph). */
   schema?: Record<string, unknown>[];
@@ -18,18 +22,22 @@ interface Props {
 
 const {
   title,
-  description = SITE.description,
+  lang,
+  description = T[lang].description,
   ogImage,
   ogImageAlt,
   ogType = 'website',
-  lang = 'en',
+  hasAlt = true,
+  altFallback = '',
   noindex = false,
   schema = [],
 } = Astro.props;
 
+const t = T[lang];
+const alt = other(lang);
 // Long titles stand alone (search engines cut ~60 chars); short ones get the brand suffix.
 const pageTitle = !title
-  ? `${SITE.name} — ${SITE.tagline}`
+  ? `${SITE.name} — ${t.tagline}`
   : title.length > 48
     ? title
     : `${title} — ${SITE.name}`;
@@ -42,15 +50,21 @@ const xHandle = `@${SITE.x}`;
 
 const path = Astro.url.pathname;
 const links = [
-  { href: url('longreads/'), label: 'Long Reads' },
-  { href: url('setups/'), label: 'Setups' },
-  { href: url('socials/'), label: 'My Socials' },
-  { href: url('about/'), label: 'About' },
+  { href: lurl(lang, 'longreads/'), label: t.nav.longreads },
+  { href: lurl(lang, 'setups/'), label: t.nav.setups },
+  { href: lurl(lang, 'socials/'), label: t.nav.socials },
+  { href: lurl(lang, 'about/'), label: t.nav.about },
 ];
+
+// The same page in the other language.
+const bare = path.replace(/^\/ru(?=\/)/, '');
+const paired = hasAlt && !noindex;
+const altHref = lurl(alt, paired ? bare : altFallback);
+const switcher = (['ru', 'en'] as const).map((l) => ({ l, label: l.toUpperCase(), href: l === lang ? (noindex ? lurl(lang) : path) : altHref }));
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-ru={lang === 'en' && paired ? altHref : undefined}>
   <head>
     <meta charset="utf-8" />
     <script is:inline>
@@ -58,6 +72,25 @@ const links = [
       if (location.hostname.endsWith('github.io')) {
         location.replace('https://investsema.com' + (location.pathname.replace(/^\/invest-sema/, '') || '/') + location.search + location.hash);
       }
+    </script>
+    <script is:inline>
+      // First visit: Russian for Russian, Belarusian and Kazakh devices, and for anyone in Russia,
+      // Belarus or Kazakhstan (by time zone). A choice made with the RU/EN switch always wins.
+      // Runs only when someone arrives from outside, so the switch itself never bounces back.
+      (function () {
+        var ru = document.documentElement.getAttribute('data-ru');
+        if (!ru || /bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent)) return;
+        if (document.referrer && document.referrer.indexOf(location.origin + '/') === 0) return;
+        var saved = null, zone = '';
+        try { saved = localStorage.getItem('lang'); } catch (e) {}
+        try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+        var zones = 'Europe/Minsk Asia/Almaty Asia/Qyzylorda Asia/Qostanay Asia/Kostanay Asia/Aqtobe Asia/Aqtau Asia/Atyrau Asia/Oral ' +
+          'Europe/Moscow Europe/Kaliningrad Europe/Samara Europe/Saratov Europe/Volgograd Europe/Astrakhan Europe/Ulyanovsk Europe/Kirov ' +
+          'Asia/Yekaterinburg Asia/Omsk Asia/Novosibirsk Asia/Barnaul Asia/Tomsk Asia/Novokuznetsk Asia/Krasnoyarsk Asia/Irkutsk Asia/Chita ' +
+          'Asia/Yakutsk Asia/Khandyga Asia/Vladivostok Asia/Ust-Nera Asia/Magadan Asia/Sakhalin Asia/Srednekolymsk Asia/Kamchatka Asia/Anadyr';
+        var here = /^(ru|be|kk)\b/i.test(navigator.language || '') || (zone && (' ' + zones + ' ').indexOf(' ' + zone + ' ') >= 0);
+        if (saved === 'ru' || (saved !== 'en' && here)) location.replace(ru + location.search + location.hash);
+      })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
@@ -70,13 +103,17 @@ const links = [
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0a0912" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={canonical} />
+    {paired && <link rel="alternate" hreflang="en" href={abs(lurl('en', bare))} />}
+    {paired && <link rel="alternate" hreflang="ru" href={abs(lurl('ru', bare))} />}
+    {paired && <link rel="alternate" hreflang="x-default" href={abs(lurl('en', bare))} />}
     <link rel="icon" href={url('favicon-32.png')} type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href={url('logo-mark.png')} />
-    <link rel="alternate" type="application/rss+xml" title={SITE.name} href={url('rss.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href={lurl(lang, 'rss.xml')} />
     <link rel="sitemap" href={url('sitemap-index.xml')} />
 
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:locale" content={lang === 'ru' ? 'ru_RU' : 'en_US'} />
+    {paired && <meta property="og:locale:alternate" content={lang === 'ru' ? 'en_US' : 'ru_RU'} />}
     <meta property="og:title" content={title || pageTitle} />
     <meta property="og:description" content={metaDescription} />
     <meta property="og:type" content={ogType} />
@@ -124,19 +161,24 @@ const links = [
   </head>
   <body>
     <header class="site-header">
-      <nav class="nav" aria-label="Main">
-        <a class="brand" href={url('/')} aria-label="Invest Sema — home">
+      <nav class="nav" aria-label={t.nav.main}>
+        <a class="brand" href={lurl(lang)} aria-label={t.nav.home}>
           <span class="brand-mark"><img src={url('logo.png')} alt="" width="22" height="19" /></span>
           <span class="brand-name">Invest Sema</span>
         </a>
         <div class="nav-links">
           {links.map((l) => (
             <a href={l.href} class:list={{ on: path.startsWith(l.href) }} aria-current={path === l.href ? 'page' : undefined}>
-              {l.label === 'My Socials' ? <><span class="wide">My&nbsp;</span>Socials</> : l.label}
+              {l.label.startsWith('My ') ? <><span class="wide">My&nbsp;</span>Socials</> : l.label}
             </a>
           ))}
         </div>
-        <button class="theme-toggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <div class="lang-switch" role="group" aria-label={t.language}>
+          {switcher.map((s) => (
+            <a href={s.href} hreflang={s.l} lang={s.l} data-lang={s.l} class:list={{ on: s.l === lang }} aria-current={s.l === lang ? 'true' : undefined}>{s.label}</a>
+          ))}
+        </div>
+        <button class="theme-toggle" aria-label={t.theme} title={t.theme}>
           <Icon name="sun" size={18} class="icon-sun" />
           <Icon name="moon" size={18} class="icon-moon" />
         </button>
@@ -155,12 +197,16 @@ const links = [
               <img src={url('logo.png')} alt="" width="30" height="26" />
               Invest Sema
             </p>
-            <p class="footer-tag">{SITE.tagline}</p>
+            <p class="footer-tag">{t.tagline}</p>
+            <button class="theme-toggle in-footer" aria-label={t.theme} title={t.theme}>
+              <Icon name="sun" size={18} class="icon-sun" />
+              <Icon name="moon" size={18} class="icon-moon" />
+            </button>
           </div>
           <div class="footer-links">
-            <a href={url('longreads/')}>Long Reads</a>
-            <a href={url('setups/')}>Weekly Setups</a>
-            <a href={url('about/')}>About</a>
+            <a href={lurl(lang, 'longreads/')}>{t.nav.longreads}</a>
+            <a href={lurl(lang, 'setups/')}>{t.weeklySetups}</a>
+            <a href={lurl(lang, 'about/')}>{t.nav.about}</a>
           </div>
           <div class="footer-links">
             <a href={SITE.telegramUrl} target="_blank" rel="noopener">Telegram</a>
@@ -169,15 +215,22 @@ const links = [
           </div>
         </div>
         <p class="footer-legal">
-          Nothing here is financial advice. Do your own research. ©
+          {t.legal} ©
           {new Date().getFullYear()} Invest Sema.
         </p>
       </div>
     </footer>
 
     <script is:inline>
+      // Remember the language picked with the RU/EN switch
+      document.querySelectorAll('[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () {
+          try { localStorage.setItem('lang', a.getAttribute('data-lang')); } catch (e) {}
+        });
+      });
+
       // Theme toggle
-      document.querySelector('.theme-toggle').addEventListener('click', function () {
+      var toggleTheme = function () {
         var root = document.documentElement;
         var current =
           root.getAttribute('data-theme') ||
@@ -194,7 +247,8 @@ const links = [
         try {
           localStorage.setItem('theme', next);
         } catch (e) {}
-      });
+      };
+      document.querySelectorAll('.theme-toggle').forEach(function (b) { b.addEventListener('click', toggleTheme); });
 
       // Scroll reveal
       var io = new IntersectionObserver(
@@ -288,6 +342,32 @@ const links = [
     color: #fff;
     background: rgba(255, 255, 255, 0.14);
   }
+  .lang-switch {
+    display: flex;
+    flex: none;
+    padding: 3px;
+    border-radius: 980px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .lang-switch a {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    height: 30px;
+    padding: 0 7px;
+    border-radius: 980px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.76);
+    transition: color 0.25s ease, background 0.25s ease;
+  }
+  .lang-switch a:hover {
+    color: #fff;
+  }
+  .lang-switch a.on {
+    color: #17163a;
+    background: #fff;
+  }
   .theme-toggle {
     position: relative;
     flex: none;
@@ -302,6 +382,13 @@ const links = [
   }
   .theme-toggle:hover {
     background: rgba(255, 255, 255, 0.24);
+  }
+  .theme-toggle.in-footer {
+    display: none;
+    margin-top: 20px;
+    background: var(--bg-card);
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--border-strong);
   }
   .nav a:focus-visible,
   .theme-toggle:focus-visible {
@@ -387,9 +474,33 @@ const links = [
     .wide {
       display: none;
     }
+    /* phones: the light/dark button moves to the footer, the language button takes its place */
+    .nav .theme-toggle {
+      display: none;
+    }
+    .theme-toggle.in-footer {
+      display: block;
+    }
+    .lang-switch {
+      padding: 0;
+      margin-left: 2px;
+    }
+    .lang-switch a.on {
+      display: none;
+    }
+    .lang-switch a {
+      min-width: 36px;
+      height: 36px;
+      padding: 0;
+      color: #fff;
+    }
     .nav-links a {
-      padding: 0 8.5px;
+      padding: 0 8px;
       font-size: 14px;
+    }
+    :global(html[lang='ru']) .nav-links a {
+      padding: 0 6px;
+      font-size: 13.5px;
     }
     .footer-top {
       grid-template-columns: 1fr 1fr;
@@ -404,11 +515,19 @@ const links = [
       padding: 0 6px;
       font-size: 13.5px;
     }
+    :global(html[lang='ru']) .nav-links a {
+      padding: 0 5px;
+      font-size: 13px;
+    }
   }
   @media (max-width: 345px) {
     .nav-links a {
-      padding: 0 4px;
+      padding: 0 3px;
       font-size: 12.5px;
+    }
+    :global(html[lang='ru']) .nav-links a {
+      padding: 0 2px;
+      font-size: 11.5px;
     }
   }
 </style>

@@ -1,4 +1,4 @@
-// SEO helpers: snippet-length text, language detection, structured data (schema.org JSON-LD).
+// SEO helpers: snippet-length text, structured data (schema.org JSON-LD).
 import { SITE } from './config';
 
 const ORIGIN = SITE.url.replace(/\/$/, '');
@@ -10,13 +10,6 @@ export function clip(text: string, max = 158): string {
   if (t.length <= max) return t;
   const cut = t.slice(0, max - 1);
   return cut.slice(0, Math.max(cut.lastIndexOf(' '), max * 0.6)).replace(/[\s,;:—–-]+$/, '') + '…';
-}
-
-/** 'ru' when the text is mostly Cyrillic, else 'en'. */
-export function detectLang(text = ''): 'ru' | 'en' {
-  const cyr = (text.match(/[А-Яа-яЁё]/g) || []).length;
-  const lat = (text.match(/[A-Za-z]/g) || []).length;
-  return cyr > lat ? 'ru' : 'en';
 }
 
 /** First image referenced in a markdown body (for og:image when a post has no cover). */

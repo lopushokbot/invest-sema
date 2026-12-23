@@ -34,9 +34,10 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
+      i18n: { defaultLocale: 'en', locales: { en: 'en', ru: 'ru' } },
       filter: (page) => !/\/(telegram|404)\/?$/.test(new URL(page).pathname),
       serialize(item) {
-        const path = new URL(item.url).pathname;
+        const path = new URL(item.url).pathname.replace(/^\/ru(?=\/)/, ''); // both languages share the post's date
         const d =
           postDates[path] ||
           (path === '/longreads/' && newest('/longreads/')) ||

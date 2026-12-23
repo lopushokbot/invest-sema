@@ -16,7 +16,7 @@ const entries = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, u]) => ({
   lastmod: u.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1],
 }));
 const cutoff = Date.now() - DAYS * 864e5;
-const always = new Set(['/', '/longreads/', '/setups/', '/socials/'].map((p) => `https://${HOST}${p}`));
+const always = new Set(['/', '/longreads/', '/setups/', '/socials/'].flatMap((p) => [`https://${HOST}${p}`, `https://${HOST}/ru${p}`]));
 const urlList = entries
   .filter((e) => e.loc && (all || always.has(e.loc) || (e.lastmod && Date.parse(e.lastmod) >= cutoff)))
   .map((e) => e.loc);

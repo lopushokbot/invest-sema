@@ -1,0 +1,192 @@
+---
+import Base from '../layouts/Base.astro';
+import TelegramStrip from '../components/TelegramStrip.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, url } from '../lib/config';
+import { T, lurl, type Lang } from '../lib/i18n';
+import { fetchTelegramPosts } from '../lib/telegram';
+import { breadcrumbs } from '../lib/seo';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = T[lang];
+const s = t.socials;
+const posts = await fetchTelegramPosts(9);
+
+const socials = [
+  {
+    key: 'telegram',
+    logo: 'logos/telegram.svg',
+    name: 'Telegram',
+    handle: `@${SITE.telegram}`,
+    href: SITE.telegramUrl,
+    cta: s.subscribe,
+  },
+  {
+    key: 'threads',
+    logo: 'logos/threads.png',
+    name: 'Threads',
+    handle: `@${SITE.threads}`,
+    href: SITE.threadsUrl,
+    cta: s.follow,
+  },
+  {
+    key: 'x',
+    logo: 'logos/x.svg',
+    name: 'X',
+    handle: `@${SITE.x}`,
+    href: SITE.xUrl,
+    cta: s.follow,
+  },
+];
+---
+
+<Base
+  title={t.nav.socials}
+  lang={lang}
+  schema={[breadcrumbs([{ name: SITE.name, path: lurl(lang) }, { name: t.nav.socials, path: lurl(lang, 'socials/') }])]}
+  description={s.meta}
+>
+  <section class="page-hero">
+    <div class="container soc-hero">
+      <img class="soc-avatar reveal" src={url('images/avatar.jpg')} alt="Sema" width="112" height="112" />
+      <p class="eyebrow reveal">{t.nav.socials}</p>
+      <h1 class="reveal">{s.title}</h1>
+      <p class="page-sub reveal">
+        {s.sub}
+      </p>
+    </div>
+  </section>
+
+  <section class="container soc-wrap">
+    <div class="soc-grid">
+      {socials.map((n) => (
+        <div class="soc-item reveal"><a class={`card soc-card soc-${n.key}`} href={n.href} target="_blank" rel="noopener">
+          <img class={`soc-logo soc-logo-${n.key}`} src={url(n.logo)} alt="" width="64" height="64" loading="lazy" />
+          <span class="soc-name">{n.name}</span>
+          <span class="soc-handle">{n.handle}</span>
+          <span class="more soc-cta">{n.cta} <Icon name="arrow-up-right" size={17} /></span>
+        </a></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container feed-wrap">
+    <div class="section-head reveal">
+      <h2>{s.latest}</h2>
+      <a class="more" href={SITE.telegramUrl} target="_blank" rel="noopener">{s.open} <Icon name="arrow-up-right" size={17} /></a>
+    </div>
+    <TelegramStrip posts={posts} limit={9} lang={lang} />
+  </section>
+</Base>
+
+<style>
+  .soc-avatar {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 24px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .soc-wrap {
+    padding-bottom: 72px;
+  }
+  .soc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .soc-item {
+    display: grid;
+  }
+  .soc-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px;
+    color: inherit;
+  }
+  .soc-card:hover {
+    color: inherit;
+  }
+  .soc-logo {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 24px;
+    transition: transform 0.5s var(--ease);
+  }
+  .soc-card:hover .soc-logo {
+    transform: scale(1.06) rotate(-4deg);
+  }
+  .soc-logo-threads,
+  .soc-logo-x {
+    border-radius: 15px;
+  }
+  :global(:root[data-theme='dark']) .soc-logo-threads,
+  :global(:root[data-theme='dark']) .soc-logo-x {
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .soc-logo-threads,
+    :global(:root:not([data-theme='light'])) .soc-logo-x {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+    }
+  }
+  .soc-name {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .soc-handle {
+    font-size: 16px;
+    color: var(--text-secondary);
+  }
+  .soc-cta {
+    margin-top: 24px;
+  }
+  .feed-wrap {
+    padding-bottom: 40px;
+  }
+  /* phone: one compact row per network */
+  @media (max-width: 700px) {
+    .soc-grid {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .soc-card {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 14px;
+      padding: 16px 20px 16px 16px;
+    }
+    .soc-logo {
+      grid-row: 1 / 3;
+      width: 48px;
+      height: 48px;
+      margin: 0;
+    }
+    .soc-name {
+      font-size: 19px;
+      align-self: end;
+    }
+    .soc-handle {
+      grid-column: 2;
+      font-size: 14.5px;
+      align-self: start;
+    }
+    .soc-cta {
+      grid-area: 1 / 3 / 3 / 4;
+      margin: 0;
+    }
+  }
+  @media (max-width: 345px) {
+    .soc-card {
+      column-gap: 10px;
+      padding: 14px;
+    }
+    .soc-cta {
+      font-size: 14px;
+    }
+  }
+</style>

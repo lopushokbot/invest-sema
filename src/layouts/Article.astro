@@ -1,10 +1,14 @@
 ---
 import Base from './Base.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, url, assetUrl, formatDate, readingTime } from '../lib/config';
-import { abs, clip, detectLang, firstImage, breadcrumbs, PERSON_ID, WEBSITE_ID } from '../lib/seo';
+import { SITE, assetUrl, readingTime } from '../lib/config';
+import { T, formatDate, lurl, tag, type Lang } from '../lib/i18n';
+import { abs, clip, firstImage, breadcrumbs, PERSON_ID, WEBSITE_ID } from '../lib/seo';
 
 interface Props {
+  lang: Lang;
+  hasAlt: boolean;
+  coll: 'longreads' | 'setups';
   title: string;
   description: string;
   date: Date;
@@ -13,11 +17,12 @@ interface Props {
   type?: string;
   eyebrow?: string;
   body?: string;
-  backHref: string;
-  backLabel: string;
 }
 
 const {
+  lang,
+  hasAlt,
+  coll,
   title,
   description,
   date,
@@ -26,16 +31,16 @@ const {
   type,
   eyebrow,
   body,
-  backHref,
-  backLabel,
 } = Astro.props;
+const t = T[lang];
+const backHref = lurl(lang, `${coll}/`);
+const backLabel = t.nav[coll];
 const mins = readingTime(body);
 
 // --- SEO ---
-const lang = detectLang(`${title} ${body ?? ''}`);
 const image = cover ? assetUrl(cover) : firstImage(body);
 const pageUrl = abs(Astro.url.pathname);
-const section = eyebrow || type || backLabel;
+const section = eyebrow || (type && t.types[type]) || backLabel;
 const wordCount = (body || '').split(/\s+/).filter(Boolean).length;
 const schema = [
   {
@@ -57,19 +62,19 @@ const schema = [
     isPartOf: { '@id': WEBSITE_ID },
   },
   breadcrumbs([
-    { name: SITE.name, path: '/' },
+    { name: SITE.name, path: lurl(lang) },
     { name: backLabel, path: backHref },
     { name: clip(title, 80), path: Astro.url.pathname },
   ]),
 ];
 ---
 
-<Base title={title} description={description} ogType="article" ogImage={image} ogImageAlt={title} lang={lang} schema={schema}>
+<Base title={title} description={description} ogType="article" ogImage={image} ogImageAlt={title} lang={lang} hasAlt={hasAlt} altFallback={`${coll}/`} schema={schema}>
   <Fragment slot="head">
     <meta property="article:published_time" content={date.toISOString()} />
-    <meta property="article:author" content={abs('/about/')} />
+    <meta property="article:author" content={abs(lurl(lang, 'about/'))} />
     <meta property="article:section" content={section} />
-    {tags.map((t) => <meta property="article:tag" content={t} />)}
+    {tags.map((x) => <meta property="article:tag" content={tag(lang, x)} />)}
   </Fragment>
   <article>
     <header class="article-hero">
@@ -79,12 +84,12 @@ const schema = [
         <h1>{title}</h1>
         <p class="deck">{description}</p>
         <p class="byline">
-          {SITE.author} · <time datetime={date.toISOString()}>{formatDate(date)}</time> ·
-          {mins} min read
+          {SITE.author} · <time datetime={date.toISOString()}>{formatDate(date, lang)}</time> ·
+          {t.article.minRead(mins)}
         </p>
         <div class="meta">
-          {type && <span class="pill">{type}</span>}
-          {tags.map((t) => <span class="pill">{t}</span>)}
+          {type && <span class="pill">{t.types[type]}</span>}
+          {tags.map((x) => <span class="pill">{tag(lang, x)}</span>)}
         </div>
       </div>
     </header>
@@ -104,11 +109,11 @@ const schema = [
 
       <footer class="article-footer">
         <div class="share">
-          <a class="btn btn-primary" href={url('socials/')}>My Socials <Icon name="arrow-right" size={18} /></a>
-          <a class="btn btn-ghost" href={backHref}>More {backLabel.toLowerCase()}</a>
+          <a class="btn btn-primary" href={lurl(lang, 'socials/')}>{t.nav.socials} <Icon name="arrow-right" size={18} /></a>
+          <a class="btn btn-ghost" href={backHref}>{coll === 'longreads' ? t.article.moreLongreads : t.article.moreSetups}</a>
         </div>
         <p class="disclaimer">
-          Not financial advice. Markets involve risk — always do your own research.
+          {t.article.disclaimer}
         </p>
       </footer>
     </div>

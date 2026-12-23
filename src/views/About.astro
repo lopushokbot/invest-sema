@@ -1,0 +1,315 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, url } from '../lib/config';
+import { abs, breadcrumbs, PERSON_ID } from '../lib/seo';
+import { T, lurl, type Lang } from '../lib/i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = T[lang];
+const ru = lang === 'ru';
+const P = SITE.projects;
+
+const x = ru
+  ? {
+      h1: ['(Надеюсь)', 'полезные мысли', 'о рынках'], // short first line: the photo sits to its right
+      meta: '(Надеюсь) полезные мысли о рынках: акции, крипта, DeFi и реальный бизнес — от Sema.',
+      projects: 'Мои небольшие проекты об инвестициях',
+      sub: 'Здесь я копаю глубже: бесплатный курс по DeFi и финансовые дашборды, по которым я слежу за рынками и своими деньгами.',
+      tabs: 'Проекты',
+      course: 'Курс по DeFi',
+      dashboards: 'Финансовые дашборды',
+      openCourse: 'Открыть курс',
+      open: 'Открыть дашборд',
+      start: 'Начать с лонгрида',
+    }
+  : {
+      h1: ['(Hopefully) Useful', 'thoughts about markets'],
+      meta: '(Hopefully) useful thoughts about markets — equities, crypto, DeFi and real-world ventures, from Sema.',
+      projects: 'My small investment-related projects',
+      sub: 'Where I go deeper — a free DeFi course, plus the financial dashboards I use to track markets and my own money.',
+      tabs: 'Projects',
+      course: 'DeFi Course',
+      dashboards: 'Financial Dashboards',
+      openCourse: 'Open the course',
+      open: 'View the dashboard',
+      start: 'Start with a long read',
+    };
+
+const course = {
+  href: P.defiCourse,
+  logo: 'logos/defi-course.png',
+  title: x.course,
+  text: ru
+    ? 'Бесплатный практический курс о том, как получать дополнительную доходность на крипте, — от начала до конца.'
+    : 'A free, hands-on course on earning extra yield on your crypto — start to finish.',
+};
+const dashboards = ru
+  ? [
+      { href: P.apyDashboard, title: 'Доходность стейблкоинов', text: 'Актуальные ставки в крупнейших протоколах для стейблкоинов, обновляются каждый день напрямую из API.' },
+      { href: P.ruDashboard, title: 'Портфель российских акций', text: 'Дашборд моего портфеля российских акций, обновляется автоматически.' },
+      { href: P.usDashboard, title: 'Оценка портфеля США', text: 'P/E и форвардный P/E моих американских акций в сравнении с конкурентами и S&P 500, цены обновляются каждый день.' },
+      { href: P.cnyBondsDashboard, title: 'Юаневые облигации', text: 'Облигации в юанях на Московской бирже: доходности, кривая ОФЗ в юанях и топ-7 с учётом риска, обновляется по средам.' },
+      { href: P.depositsDashboard, title: 'Ставки по вкладам и счетам', text: 'Ставки по вкладам и накопительным счетам для премиальных клиентов крупнейших банков России и фонды денежного рынка, обновляется каждый день.' },
+    ]
+  : [
+      { href: P.apyDashboard, title: 'Stablecoin APY Dashboard', text: 'Live yields across the top stablecoin protocols, refreshed daily from direct APIs.' },
+      { href: P.ruDashboard, title: 'Russian Portfolio Dashboard', text: 'A live dashboard tracking my Russian equity portfolio, updated automatically.' },
+      { href: P.usDashboard, title: 'US Portfolio Valuation', text: 'Trailing and forward P/E of my US holdings against their peers and the S&P 500, with prices refreshed daily.' },
+      { href: P.cnyBondsDashboard, title: 'CNY Bonds', text: 'Yuan bonds on the Moscow Exchange — yields, the OFZ CNY curve and a risk-adjusted top 7, updated every Wednesday.' },
+      { href: P.depositsDashboard, title: 'Deposits & Savings Rates', text: 'Deposit and savings-account rates for premium clients of Russia’s largest banks, plus money-market funds, refreshed daily.' },
+    ];
+const page = lurl(lang, 'about/');
+const schema = [
+  { '@type': 'ProfilePage', '@id': abs(page), url: abs(page), name: ru ? 'Обо мне — Sema' : 'About Sema', inLanguage: lang, mainEntity: { '@id': PERSON_ID } },
+  breadcrumbs([{ name: SITE.name, path: lurl(lang) }, { name: t.nav.about, path: page }]),
+];
+---
+
+<Base title={t.nav.about} lang={lang} schema={schema} description={x.meta}>
+  <section class="page-hero">
+    <div class="container narrow about-hero">
+      <div class="about-hero-text">
+        <p class="eyebrow reveal">{t.nav.about}</p>
+        <h1 class="reveal">{x.h1.map((line, i) => <>{i > 0 && <br />}{line}</>)}</h1>
+      </div>
+      <img class="about-photo reveal" src={url('images/avatar.jpg')} alt="Sema" width="112" height="112" />
+    </div>
+  </section>
+
+  <section class="container narrow about-body">
+    {
+      ru ? (
+        <div class="prose reveal">
+          <p>Мои дни проходят на финансовых рынках: акции, крипта, DeFi и реальный бизнес.</p>
+          <p>
+            Здесь я делюсь мыслями и идеями о рынках. В моём
+            <a href={SITE.telegramUrl} target="_blank" rel="noopener">Telegram-канале</a> и в
+            <a href={SITE.threadsUrl} target="_blank" rel="noopener">Threads</a> я также пишу о жизни
+            и делюсь другими мыслями. Ещё меня можно найти в
+            <a href={SITE.xUrl} target="_blank" rel="noopener">X&nbsp;(@{SITE.x})</a>.
+          </p>
+          <p>
+            Формат Invest Sema простой: <strong>один-два лонгрида в месяц</strong> с моим общим
+            взглядом на рынки плюс <strong>несколько сетапов</strong>, которые мне кажутся интересными.
+          </p>
+
+          <h2>Как я думаю</h2>
+          <ul>
+            <li>Я здесь, чтобы приумножать капитал <strong>на длинной дистанции</strong>, а не гнаться за огромными иксами.</li>
+            <li>Я пишу о том, что <strong>реально делаю</strong> со своим капиталом.</li>
+            <li>Мои мысли = мои будущие действия. Я несу ответственность только за себя и свой капитал.</li>
+          </ul>
+
+          <h2>Мелкий шрифт</h2>
+          <p>
+            Ничто здесь не является финансовой рекомендацией или советом что-либо купить или продать.
+            Это дневник моих собственных мыслей, которым я открыто делюсь. Рынки — это риск: всегда
+            проводите собственный анализ.
+          </p>
+        </div>
+      ) : (
+        <div class="prose reveal">
+          <p>I spend my days in financial markets: equities, crypto, DeFi and real-world ventures.</p>
+          <p>
+            Here I get to express my thoughts and ideas on the markets. On my
+            <a href={SITE.telegramUrl} target="_blank" rel="noopener">Telegram channel</a> and
+            <a href={SITE.threadsUrl} target="_blank" rel="noopener">Threads</a> I also post
+            lifestyle content and other thoughts I want to share. You can also find me on
+            <a href={SITE.xUrl} target="_blank" rel="noopener">X&nbsp;(@{SITE.x})</a>.
+          </p>
+          <p>
+            The content of Invest Sema is simple: <strong>one or two long reads a month</strong>
+            with my overall view on the markets, plus <strong>a few setups</strong> I find interesting.
+          </p>
+
+          <h2>How I think</h2>
+          <ul>
+            <li>I'm here to grow my capital over the <strong>long term</strong> — not to chase huge Xs.</li>
+            <li>I write about what I <strong>actually do</strong> with my own capital.</li>
+            <li>My thoughts = my future actions. I take responsibility only for myself and my capital.</li>
+          </ul>
+
+          <h2>The fine print</h2>
+          <p>
+            Nothing here is financial advice or a recommendation to buy or sell anything. It's a
+            journal of my own thinking, shared openly. Markets involve risk — always do your own
+            research.
+          </p>
+        </div>
+      )
+    }
+
+    <div class="projects reveal">
+      <h2 class="projects-title">{x.projects}</h2>
+      <p class="projects-sub">{x.sub}</p>
+
+      <div class="tabs project-tabs" role="tablist" aria-label={x.tabs}>
+        <button class="tab is-active" role="tab" id="tab-course" aria-controls="panel-course" aria-selected="true" data-tab="course">{x.course}</button>
+        <button class="tab" role="tab" id="tab-dashboards" aria-controls="panel-dashboards" aria-selected="false" tabindex="-1" data-tab="dashboards">{x.dashboards}</button>
+      </div>
+
+      <div class="project-panel" role="tabpanel" id="panel-course" aria-labelledby="tab-course">
+        <div class="project-grid">
+          <a class="card project" href={course.href} target="_blank" rel="noopener">
+            <span class="project-logo"><img src={url(course.logo)} alt="" /></span>
+            <h3>{course.title}</h3>
+            <p>{course.text}</p>
+            <span class="more">{x.openCourse} <Icon name="arrow-up-right" size={17} /></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="project-panel" role="tabpanel" id="panel-dashboards" aria-labelledby="tab-dashboards" hidden>
+        <div class="project-grid">
+          {dashboards.map((d) => (
+            <a class="card project" href={d.href} target="_blank" rel="noopener">
+              <span class="project-logo"><img src={url('logos/dashboard.png')} alt="" /></span>
+              <h3>{d.title}</h3>
+              <p>{d.text}</p>
+              <span class="more">{x.open} <Icon name="arrow-up-right" size={17} /></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div class="about-cta reveal">
+      <a class="btn btn-primary" href={lurl(lang, 'socials/')}>{t.nav.socials}</a>
+      <a class="btn btn-ghost" href={lurl(lang, 'longreads/')}>{x.start}</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { initTabs, smoothly } from '../lib/tabs';
+  // Projects tabs: click / arrow keys; #dashboards in the URL opens the second tab.
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab'));
+  const move = initTabs(document.querySelector<HTMLElement>('.project-tabs')!);
+  const show = (name: string, focus = false) => {
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === name;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls') || '');
+      if (panel) panel.hidden = !on;
+      if (on && focus) t.focus();
+    });
+    move();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => {
+      smoothly(() => show(t.dataset.tab!));
+      history.replaceState(null, '', t.dataset.tab === 'dashboards' ? '#dashboards' : location.pathname);
+    });
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      show(next.dataset.tab!, true);
+    });
+  });
+  if (location.hash === '#dashboards') show('dashboards');
+</script>
+
+<style>
+  .narrow {
+    max-width: calc(var(--article-width) + 32px);
+  }
+  .page-hero {
+    text-align: left;
+  }
+  .page-hero h1 {
+    font-size: clamp(38px, 7vw, 64px);
+  }
+  /* Photo sits right of the title's first line (Sema's marked spot). */
+  .about-hero {
+    position: relative;
+  }
+  .about-photo {
+    position: absolute;
+    top: -24px;
+    right: 16px;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  @media (max-width: 1040px) {
+    .about-hero {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    .about-photo {
+      position: static;
+      width: 104px;
+      height: 104px;
+    }
+  }
+  .about-body {
+    padding-bottom: 40px;
+  }
+  .projects {
+    margin-top: 72px;
+  }
+  .projects-title {
+    font-size: clamp(28px, 4.5vw, 40px);
+  }
+  .projects-sub {
+    margin-top: 14px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    max-width: 54ch;
+  }
+  .project-tabs {
+    margin-block: 24px 20px;
+  }
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 12px;
+  }
+  .project {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+    color: inherit;
+  }
+  .project:hover {
+    color: inherit;
+  }
+  .project-logo {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+  }
+  .project-logo img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .project h3 {
+    margin-top: 16px;
+    font-size: 21px;
+  }
+  .project p {
+    margin: 8px 0 20px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    flex: 1;
+  }
+  .about-cta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 56px;
+  }
+</style>

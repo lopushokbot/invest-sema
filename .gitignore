@@ -8,3 +8,6 @@ scripts/.cache/
 
 # Local secrets (TG_INBOX_BOT_TOKEN)
 .env
+
+# Clone and logs of the hourly translator
+.translate/

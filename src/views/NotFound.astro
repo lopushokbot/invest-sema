@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import { T, lurl, type Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = T[lang];
+const n = t.notFound;
+---
+
+<Base title={n.title} lang={lang} noindex>
+  {lang === 'en' && (
+    <script is:inline>
+      // GitHub Pages has one 404 page; Russian addresses get the Russian one.
+      if (/^(\/preview-invest-sema)?\/ru\//.test(location.pathname)) location.replace(document.querySelector('[data-lang="ru"]').href + '404/');
+    </script>
+  )}
+  <section class="nf">
+    <div class="container">
+      <p class="eyebrow">404</p>
+      <h1>{n.h1}</h1>
+      <p class="nf-sub">{n.sub}</p>
+      <div class="nf-cta">
+        <a class="btn btn-primary" href={lurl(lang)}>{n.home}</a>
+        <a class="btn btn-ghost" href={lurl(lang, 'longreads/')}>{t.nav.longreads}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    padding: clamp(96px, 16vw, 160px) 0;
+    text-align: center;
+  }
+  .nf h1 {
+    font-size: clamp(44px, 8vw, 80px);
+  }
+  .nf-sub {
+    color: var(--text-secondary);
+    margin: 20px 0 32px;
+  }
+  .nf-cta {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+</style>
