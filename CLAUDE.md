@@ -66,14 +66,19 @@ invest-sema/
   `source` = hash of the original (changed original → translated again; a hand-corrected translation stays until then).
   A post with no translation yet is listed only in its own language.
 - Telegram feed on the English version: market posts that are on the site show the translation, **lifestyle posts stay in Russian** (Sema).
-- **New posts are translated and published automatically, no approval** (Sema): `translate-run.sh` hourly on this Mac →
-  `scripts/translate.mjs` (`claude -p`, no tools, Sema's subscription) → checks numbers/links/pictures → commit + push → deploy.
+- **The site check runs 4 times a day on this Mac: 11:00, 15:00, 19:00, 23:00 Dubai** (Sema, 2026-12-23; also at login), no approval
+  needed: `translate-run.sh` → `ingest.mjs` → `x-fallback.mjs` → `autopublish.mjs` → `translate.mjs` → `x-links.mjs` → push. GitHub's
+  nightly run is only a backup (it often starts hours late).
+- **Rich Telegram posts have no text on the public page, and the inbox bot was never set up — Sema doesn't want to set anything
+  up, don't ask again.** `x-fallback.mjs` takes the text and pictures from his X post nearest in time (−6 h … +48 h); that English text
+  becomes the original and the Russian is translated from it (first: #368). No X post: held 14 days, `/status` shows a warning.
+- Translation: `scripts/translate.mjs` (`claude -p`, no tools, Sema's subscription) → checks numbers/links/pictures → commit + push → deploy.
 - **X = English, Telegram = Russian (Sema, 2026-12-23).** On the English version a post that is also on X (@_s1mooon_) links there
   (post footer + feed card); posts not on X keep "Original post on Telegram (in Russian)". X leads on My Socials, About, footer.
   When he wrote the post on X himself, the English version uses **his own X text**, not a translation (Sema, 2026-12-23; `from: x`,
   texts in `src/data/x-texts.json`).
   Map: `src/data/x-posts.json` (Telegram id → X id); add a pair by hand, then `node scripts/x-links.mjs --apply`. New posts are
-  matched by the hourly job (`scripts/x-links.mjs`: date + same numbers, for 7 days; X shows only the ~5 latest posts without login).
+  matched by the site check (`scripts/x-links.mjs`: date + same numbers, for 7 days; X shows only the ~5 latest posts without login).
 - Phones: the light/dark button is in the footer, the language button took its place in the nav.
 - `scripts/preview.mjs` = private preview at `/preview-invest-sema/` on the private site.
 
@@ -97,7 +102,7 @@ invest-sema/
      unobservable + no repo write. GitHub CI already reaches t.me (the live feed proves it)
      and pushes via `GITHUB_TOKEN` (`permissions: contents: write`). Verified end-to-end.
 
-- **Rich posts via the channel bot (added 2026-10-20):** posts written with Telegram's rich
+- **Rich posts via the channel bot (added 2026-10-20; NEVER ACTIVE: no bot or token exists, see "Two languages"):** posts written with Telegram's rich
   editor (inline photos between paragraphs, headings, tables — e.g. #335) are invisible to
   the t.me preview. A dedicated bot (NOT @chepuliabot — that one is polled by Claude Code's
   Telegram channel, a second poller would steal its updates) is an admin of @investsema
