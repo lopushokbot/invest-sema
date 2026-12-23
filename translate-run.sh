@@ -28,9 +28,9 @@ exec 9>"$WORK/.lock"
   echo "=== Run $(date) ==="; echo "$OUT"
   if [ -n "$(git status --porcelain src/content/translations)" ]; then
     git add src/content/translations
-    git commit -q -m "Translate new posts ($(date +%F))" -m "Co-Authored-By: Claude Code <noreply@anthropic.com>"
+    git -c user.name=invest-sema-bot -c user.email=actions@users.noreply.github.com commit -q -m "Translate new posts ($(date +%F))" -m "Co-Authored-By: Claude Code <noreply@anthropic.com>"
     OK=0
-    for i in 1 2 3; do git pull -q --rebase origin "$BRANCH" && git push -q origin "HEAD:$BRANCH" && { OK=1; break; }; sleep 10; done
+    for i in 1 2 3; do git -c user.name=invest-sema-bot -c user.email=actions@users.noreply.github.com pull -q --rebase origin "$BRANCH" && git push -q origin "HEAD:$BRANCH" && { OK=1; break; }; sleep 10; done
     [ $OK = 1 ] || { echo "=== Failed $(date): push"; exit 1; }
     echo "pushed"
   fi

@@ -46,7 +46,7 @@ invest-sema/
 ## Design v2 (2026-12-22, Sema)
 - References: context-con.com (big tight headlines, floating dark pill nav, white
   rounded cards) and blankstreet.com (calm page, tight 12px grid, text tabs with
-  the active one underlined, column footer). **Colours unchanged from v1**; interface stays English only.
+  the active one underlined, column footer). **Colours unchanged from v1**.
 - Icons (`components/Icon.astro`): arrows + sun/moon only. **No icons on post cards** and no stat chips on
   home (Sema, 2026-12-22: chips deleted, "use older icons"): long reads / setups cards are
   text-only as in v1; Telegram cards keep the blue Telegram logo next to @investsema (Sema asked for it back); About project cards keep the original pictures in `public/logos/`.
@@ -55,6 +55,21 @@ invest-sema/
   Without JS nothing is hidden (`.reveal` only hides under `html.js`).
 - Long-read pictures are framed whole (never cropped), only in full-width boxes and on phones.
 - Classic design: local git tag `v1-classic` + `~/hub/archive/invest-sema-v1-classic-2026-12-22/`.
+
+## Two languages (Sema, 2026-12-23)
+- **English at `/`, Russian at `/ru/`** — menu, buttons, filters, dates, About, posts, RSS. RU/EN switch in the nav opens the
+  same page in the other language and is remembered (`localStorage.lang`). This replaced "interface English only".
+- First visit: Russian for devices in Russian/Belarusian/Kazakh and for time zones of Russia, Belarus, Kazakhstan; English for
+  everyone else. Inline script in `Base.astro`; only redirects from an English page, only for visitors arriving from outside.
+- All interface text: `src/lib/i18n.ts`. Page bodies: `src/views/`; `src/pages/` and `src/pages/ru/` are thin routes.
+- **Sema's originals are never edited.** Translations: `src/content/translations/<longreads|setups>/<id>.<en|ru>.md`;
+  `source` = hash of the original (changed original → translated again; a hand-corrected translation stays until then).
+  A post with no translation yet is listed only in its own language.
+- Telegram feed on the English version: market posts that are on the site show the translation, **lifestyle posts stay in Russian** (Sema).
+- **New posts are translated and published automatically, no approval** (Sema): `translate-run.sh` hourly on this Mac →
+  `scripts/translate.mjs` (`claude -p`, no tools, Sema's subscription) → checks numbers/links/pictures → commit + push → deploy.
+- Phones: the light/dark button is in the footer, the language button took its place in the nav.
+- `scripts/preview.mjs` = private preview at `/preview-invest-sema/` on the private site.
 
 ## Data Sources
 - **Telegram feed**: `https://t.me/s/investsema` scraped at build time (regex over the
@@ -131,13 +146,14 @@ invest-sema/
   Publish commits to main → auto-deploy. Sema creates the PAT once; nothing else needed.
 
 ## SEO (2026-12-10)
-- `src/lib/seo.ts`: `clip()` (meta descriptions ≤158 chars), `detectLang()` (Cyrillic → `ru`),
+- Language pairs: `hreflang` en/ru/x-default on every page + in the sitemap (2026-12-23).
+- `src/lib/seo.ts`: `clip()` (meta descriptions ≤158 chars),
   `firstImage()` (post's first image → og:image when no cover), `siteGraph()` (WebSite + Person
   with sameAs Telegram/Threads/X), `breadcrumbs()`.
 - `Base.astro` props: `lang`, `noindex`, `schema` (extra JSON-LD nodes), `ogImageAlt`; slot
   `head` for page-specific meta. Emits robots (max-image-preview:large), og:locale, twitter
   site/creator, theme-color, one JSON-LD `@graph` per page. Long titles (>48) drop the brand suffix.
-- Articles (`Article.astro`): `<html lang>` = detected language (posts are mostly `ru`),
+- Articles (`Article.astro`): `<html lang>` = the version's language,
   BlogPosting + BreadcrumbList JSON-LD, `article:*` meta. List pages: CollectionPage + ItemList.
   About: ProfilePage. 404: noindex.
 - Sitemap: `<lastmod>` from post frontmatter dates (astro.config `serialize`); /telegram/ + 404
@@ -174,7 +190,7 @@ invest-sema/
   are unaffected.
 - Charts require `.mdx` (import Chart component); plain `.md` handles text + images.
 - **All content = Sema's real Telegram posts, VERBATIM (his explicit instruction —
-  "don't write long reads, just post them as they are").** Russian text untouched;
+  "don't write long reads, just post them as they are").** Russian text untouched (translations are separate files, see "Two languages");
   photos from the original posts live in `public/images/tg/<postid>.jpg`; each entry
   ends with a link to the original t.me post.
 - **Content rule (Sema's, updated 2026-07-23): classify by SUBSTANCE, not a fixed

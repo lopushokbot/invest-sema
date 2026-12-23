@@ -6,7 +6,7 @@
 > below are absolute; posts are always **verbatim** (only frontmatter is authored).
 
 ## Non-negotiable rules
-1. **VERBATIM.** Never rewrite, translate, summarize, or "improve" Sema's text. Copy it
+1. **VERBATIM.** (The other-language version is a separate file made by `scripts/translate.mjs`.) Never rewrite, summarize, or "improve" Sema's text. Copy it
    exactly (Russian, emoji, typos and all). You only *choose the category* and *write
    frontmatter* (title, description, tags, markets, type) around his untouched words.
 2. **Only investing content gets published.** The channel also has personal chatter,

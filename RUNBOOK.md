@@ -83,6 +83,26 @@ Don't do this while Sema is actively using the Mac — focus jumps break the cli
 
 ---
 
+## Task: Translations (RU ↔ EN)
+
+- **Automatic:** `com.lopushokbot.invest-sema-translate` runs `translate-run.sh` every hour; logs in `.translate/logs/`.
+- **Fix wording:** admin → "Long Reads — translations" / "Weekly Setups — translations", or edit
+  `src/content/translations/<coll>/<id>.en.md`. Leave `source` alone.
+- **See what it would write:** `node scripts/translate.mjs --try setups/<id>` (saves nothing).
+- **A post is held back** (`HELD` in the log: a number, link or picture differs): translate it by hand into the same
+  file format, or fix the cause and run `FORCE_RUN=1 zsh translate-run.sh`.
+- **Test without GitHub:** `REMOTE=file://<bare repo> BRANCH=<branch> WORK=<temp dir> zsh translate-run.sh`.
+- **Preview for Sema:** `node scripts/preview.mjs && zsh ../private-dashboards/run.sh` → `/preview-invest-sema/` on the private site.
+
+### Going live with the two versions (after Sema's OK)
+1. Merge `bilingual` into main (fetch first: new posts may have arrived), run `node scripts/translate.mjs`, build, push.
+2. Check the live site: `/`, `/ru/`, a post in both languages, phone width.
+3. Install the schedule: copy the plist to `~/Library/LaunchAgents`, `launchctl bootstrap gui/$(id -u) <plist>`; add it to
+   `ops/SCHEDULES.md`, `ops/health.mjs` and the hub tables.
+4. `node scripts/indexnow.mjs --all`. Delete the preview (`~/hub/ops/preview/invest-sema`).
+
+---
+
 ## Admin panel (Sveltia CMS) — how Sema posts himself
 
 The panel lives at `public/admin/` (config in `public/admin/config.yml`). Two sections:
@@ -193,6 +213,8 @@ Sema has reviewed the local site and said deploy.
 ---
 
 ## Changelog
+- 2026-12-23 — **Two language versions (branch `bilingual`, NOT live: waiting for Sema's OK).** English at /, Russian at /ru/, all 38 posts in both, switch, first-visit language, hourly automatic translation (schedule not installed yet). Buffett post (#362) relabelled Quick take (Sema).
+
 - 2026-12-22 — **Design v2 LIVE** (Sema approved the private preview): Open Runde, dark pill nav, rounded cards, text tabs, page transitions, new share image. Colours, posts and pipeline unchanged. Deployed as 296fc23. **Back to the classic design:** `git checkout main && git pull && git checkout v1-classic -- src/components src/layouts src/lib src/pages src/styles public/fonts public/og-default.png && git rm -f src/components/Icon.astro src/components/FilterTabs.astro src/lib/tabs.ts`, build, commit, push (posts stay). Full old copy: `~/hub/archive/invest-sema-v1-classic-2026-12-22/`.
 
 - 2026-12-10 (later 8): Stale-page bug (old "Telegram" nav after the rename) = browser cache from Cloudflare's 4h default. Worker now sends `Cache-Control: max-age=0, must-revalidate` for pages, immutable for `/assets/`, edge TTL 60s. Redeployed with `npx wrangler deploy`.
