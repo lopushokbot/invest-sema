@@ -70,6 +70,8 @@ invest-sema/
   `scripts/translate.mjs` (`claude -p`, no tools, Sema's subscription) → checks numbers/links/pictures → commit + push → deploy.
 - **X = English, Telegram = Russian (Sema, 2026-12-23).** On the English version a post that is also on X (@_s1mooon_) links there
   (post footer + feed card); posts not on X keep "Original post on Telegram (in Russian)". X leads on My Socials, About, footer.
+  When he wrote the post on X himself, the English version uses **his own X text**, not a translation (Sema, 2026-12-23; `from: x`,
+  texts in `src/data/x-texts.json`).
   Map: `src/data/x-posts.json` (Telegram id → X id); add a pair by hand, then `node scripts/x-links.mjs --apply`. New posts are
   matched by the hourly job (`scripts/x-links.mjs`: date + same numbers, for 7 days; X shows only the ~5 latest posts without login).
 - Phones: the light/dark button is in the footer, the language button took its place in the nav.

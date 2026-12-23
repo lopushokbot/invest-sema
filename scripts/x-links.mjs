@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
- * English versions link to Sema's own English post on X (@_s1mooon_); posts that aren't on X keep
- * the Telegram link. Map: src/data/x-posts.json  { "<telegram id>": "<x post id>" }.
+ * When Sema wrote the post in English on X (@_s1mooon_), the English version uses his own text and
+ * links there (Sema, 2026-12-23); posts that aren't on X keep the translation and the Telegram link.
+ * Map: src/data/x-posts.json { "<telegram id>": "<x post id>" }; his texts: src/data/x-texts.json.
+ * A file that already carries his text is marked `from: x` and its body is never overwritten again.
  *
  *   node scripts/x-links.mjs [--root <dir>] [--cache <file>]           look on X for recent posts, then apply
  *   node scripts/x-links.mjs --apply [--root <dir>]                    only apply the map to the translations
@@ -15,16 +17,18 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { FOOTER } from './lib/lang.mjs';
-import { ROOT, numbers, originals, footerText, translationPath } from './lib/translations.mjs';
+import { ROOT, numbers, originals, footerText, parsePost, translationPath } from './lib/translations.mjs';
 
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const root = arg('--root') || ROOT;
 const cacheFile = arg('--cache');
 const USER = '_s1mooon_';
 const MAP = join(root, 'src/data/x-posts.json');
+const TEXTS = join(root, 'src/data/x-texts.json');
 const DAY = 864e5;
 const LOOK_BACK = 7; // days a new post is looked for on X
 const map = JSON.parse(readFileSync(MAP, 'utf8'));
+const texts = existsSync(TEXTS) ? JSON.parse(readFileSync(TEXTS, 'utf8')) : {};
 const tgId = (p) => p.link.match(/\/(\d+)$/)?.[1];
 const xDate = (id) => Number(BigInt(id) >> 22n) + 1288834974657; // the time is part of an X post id
 
@@ -39,6 +43,47 @@ function page(path) {
   } finally { rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); }
 }
 
+const unescape = (s) => s.replace(/&quot;/g, '"').replace(/&#(?:x27|39);/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
+
+/** Full text of an X post (a hidden heading carries it; the page title is cut short), '' for photo-only posts or when X didn't load. */
+function xText(id) {
+  const head = page(`${USER}/status/${id}`).match(/<h1[^>]*>([^<]* on X: [\s\S]*?)<\/h1>/)?.[1] || '';
+  return unescape(head).match(/ on X: "([\s\S]*)"(?: \/ X)?\s*$/)?.[1].trim() || '';
+}
+
+/** X text → markdown: real addresses instead of t.co, line breaks kept, lists kept apart from text. */
+async function toMarkdown(text) {
+  const site = new Map(originals(root).filter(tgId).map((p) => [tgId(p), `/${p.coll}/${p.id}/`]));
+  for (const short of new Set(text.match(/https:\/\/t\.co\/\w+/g) || [])) {
+    let to = short;
+    try { to = (await fetch(short, { redirect: 'manual', signal: AbortSignal.timeout(20e3) })).headers.get('location') || short; } catch {}
+    const tg = to.match(/t\.me\/(?:investsema|investsyoma)\/(\d+)/)?.[1]; // his Telegram post → the same post on the site
+    if (tg && site.has(tg)) to = `https://investsema.com${site.get(tg)}`;
+    text = text.replaceAll(short, new RegExp(`/${USER}/status/\\d+/(photo|video)/`).test(to) ? '' : `[${to.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}](${to})`);
+  }
+  const lines = text.trim().split('\n').map((l) => l.trimEnd());
+  const item = (l) => /^[-•] /.test(l || '');
+  return lines
+    .map((l, i) => {
+      const next = lines[i + 1];
+      if (!l || !next) return l;
+      if (item(l) !== item(next)) return `${l}\n`;
+      return item(l) ? l : `${l}  `;
+    })
+    .join('\n')
+    .replace(/^• /gm, '- ')
+    .replace(/\n{3,}/g, '\n\n');
+}
+
+async function saveTexts() {
+  for (const [tg, id] of Object.entries(map)) {
+    if (texts[tg]) continue;
+    const t = xText(id);
+    if (t) { texts[tg] = await toMarkdown(t); console.log(`X: text of #${tg} saved`); }
+  }
+  writeFileSync(TEXTS, JSON.stringify(texts, null, 2) + '\n');
+}
+
 function find() {
   const now = Date.now();
   const used = new Set(Object.values(map));
@@ -50,8 +95,8 @@ function find() {
   for (const id of ids) {
     if (used.has(id) || now - xDate(id) > (LOOK_BACK + 5) * DAY) continue;
     if (!cache[id]) {
-      const title = page(`${USER}/status/${id}`).match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1] || '';
-      if (/ on X: /.test(title)) cache[id] = title;
+      const text = xText(id);
+      if (text) cache[id] = text;
       else continue; // photo-only post, or not loaded
     }
     const nx = new Set(numbers(cache[id]));
@@ -75,10 +120,18 @@ function apply() {
     if (!p.link || !existsSync(f)) continue;
     const old = readFileSync(f, 'utf8');
     const x = map[tgId(p)];
-    const next = old.replace(FOOTER, '').trimEnd() + footerText('en', x ? `https://x.com/${USER}/status/${x}` : p.link, p.lang);
+    let body = old.replace(FOOTER, '').trimEnd();
+    const mine = texts[tgId(p)];
+    // A short teaser on X is only linked; the full translation stays.
+    if (x && mine && !/^from: /m.test(body.split('\n---\n')[0]) && mine.length > parsePost(old).body.length * 0.6) {
+      const pictures = parsePost(old).body.match(/!\[[^\]]*\]\([^)]*\)|<video[\s\S]*?<\/video>/g) || [];
+      const head = body.match(/^---\n[\s\S]*?\n---\n/)[0].replace(/\n---\n$/, '\nfrom: x\n---\n');
+      body = `${head}\n${[mine, ...pictures].join('\n\n')}`;
+    }
+    const next = body + footerText('en', x ? `https://x.com/${USER}/status/${x}` : p.link, p.lang);
     if (next !== old) writeFileSync(f, next);
   }
 }
 
-if (!process.argv.includes('--apply')) find();
+if (!process.argv.includes('--apply')) { find(); await saveTexts(); }
 apply();

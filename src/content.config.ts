@@ -39,6 +39,7 @@ const translations = defineCollection({
     description: z.string(),
     lang: z.enum(['en', 'ru']),
     source: z.string().optional(),
+    from: z.string().optional(), // 'x' = Sema's own English text from X
   }),
 });
 

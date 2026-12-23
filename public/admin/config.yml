@@ -185,6 +185,7 @@ collections:
       - { name: description, label: "Summary", widget: text }
       - { name: lang, label: "Language", widget: hidden }
       - { name: source, label: "Source version", widget: hidden }
+      - { name: from, label: "Text from", widget: hidden, required: false }
       - { name: body, label: "Post", widget: markdown }
 
   # ------------------------------------------- TRANSLATIONS (WEEKLY SETUPS)
@@ -205,4 +206,5 @@ collections:
       - { name: description, label: "Summary", widget: text }
       - { name: lang, label: "Language", widget: hidden }
       - { name: source, label: "Source version", widget: hidden }
+      - { name: from, label: "Text from", widget: hidden, required: false }
       - { name: body, label: "Post", widget: markdown }
